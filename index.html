@@ -3754,7 +3754,7 @@
       const gender=document.getElementById('tag-zone-reg-gender')?.value;
       const today=new Date();
       if(!name){alert('Weka jina kamili la mshirika.');return;}
-      const dateParts=birthDateRaw.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);
+      const dateParts=birthDateRaw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
       if(!dateParts){alert('Andika tarehe kwa mfumo DD/MM/YYYY, mfano 09/12/1995.');return;}
       const day=Number(dateParts[1]),month=Number(dateParts[2]),year=Number(dateParts[3]);
       const dob=new Date(year,month-1,day);
@@ -3763,7 +3763,6 @@
       let age=today.getFullYear()-dob.getFullYear();
       if(today.getMonth()<dob.getMonth()||(today.getMonth()===dob.getMonth()&&today.getDate()<dob.getDate()))age--;
       if(age<0){alert('Tarehe ya kuzaliwa haiwezi kuwa mbele ya leo.');return;}
-      const year=dob.getFullYear();
       const isChild=age<13;
       const group=isChild?(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike'):(gender==='Mwanaume'?'Mwanaume':'Mwanamke');
       const normalized=phone.replace(/[\s()-]/g,'');
