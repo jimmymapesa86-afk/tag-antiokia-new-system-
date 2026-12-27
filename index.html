@@ -1447,6 +1447,22 @@
           </div>
         </div>
 
+        <!-- TAG_ZONE_MEMBER_DASHBOARD: Takwimu za washirika wa Zone -->
+        <div class="sehemu-ndogo" id="tag-zone-members-dashboard">
+          <h3>📊 Dashboard ya Washirika wa Zone</h3>
+          <div id="tag-zone-member-cards" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;"></div>
+          <div style="border-top:1px solid #d9e2dc;padding-top:12px;text-align:center;font-weight:800;font-size:18px;">
+            JUMLA YA WASHIRIKA: <span id="tag-zone-members-total">0</span>
+          </div>
+          <div id="tag-zone-member-form" class="fomu-ndogo" style="display:none;margin-top:12px;">
+            <label>Wanaume<input id="tag-zone-count-wanaume" type="number" min="0" step="1" inputmode="numeric" placeholder="Idadi ya wanaume"></label>
+            <label>Wanawake<input id="tag-zone-count-wanawake" type="number" min="0" step="1" inputmode="numeric" placeholder="Idadi ya wanawake"></label>
+            <label>Watoto wa kiume<input id="tag-zone-count-boys" type="number" min="0" step="1" inputmode="numeric" placeholder="Idadi ya watoto wa kiume"></label>
+            <label>Watoto wa kike<input id="tag-zone-count-girls" type="number" min="0" step="1" inputmode="numeric" placeholder="Idadi ya watoto wa kike"></label>
+            <button type="button" class="kitufe-ongeza" onclick="hifadhiTakwimuWashirikaZone()">💾 Hifadhi Takwimu za Zone</button>
+          </div>
+        </div>
+
         <div class="sehemu-ndogo">
           <h3>👤 Viongozi wa Zone</h3>
           <p style="margin:6px 0; font-size:14px;"><strong>Shemasi wa Zone:</strong> <span id="onyesha-shemasi-zone">-</span></p>
@@ -3315,7 +3331,12 @@
         const old = shemasiData.zones[z.id] || {};
         shemasiData.zones[z.id] = {
           shemasi: old.shemasi || '', msaidizi: old.msaidizi || '',
-          katibu: old.katibu || '', taarifa: Array.isArray(old.taarifa) ? old.taarifa : [],
+          katibu: old.katibu || '',
+          wanaume: Math.max(0, Number(old.wanaume) || 0),
+          wanawake: Math.max(0, Number(old.wanawake) || 0),
+          watotoKiume: Math.max(0, Number(old.watotoKiume) || 0),
+          watotoKike: Math.max(0, Number(old.watotoKike) || 0),
+          taarifa: Array.isArray(old.taarifa) ? old.taarifa : [],
           mahudhurio: Array.isArray(old.mahudhurio) ? old.mahudhurio : []
         };
       });
@@ -3331,7 +3352,8 @@
         card.type = 'button'; card.className = 'kadi-idara-btn';
         card.innerHTML = '<span class="logo-idara-dogo">🛡️</span><span><strong></strong><small class="idara-maelezo"></small><small class="idara-fungua">FUNGUA ZONE →</small></span>';
         card.querySelector('strong').textContent = z.name;
-        card.querySelector('.idara-maelezo').textContent = d.shemasi ? 'Shemasi: ' + d.shemasi : 'Viongozi hawajat 등록wa bado';
+        const total = d.wanaume + d.wanawake + d.watotoKiume + d.watotoKike;
+        card.querySelector('.idara-maelezo').textContent = 'Washirika: ' + total + (d.shemasi ? ' • Shemasi: ' + d.shemasi : '');
         card.addEventListener('click', () => window.funguaShemasiMoja(z.id));
         grid.appendChild(card);
       });
@@ -3345,6 +3367,7 @@
       set('onyesha-shemasi-zone', d.shemasi);
       set('onyesha-shemasi-msaidizi', d.msaidizi);
       set('onyesha-katibu-shemasi', d.katibu);
+      onyeshaDashboardWashirikaZone(d);
       const mkuu=document.getElementById('onyesha-shemasi-mkuu');
       if(mkuu) mkuu.textContent=shemasiData.shemasiMkuu || 'Hajatajwa bado';
       const list=document.getElementById('orodha-taarifa-shemasi');
@@ -3366,6 +3389,48 @@
       if(list)list.style.display='block';if(detail)detail.style.display='none';
       onyeshaGridShemasi();
     };
+    function onyeshaDashboardWashirikaZone(d) {
+      const fields = [
+        ['wanaume','Wanaume','👨'],
+        ['wanawake','Wanawake','👩'],
+        ['watotoKiume','Watoto wa kiume','👦'],
+        ['watotoKike','Watoto wa kike','👧']
+      ];
+      const box=document.getElementById('tag-zone-member-cards');
+      const totalEl=document.getElementById('tag-zone-members-total');
+      const form=document.getElementById('tag-zone-member-form');
+      if(!box)return;
+      box.innerHTML='';
+      let total=0;
+      fields.forEach(([key,label,emoji])=>{
+        const value=Math.max(0,Number(d[key])||0); total+=value;
+        const card=document.createElement('div');
+        card.style.cssText='background:linear-gradient(145deg,#0d493b,#17634d);color:#fff;border:1px solid #d6b45366;border-radius:13px;padding:14px 8px;text-align:center;min-width:0;';
+        const number=document.createElement('strong');number.style.cssText='display:block;font-size:27px;line-height:1.2;';number.textContent=String(value);
+        const caption=document.createElement('span');caption.style.cssText='display:block;font-size:12px;margin-top:5px;';caption.textContent=emoji+' '+label;
+        card.append(number,caption);box.appendChild(card);
+      });
+      if(totalEl)totalEl.textContent=String(total);
+      const editable=!!window.niKiongozi;
+      if(form)form.style.display=editable?'block':'none';
+      const values={ 'tag-zone-count-wanaume':d.wanaume, 'tag-zone-count-wanawake':d.wanawake, 'tag-zone-count-boys':d.watotoKiume, 'tag-zone-count-girls':d.watotoKike };
+      Object.keys(values).forEach(id=>{const el=document.getElementById(id);if(el && document.activeElement!==el)el.value=values[id]||0;});
+    }
+    window.hifadhiTakwimuWashirikaZone = async function() {
+      if(!window.niKiongozi){alert('Ruhusa ya kiongozi inahitajika kuhifadhi takwimu.');return;}
+      if(!shemasiIliyofunguliwa)return;
+      const d=shemasiData.zones[shemasiIliyofunguliwa];
+      const read=id=>Math.max(0,Math.floor(Number(document.getElementById(id)?.value)||0));
+      d.wanaume=read('tag-zone-count-wanaume');
+      d.wanawake=read('tag-zone-count-wanawake');
+      d.watotoKiume=read('tag-zone-count-boys');
+      d.watotoKike=read('tag-zone-count-girls');
+      const ok=window.hifadhiShemasiCloud ? await window.hifadhiShemasiCloud(shemasiData) : false;
+      onyeshaDashboardWashirikaZone(d);
+      onyeshaGridShemasi();
+      alert('Takwimu za washirika wa Zone zimehifadhiwa.');
+    };
+
     window.hifadhiShemasiMkuu = async function() {
       if(!window.niKiongozi){alert('Ruhusa ya kiongozi inahitajika.');return;}
       const el=document.getElementById('input-shemasi-mkuu');if(!el)return;
