@@ -1104,7 +1104,7 @@
           </div>
           <label for="reg-jina">Jina kamili</label><input id="reg-jina" type="text" autocomplete="name" placeholder="Jina kamili">
           <label for="reg-username">Username (bila nafasi)</label><input id="reg-username" type="text" autocomplete="username" placeholder="Mfano: neema_john">
-          <label for="reg-password" id="tag-reg-password-label">Password (tarakimu 4 kwa viongozi)</label><input id="reg-password" type="password" autocomplete="new-password" placeholder="Weka password" inputmode="text">
+          <label for="reg-password" id="tag-reg-password-label">Password (angalau herufi/namba 4 kwa viongozi; tumia ileile kama una akaunti)</label><input id="reg-password" type="password" autocomplete="new-password" placeholder="Weka password" inputmode="text">
           <label for="tag-reg-password2">Rudia password</label><input id="tag-reg-password2" type="password" autocomplete="new-password" placeholder="Rudia password" inputmode="text">
           <div id="tag-reg-leader-phone-wrap" style="display:none;">
             <label for="tag-reg-leader-simu">Namba ya simu (si lazima)</label><input id="tag-reg-leader-simu" type="tel" inputmode="tel" placeholder="07XXXXXXXX (hiari)"><small style="display:block;color:#718078;margin:2px 0 12px;">Unaweza kuacha wazi kama huna namba ya simu.</small>
@@ -1843,8 +1843,8 @@
       var btn=document.getElementById('tag-register-submit');
       var jina=document.getElementById('reg-jina').value.trim(), username=document.getElementById('reg-username').value.trim().toLowerCase().replace(/\s+/g,''), pass=document.getElementById('reg-password').value, pass2=document.getElementById('tag-reg-password2').value;
       if(!tagRegType||!jina||!username){onyeshaUjumbeLogin('Jaza jina kamili na username.',true);return;}
-      if(tagRegType==='mshirika' ? pass.length<6 : !/^[0-9]{4}$/.test(pass)){
-        onyeshaUjumbeLogin(tagRegType==='mshirika'?'Password ya mshirika iwe na angalau herufi/namba 6.':'Password ya kiongozi iwe na tarakimu nne tu.',true);return;
+      if(tagRegType==='mshirika' ? pass.length<6 : pass.length<4){
+        onyeshaUjumbeLogin(tagRegType==='mshirika'?'Password ya mshirika iwe na angalau herufi/namba 6.':'Password ya kiongozi iwe na angalau herufi au namba 4. Unaweza kutumia password ileile ya akaunti yako ya zamani.',true);return;
       }
       if(pass!==pass2){onyeshaUjumbeLogin('Password hazifanani.',true);return;}
       if(!/^[a-z0-9._-]{3,30}$/.test(username)){onyeshaUjumbeLogin('Username iwe na herufi/namba 3–30 bila nafasi.',true);return;}
@@ -1870,7 +1870,7 @@
           if(tagRegType==='kanisa'&&role!=='Mchungaji wa Idara') idara='Uongozi Mkuu';
           var obj={jina:jina,simu:document.getElementById('tag-reg-leader-simu').value.trim(),idara:idara,cheo:cheo,username:username,password:pass,scopeType:tagRegType,scopeId:scope||'kanisa'};
           if(!window.sajiliKiongoziCloud){onyeshaUjumbeLogin('Huduma ya Firebase haijaanza. Fungua mfumo kupitia HTTPS.',true);return;}
-          var res=await window.sajiliKiongoziCloud(obj); if(res==='exists'){onyeshaUjumbeLogin('Nafasi hii tayari imesajiliwa, au username hii tayari ina nafasi katika eneo hili.',true);return;} if(res==='username_password_mismatch'){onyeshaUjumbeLogin('Username hii tayari ina akaunti. Ili kuongeza cheo katika idara nyingine, tumia password ileile ya akaunti hiyo. Username haitabadilika na hutahitaji akaunti mpya.',true);return;} if(res!=='ok'){onyeshaUjumbeLogin('Usajili wa Cloud umeshindikana ('+String(res)+'). Hakikisha Firestore Rules zinaruhusu usajili.',true);return;}
+          var res=await window.sajiliKiongoziCloud(obj); if(res==='exists'){onyeshaUjumbeLogin('Nafasi hii ya uongozi tayari imechukuliwa na mtu mwingine. Unaweza kuchagua cheo kingine au idara nyingine.',true);return;} if(res==='already_registered'){onyeshaUjumbeLogin('Username hii tayari imesajiliwa kwenye nafasi hii. Akaunti yako ipo; unaweza kuingia badala ya kujisajili tena.',true);return;} if(res==='username_password_mismatch'){onyeshaUjumbeLogin('Username hii tayari ina akaunti. Weka password ileile ya akaunti yako ya awali ili kuongeza cheo kwenye idara nyingine.',true);return;} if(res!=='ok'){onyeshaUjumbeLogin('Usajili wa Cloud umeshindikana ('+String(res)+'). Hakikisha Firestore Rules zinaruhusu usajili.',true);return;}
         }
         document.getElementById('login-username').value=username;document.getElementById('login-password').value='';tagBackReg();onyeshaUjumbeLogin('Usajili umefanikiwa na taarifa zimehifadhiwa Cloud. Sasa ingia kwa username na password yako.',false);badiliTabLogin('ingia');
       } catch(err){console.error('Usajili umeshindikana:',err);onyeshaUjumbeLogin('Usajili umeshindikana: '+(err.code||err.message||'Kosa la mtandao/Firebase'),true);}
@@ -3394,15 +3394,26 @@
         const personScopeRef = doc(db, 'mtu_wadhifa_scope', String(kiongoziObj.username) + '__' + String(kiongoziObj.scopeType||'kanisa') + '__' + String(kiongoziObj.scopeId||'kanisa') + '__' + roleKey);
         return await runTransaction(db, async (tx) => {
           const slotSnap = await tx.get(slotRef); const userSnap = await tx.get(userRef);
-          // Mtu mmoja anaweza kuongoza idara nyingi; kinachozuiwa ni nafasi ileile kujazwa mara mbili.
-          if (slotSnap.exists()) return 'exists';
           const passHash = kiongoziObj.passHash || await (async (pw) => { const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); })(kiongoziObj.password||'');
+          // Nafasi moja ya cheo kwa idara/zoni inaweza kuchukuliwa na mtu mmoja tu.
+          if (slotSnap.exists()) {
+            const occupied=slotSnap.data();
+            return String(occupied.username||'').toLowerCase()===String(kiongoziObj.username||'').toLowerCase() ? 'already_registered' : 'exists';
+          }
           const safe = {...kiongoziObj}; delete safe.password; safe.passHash = passHash;
           const roleRecord={jina:kiongoziObj.jina,cheo:kiongoziObj.cheo,idara:kiongoziObj.idara,scopeType:kiongoziObj.scopeType,scopeId:kiongoziObj.scopeId,createdAt:Date.now()};
           if (userSnap.exists()) {
-            const old=userSnap.data(); if(old.passHash!==passHash) return 'username_password_mismatch';
+            const old=userSnap.data();
+            if(old.passHash!==passHash) return 'username_password_mismatch';
             const roles=Array.isArray(old.roles)?old.roles.slice():[{jina:old.jina,cheo:old.cheo,idara:old.idara,scopeType:old.scopeType||'kanisa',scopeId:old.scopeId||'kanisa'}];
-            roles.push(roleRecord); tx.set(userRef,{...old,roles:roles},{merge:true});
+            const sameRole=roles.some(function(r){
+              return String(r.scopeType||'kanisa')===String(kiongoziObj.scopeType||'kanisa') &&
+                String(r.scopeId||'kanisa')===String(kiongoziObj.scopeId||'kanisa') &&
+                String(r.cheo||'').toLowerCase()===String(kiongoziObj.cheo||'').toLowerCase();
+            });
+            if(sameRole) return 'already_registered';
+            roles.push(roleRecord);
+            tx.set(userRef,{...old,roles:roles},{merge:true});
           } else { safe.roles=[roleRecord]; tx.set(userRef,safe); }
           tx.set(slotRef,{username:kiongoziObj.username,jina:kiongoziObj.jina,cheo:kiongoziObj.cheo,idara:kiongoziObj.idara,scopeType:kiongoziObj.scopeType,scopeId:kiongoziObj.scopeId,createdAt:Date.now()});
           tx.set(personScopeRef,{username:kiongoziObj.username,scopeType:kiongoziObj.scopeType,scopeId:kiongoziObj.scopeId,cheo:kiongoziObj.cheo,createdAt:Date.now()});
