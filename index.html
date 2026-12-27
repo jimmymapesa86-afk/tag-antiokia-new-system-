@@ -3336,10 +3336,12 @@
         const slotKey = String(kiongoziObj.scopeType||'kanisa') + '__' + String(kiongoziObj.scopeId||'kanisa') + '__' + String(kiongoziObj.cheo||'').toLowerCase().replace(/[^a-z0-9]+/g,'_');
         const slotRef = doc(db, 'nafasi_uongozi', slotKey);
         const userRef = doc(db, 'viongozi', kiongoziObj.username);
-        const personScopeRef = doc(db, 'mtu_wadhifa_scope', String(kiongoziObj.username) + '__' + String(kiongoziObj.scopeType||'kanisa') + '__' + String(kiongoziObj.scopeId||'kanisa'));
+        const roleKey = String(kiongoziObj.cheo||'').toLowerCase().replace(/[^a-z0-9]+/g,'_');
+        const personScopeRef = doc(db, 'mtu_wadhifa_scope', String(kiongoziObj.username) + '__' + String(kiongoziObj.scopeType||'kanisa') + '__' + String(kiongoziObj.scopeId||'kanisa') + '__' + roleKey);
         return await runTransaction(db, async (tx) => {
-          const slotSnap = await tx.get(slotRef); const userSnap = await tx.get(userRef); const personScopeSnap = await tx.get(personScopeRef);
-          if (slotSnap.exists() || personScopeSnap.exists()) return 'exists';
+          const slotSnap = await tx.get(slotRef); const userSnap = await tx.get(userRef);
+          // Mtu mmoja anaweza kuongoza idara nyingi; kinachozuiwa ni nafasi ileile kujazwa mara mbili.
+          if (slotSnap.exists()) return 'exists';
           const passHash = kiongoziObj.passHash || await (async (pw) => { const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); })(kiongoziObj.password||'');
           const safe = {...kiongoziObj}; delete safe.password; safe.passHash = passHash;
           const roleRecord={jina:kiongoziObj.jina,cheo:kiongoziObj.cheo,idara:kiongoziObj.idara,scopeType:kiongoziObj.scopeType,scopeId:kiongoziObj.scopeId,createdAt:Date.now()};
