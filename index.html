@@ -3531,7 +3531,7 @@
       if(zoneMenu){zoneMenu.style.display='block';zoneMenu.hidden=false;}
       const zoneToolbar=document.getElementById('tag-zone-file-toolbar');
       if(zoneToolbar)zoneToolbar.style.display='none';
-      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel','tag-zone-schedule-panel','tag-zone-offerings-panel','tag-zone-plans-panel'].forEach(id=>{const panel=document.getElementById(id);if(panel){panel.style.display='none';panel.hidden=true;}});
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel','tag-zone-schedule-panel','tag-zone-attendance-panel','tag-zone-offerings-panel','tag-zone-plans-panel'].forEach(id=>{const panel=document.getElementById(id);if(panel){panel.style.display='none';panel.hidden=true;}});
       const zoneRoster=document.getElementById('tag-zone-members-roster');if(zoneRoster)zoneRoster.style.display='block';
       const zoneReports=document.getElementById('tag-zone-reports');if(zoneReports)zoneReports.style.display='none';
       const zoneGrid=zoneMenu?.querySelector('.tag-zone-inner-grid');if(zoneGrid)zoneGrid.style.display='grid';
