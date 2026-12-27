@@ -1528,7 +1528,7 @@
               <option value="Mwanamke">Mwanamke / Mtoto wa kike</option>
             </select>
             <label for="tag-zone-reg-birthdate" style="display:block;margin:6px 0;">Tarehe ya kuzaliwa (hata mtoto wa mwezi 1)
-              <input id="tag-zone-reg-birthdate" type="date" max="2026-12-27" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+              <input id="tag-zone-reg-birthdate" type="text" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/YYYY (mf. 09/12/1995)" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
             </label>
             <small style="display:block;color:#64756b;margin:4px 0 10px;">Mfumo utahesabu umri wenyewe. Chini ya miaka 13 atawekwa kwenye kundi la watoto; miaka 13 na zaidi kundi la watu wazima.</small>
             <input id="tag-zone-reg-phone" type="tel" inputmode="tel" placeholder="Namba ya simu (si lazima)">
@@ -3726,13 +3726,17 @@
     window.sajiliMshirikaZone = async function() {
       if(!shemasiIliyofunguliwa){alert('Fungua Zone kwanza.');return;}
       const name=document.getElementById('tag-zone-reg-name')?.value.trim();
-      const birthDate=document.getElementById('tag-zone-reg-birthdate')?.value;
+      const birthDateRaw=document.getElementById('tag-zone-reg-birthdate')?.value.trim()||'';
       const phone=document.getElementById('tag-zone-reg-phone')?.value.trim()||'';
       const gender=document.getElementById('tag-zone-reg-gender')?.value;
       const today=new Date();
-      const dob=birthDate?new Date(birthDate+'T00:00:00'):null;
       if(!name){alert('Weka jina kamili la mshirika.');return;}
-      if(!dob||Number.isNaN(dob.getTime())||dob>today){alert('Weka tarehe sahihi ya kuzaliwa.');return;}
+      const dateParts=birthDateRaw.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);
+      if(!dateParts){alert('Andika tarehe kwa mfumo DD/MM/YYYY, mfano 09/12/1995.');return;}
+      const day=Number(dateParts[1]),month=Number(dateParts[2]),year=Number(dateParts[3]);
+      const dob=new Date(year,month-1,day);
+      if(dob.getFullYear()!==year||dob.getMonth()!==month-1||dob.getDate()!==day||dob>today){alert('Tarehe si sahihi. Tumia DD/MM/YYYY na hakikisha si tarehe ya baadaye.');return;}
+      const birthDate=year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');
       let age=today.getFullYear()-dob.getFullYear();
       if(today.getMonth()<dob.getMonth()||(today.getMonth()===dob.getMonth()&&today.getDate()<dob.getDate()))age--;
       if(age<0){alert('Tarehe ya kuzaliwa haiwezi kuwa mbele ya leo.');return;}
