@@ -3206,7 +3206,30 @@
   </script>
 
   <!-- FIREBASE CLOUD DATABASE -->
-  <script>window.addEventListener("error",function(e){var el=document.getElementById("hali-cloud");if(el&&!window.tagFirebaseReady){var detail=e.message||(e.target&&e.target.src?("Imeshindwa kupakia: "+e.target.src):"Hitilafu ya JavaScript");el.textContent="🔴 Firebase haijaanza: "+detail;el.style.color="#b91c1c";}},true);window.addEventListener("unhandledrejection",function(e){var el=document.getElementById("hali-cloud");if(el&&!window.tagFirebaseReady){var r=e.reason;el.textContent="🔴 Firebase haijaanza: "+(r&&(r.message||r.code)||"Hitilafu ya kuanzisha huduma");el.style.color="#b91c1c";}});</script>
+  <script>
+  (function(){
+    function reportFirebaseIssue(message){
+      var text="Firebase haijaanza: "+message;
+      var cloud=document.getElementById("hali-cloud");
+      if(cloud){cloud.textContent="🔴 "+text;cloud.style.color="#b91c1c";}
+      var login=document.getElementById("ujumbe-login-hali");
+      if(login){login.textContent=text;login.className="ujumbe-hali ujumbe-kosa";login.style.display="block";}
+      console.error(text);
+    }
+    window.addEventListener("error",function(e){
+      if(window.tagFirebaseReady)return;
+      var detail=e.message||(e.target&&e.target.src?("Faili halijapakia: "+e.target.src):"Hitilafu ya JavaScript");
+      reportFirebaseIssue(detail);
+    },true);
+    window.addEventListener("unhandledrejection",function(e){
+      if(window.tagFirebaseReady)return;
+      var r=e.reason;reportFirebaseIssue(r&&(r.message||r.code)||"Hitilafu ya kuanzisha huduma");
+    });
+    window.setTimeout(function(){
+      if(!window.tagFirebaseReady)reportFirebaseIssue("Moduli ya Firebase haijaanza ndani ya sekunde 12. Hakikisha intaneti inaruhusu www.gstatic.com na firebase.google.com.");
+    },12000);
+  })();
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
