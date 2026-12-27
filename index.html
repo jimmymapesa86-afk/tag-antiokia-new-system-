@@ -1080,15 +1080,12 @@
           <button type="button" class="kitufe-ingia tag-reg-card tag-reg-card-2" onclick="tagShowReg('shemasi')">
             <span class="tag-reg-icon" aria-hidden="true">✦</span><strong>2. Shemasi</strong><small>Uongozi wa mashemasi na zoni</small><span class="tag-reg-arrow" aria-hidden="true">↗</span>
           </button>
-          <button type="button" class="kitufe-ingia tag-reg-card tag-reg-card-3" onclick="tagShowReg('idara')">
-            <span class="tag-reg-icon" aria-hidden="true">◈</span><strong>3. Kiongozi wa Idara</strong><small>Viongozi wa idara sita</small><span class="tag-reg-arrow" aria-hidden="true">↗</span>
-          </button>
           <button type="button" class="kitufe-ingia tag-reg-card tag-reg-card-4" onclick="tagShowReg('mshirika')">
             <span class="tag-reg-icon" aria-hidden="true">♡</span><strong>4. Mshirika</strong><small>Usajili wa mshirika</small><span class="tag-reg-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
         <div id="tag-reg-detail" style="display:none;">
-          <button type="button" class="kitufe-rudi" onclick="tagBackReg()">← Rudi kwenye chaguo nne</button>
+          <button type="button" class="kitufe-rudi" onclick="tagBackReg()">← Rudi kwenye chaguo za usajili</button>
           <h3 id="tag-reg-title">Usajili</h3>
           <div id="tag-reg-role-wrap" style="display:none;">
             <label for="tag-reg-role" id="tag-reg-role-label">Chagua nafasi / kundi</label>
@@ -1804,10 +1801,10 @@
     function tagOptions(el, values, first) { el.innerHTML=''; if(first){var o=document.createElement('option');o.value='';o.textContent=first;el.appendChild(o);} values.forEach(function(v){var o=document.createElement('option');o.value=v.value||v.id||v;o.textContent=v.label||v.name||v;el.appendChild(o);}); }
     function tagShowReg(type) {
       tagRegType=type; document.getElementById('tag-reg-menu').style.display='none'; var detailPanel=document.getElementById('tag-reg-detail'); detailPanel.classList.add('tag-reg-open'); detailPanel.style.display='block';
-      var title={kanisa:'Jisajili kama Kiongozi Mkuu wa Kanisa',shemasi:'Jisajili kama Shemasi',idara:'Jisajili kama Kiongozi wa Idara',mshirika:'Jisajili kama Mshirika'}[type];
+      var title={kanisa:'Jisajili kama Kiongozi Mkuu wa Kanisa',shemasi:'Jisajili kama Shemasi',mshirika:'Jisajili kama Mshirika'}[type];
       document.getElementById('tag-reg-title').textContent=title;
       var rw=document.getElementById('tag-reg-role-wrap'), sw=document.getElementById('tag-reg-scope-wrap'), mf=document.getElementById('tag-reg-member-fields'), note=document.getElementById('tag-reg-note');
-      rw.style.display=type==='mshirika'?'none':'block'; sw.style.display=(type==='idara'||type==='shemasi')?'block':'none'; mf.style.display=type==='mshirika'?'block':'none'; document.getElementById('tag-reg-leader-phone-wrap').style.display=type==='mshirika'?'none':'block';
+      rw.style.display=type==='mshirika'?'none':'block'; sw.style.display=type==='shemasi'?'block':'none'; mf.style.display=type==='mshirika'?'block':'none'; document.getElementById('tag-reg-leader-phone-wrap').style.display=type==='mshirika'?'none':'block';
       var role=document.getElementById('tag-reg-role'), scope=document.getElementById('tag-reg-scope');
       if(type==='kanisa') { document.getElementById('tag-reg-role-label').textContent='Chagua nafasi / cheo'; tagOptions(role,['Mchungaji Kiongozi','Mzee Kiongozi','Mchungaji wa Idara','Katibu wa Kanisa','Katibu Msaidizi wa Kanisa'],'Chagua nafasi'); scope.innerHTML=''; }
       if(type==='shemasi') { document.getElementById('tag-reg-role-label').textContent='Chagua kundi la usajili'; tagOptions(role,['Uongozi Mkuu wa Mashemasi','Mashemasi wa Zoni'],'Chagua kundi la usajili'); tagOptions(document.getElementById('tag-reg-shemasi-role'),[],'Chagua cheo'); tagOptions(scope,TAG_ZONES,'Chagua zoni'); document.getElementById('tag-reg-scope-label').textContent='Chagua zoni'; }
@@ -1815,7 +1812,7 @@
       var pw=document.getElementById('reg-password'), pw2=document.getElementById('tag-reg-password2'), pwLabel=document.getElementById('tag-reg-password-label');
       if(type==='mshirika'){pwLabel.textContent='Password (angalau herufi/namba 6)';pw.placeholder='Weka password yenye angalau herufi 6';pw.removeAttribute('maxlength');pw.removeAttribute('inputmode');pw2.placeholder='Rudia password yako';pw2.removeAttribute('maxlength');}
       else {pwLabel.textContent='Password (tarakimu 4)';pw.placeholder='Weka tarakimu nne';pw.setAttribute('inputmode','numeric');pw.setAttribute('maxlength','4');pw2.placeholder='Rudia tarakimu nne';pw2.setAttribute('inputmode','numeric');pw2.setAttribute('maxlength','4');}
-      note.textContent=type==='mshirika'?'Jaza taarifa zako za mshirika.': 'Unaweza kutumia username ileile kujisajili kwenye idara nyingi na kuwa na vyeo tofauti. Tumia password ileile ya akaunti yako; kila nafasi ndani ya idara inajazwa na mtu mmoja tu.';
+      note.textContent=type==='mshirika'?'Jaza taarifa zako za mshirika.': 'Usajili wa viongozi wa idara unafanyika ndani ya idara husika. Fungua idara, kisha tumia sehemu ya Viongozi.';
       tagRoleChanged();
     }
     function tagBackReg(){var detailPanel=document.getElementById('tag-reg-detail');detailPanel.classList.remove('tag-reg-open');detailPanel.style.display='none';document.getElementById('tag-reg-menu').style.display='grid';tagRegType='';}
@@ -1862,8 +1859,9 @@
           var role=document.getElementById('tag-reg-role').value, scope=document.getElementById('tag-reg-scope').value;
           if(!role){onyeshaUjumbeLogin('Chagua nafasi yako au kundi la usajili.',true);return;}
           if(tagRegType==='shemasi'){var kundiShemasi=role;role=document.getElementById('tag-reg-shemasi-role').value;if(!role){onyeshaUjumbeLogin('Chagua cheo cha shemasi.',true);return;}if(kundiShemasi==='Mashemasi wa Zoni'&&!scope){onyeshaUjumbeLogin('Chagua zoni yako.',true);return;}if(kundiShemasi==='Uongozi Mkuu wa Mashemasi')scope='';}
-          if((tagRegType==='idara'||(tagRegType==='kanisa'&&role==='Mchungaji wa Idara'))&&!scope){onyeshaUjumbeLogin('Chagua idara.',true);return;}
-          var scopeName='Kanisa'; if(tagRegType==='idara'||(tagRegType==='kanisa'&&role==='Mchungaji wa Idara')){var deptFound=IDARA_LIST.find(function(d){return d.id===scope;}); if(!deptFound){onyeshaUjumbeLogin('Idara uliyochagua haijatambulika. Chagua idara tena.',true);return;} scopeName=deptFound.jina;} if(tagRegType==='shemasi'&&scope){var zoneFound=TAG_ZONES.find(function(z){return z.id===scope;}); if(!zoneFound){onyeshaUjumbeLogin('Zoni uliyochagua haijatambulika. Chagua zoni tena.',true);return;} scopeName=zoneFound.name;}
+          if(tagRegType==='idara'){onyeshaUjumbeLogin('Usajili wa kiongozi wa idara unafanyika ndani ya idara husika. Fungua idara unayotaka kisha chagua sehemu ya Viongozi.',true);return;}
+          if((tagRegType==='kanisa'&&role==='Mchungaji wa Idara')&&!scope){onyeshaUjumbeLogin('Chagua idara.',true);return;}
+          var scopeName='Kanisa'; if(tagRegType==='kanisa'&&role==='Mchungaji wa Idara'){var deptFound=IDARA_LIST.find(function(d){return d.id===scope;}); if(!deptFound){onyeshaUjumbeLogin('Idara uliyochagua haijatambulika. Chagua idara tena.',true);return;} scopeName=deptFound.jina;} if(tagRegType==='shemasi'&&scope){var zoneFound=TAG_ZONES.find(function(z){return z.id===scope;}); if(!zoneFound){onyeshaUjumbeLogin('Zoni uliyochagua haijatambulika. Chagua zoni tena.',true);return;} scopeName=zoneFound.name;}
           var cheo=role, idara=scopeName;
           if(tagRegType==='shemasi'){idara=(role==='Shemasi Mkuu'||role==='Shemasi Mkuu Msaidizi')?'Uongozi Mkuu wa Mashemasi':scopeName;}
           if(tagRegType==='idara') idara=scopeName;
