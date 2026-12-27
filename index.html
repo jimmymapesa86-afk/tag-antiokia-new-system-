@@ -3426,9 +3426,10 @@
       d.watotoKiume=read('tag-zone-count-boys');
       d.watotoKike=read('tag-zone-count-girls');
       const ok=window.hifadhiShemasiCloud ? await window.hifadhiShemasiCloud(shemasiData) : false;
+      if(!ok)return;
       onyeshaDashboardWashirikaZone(d);
       onyeshaGridShemasi();
-      alert('Takwimu za washirika wa Zone zimehifadhiwa.');
+      alert('Takwimu za washirika wa Zone zimehifadhiwa kwenye Cloud.');
     };
 
     window.hifadhiShemasiMkuu = async function() {
@@ -3479,7 +3480,8 @@
     });
 
     window.hifadhiShemasiCloud = async function(data) {
-      try { await setDoc(doc(db, "kanisa", "shemasi"), { data: data }); } catch (e) {}
+      try { await setDoc(doc(db, "kanisa", "shemasi"), { data: data }); return true; }
+      catch (e) { console.error("Shemasi Cloud error:", e); alert("Imeshindwa kuhifadhi kwenye Cloud: " + (e.code || e.message)); return false; }
     };
 
     onSnapshot(collection(db, "matukio_idara"), (snap) => {
