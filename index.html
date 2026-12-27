@@ -1527,7 +1527,10 @@
               <option value="Mwanaume">Mwanaume / Mtoto wa kiume</option>
               <option value="Mwanamke">Mwanamke / Mtoto wa kike</option>
             </select>
-            <input id="tag-zone-reg-year" type="number" min="1900" max="2026" inputmode="numeric" placeholder="Mwaka wa kuzaliwa (mf. 1995)">
+            <label for="tag-zone-reg-birthdate" style="display:block;margin:6px 0;">Tarehe ya kuzaliwa (hata mtoto wa mwezi 1)
+              <input id="tag-zone-reg-birthdate" type="date" max="2026-12-27" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+            </label>
+            <small style="display:block;color:#64756b;margin:4px 0 10px;">Mfumo utahesabu umri wenyewe. Chini ya miaka 13 atawekwa kwenye kundi la watoto; miaka 13 na zaidi kundi la watu wazima.</small>
             <input id="tag-zone-reg-phone" type="tel" inputmode="tel" placeholder="Namba ya simu (si lazima)">
             <button type="button" class="kitufe-ongeza" id="tag-zone-reg-submit" onclick="sajiliMshirikaZone()">💾 Sajili Mshirika</button>
             <p id="tag-zone-reg-status" style="font-size:13px;color:#64756b;" aria-live="polite"></p>
@@ -3723,24 +3726,29 @@
     window.sajiliMshirikaZone = async function() {
       if(!shemasiIliyofunguliwa){alert('Fungua Zone kwanza.');return;}
       const name=document.getElementById('tag-zone-reg-name')?.value.trim();
-      const year=Number(document.getElementById('tag-zone-reg-year')?.value);
+      const birthDate=document.getElementById('tag-zone-reg-birthdate')?.value;
       const phone=document.getElementById('tag-zone-reg-phone')?.value.trim()||'';
       const gender=document.getElementById('tag-zone-reg-gender')?.value;
-      const current=new Date().getFullYear();
+      const today=new Date();
+      const dob=birthDate?new Date(birthDate+'T00:00:00'):null;
       if(!name){alert('Weka jina kamili la mshirika.');return;}
-      if(!Number.isInteger(year)||year<1900||year>current){alert('Weka mwaka sahihi wa kuzaliwa.');return;}
-      const age=current-year;
-      const group=age>=18?(gender==='Mwanaume'?'Mwanaume':'Mwanamke'):(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike');
+      if(!dob||Number.isNaN(dob.getTime())||dob>today){alert('Weka tarehe sahihi ya kuzaliwa.');return;}
+      let age=today.getFullYear()-dob.getFullYear();
+      if(today.getMonth()<dob.getMonth()||(today.getMonth()===dob.getMonth()&&today.getDate()<dob.getDate()))age--;
+      if(age<0){alert('Tarehe ya kuzaliwa haiwezi kuwa mbele ya leo.');return;}
+      const year=dob.getFullYear();
+      const isChild=age<13;
+      const group=isChild?(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike'):(gender==='Mwanaume'?'Mwanaume':'Mwanamke');
       const normalized=phone.replace(/[\s()-]/g,'');
       if(normalized && washirikaWaZoneSasa().some(m=>String(m.phone||'').replace(/[\s()-]/g,'')===normalized)){
         alert('Namba hii tayari imesajiliwa kwenye Zone hili.');return;
       }
-      const member={name:name,phone:phone,group:group,genderCode:gender==='Mwanaume'?'ME':'KE',memberType:age>=18?'adult':'child',birthYear:year,scope:'zone',zoneId:shemasiIliyofunguliwa,zoneName:(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||shemasiIliyofunguliwa,createdAt:Date.now(),joined:new Date().toISOString().slice(0,10),registrationType:window.niKiongozi?'registered-by-zone-leader':'zone-self-registration',registeredBy:mtumiajiSasaLabel||'Mshirika'};
+      const member={name:name,phone:phone,group:group,genderCode:gender==='Mwanaume'?'ME':'KE',memberType:isChild?'child':'adult',birthYear:year,birthDate:birthDate,ageAtRegistration:age,scope:'zone',zoneId:shemasiIliyofunguliwa,zoneName:(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||shemasiIliyofunguliwa,createdAt:Date.now(),joined:new Date().toISOString().slice(0,10),registrationType:window.niKiongozi?'registered-by-zone-leader':'zone-self-registration',registeredBy:mtumiajiSasaLabel||'Mshirika'};
       const btn=document.getElementById('tag-zone-reg-submit'),status=document.getElementById('tag-zone-reg-status');
       if(btn){btn.disabled=true;btn.textContent='Inahifadhi...';}
       const ok=window.tagAddMemberCloud?await window.tagAddMemberCloud(member):false;
       if(status)status.textContent=ok?'Usajili umehifadhiwa kwenye Cloud.':'Usajili haukufaulu. Hakikisha intaneti na ruhusa za database.';
-      if(ok){['tag-zone-reg-name','tag-zone-reg-year','tag-zone-reg-phone'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});}
+      if(ok){['tag-zone-reg-name','tag-zone-reg-birthdate','tag-zone-reg-phone'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});}
       if(btn){btn.disabled=false;btn.textContent='💾 Sajili Mshirika';}
     };
     window.pakuaRipotiWashirikaZone = function(role) {
