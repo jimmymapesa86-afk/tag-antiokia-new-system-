@@ -1451,6 +1451,7 @@
 
     <!-- SHEMASI -->
     <section id="shemasi" class="kadi sehemu">
+      <button type="button" class="kitufe-rudi-idara" onclick="rudiUkurasaWaKanisa()" style="margin-bottom:12px;">← Rudi kwenye ukurasa mkuu</button>
       <h2>🛡️ Mashemasi &amp; Zone za Kanisa</h2>
 
       <div id="shemasi-orodha-view">
@@ -2099,6 +2100,7 @@
       var appKuu = document.getElementById('app-kuu');
       if (appKuu) {
         appKuu.classList.remove('idara-focus');
+        appKuu.classList.remove('shemasi-focus');
         appKuu.style.display = 'block';
       }
       fungaIdaraMoja();
