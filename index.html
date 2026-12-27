@@ -213,6 +213,9 @@
     /* Mwonekano wa ukurasa kamili wa Idara: ficha kabisa sehemu za ukurasa mkuu wa kanisa. */
     #app-kuu.idara-focus > :not(#idara) { display: none !important; }
     #app-kuu.idara-focus > #idara { display: block !important; }
+    /* Mwonekano wa ukurasa kamili wa Mashemasi: onyesha sehemu ya Mashemasi pekee. */
+    #app-kuu.shemasi-focus > :not(#shemasi) { display: none !important; }
+    #app-kuu.shemasi-focus > #shemasi { display: block !important; }
     .kadi h2 { color: #991b1b; margin-top: 0; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px; }
 
     .ratiba-item { padding: 10px 0; border-bottom: 1px solid #eee; }
@@ -2069,7 +2072,10 @@
 
     function funguaSehemu(sehemuId, kitufeKilichobofywa) {
       var appKuu = document.getElementById('app-kuu');
-      if (appKuu) appKuu.classList.toggle('idara-focus', sehemuId === 'idara');
+      if (appKuu) {
+        appKuu.classList.toggle('idara-focus', sehemuId === 'idara');
+        appKuu.classList.toggle('shemasi-focus', sehemuId === 'shemasi');
+      }
       document.querySelectorAll('.sehemu').forEach(function(s) { s.classList.remove('active'); });
       document.querySelectorAll('.kitufe-menyu').forEach(function(k) { k.classList.remove('active'); });
       document.getElementById(sehemuId).classList.add('active');
@@ -2078,7 +2084,10 @@
         fungaIdaraMoja();
         window.scrollTo({top:0, behavior:'instant'});
       }
-      if (sehemuId === 'shemasi') fungaShemasiMoja();
+      if (sehemuId === 'shemasi') {
+        fungaShemasiMoja();
+        window.scrollTo({top:0, behavior:'instant'});
+      }
     }
 
     function tangazoKawaida(t) {
