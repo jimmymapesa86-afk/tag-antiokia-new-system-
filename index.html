@@ -1447,6 +1447,31 @@
           </div>
         </div>
 
+        <!-- TAG_ZONE_REGISTRATION_V1 -->
+        <div class="sehemu-ndogo" id="tag-zone-registration-panel">
+          <h3>📝 Usajili wa Washirika wa Zone</h3>
+          <p style="font-size:13px;color:#64756b;">Sajili mshirika moja kwa moja kwenye Zone hili. Mfumo utapanga kundi lake kulingana na jinsia na umri.</p>
+          <div class="fomu-ndogo" id="tag-zone-registration-form">
+            <input id="tag-zone-reg-name" type="text" placeholder="Jina kamili la mshirika" autocomplete="name">
+            <select id="tag-zone-reg-gender" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin:6px 0;">
+              <option value="Mwanaume">Mwanaume / Mtoto wa kiume</option>
+              <option value="Mwanamke">Mwanamke / Mtoto wa kike</option>
+            </select>
+            <input id="tag-zone-reg-year" type="number" min="1900" max="2026" inputmode="numeric" placeholder="Mwaka wa kuzaliwa (mf. 1995)">
+            <input id="tag-zone-reg-phone" type="tel" inputmode="tel" placeholder="Namba ya simu (si lazima)">
+            <button type="button" class="kitufe-ongeza" id="tag-zone-reg-submit" onclick="sajiliMshirikaZone()">💾 Sajili Mshirika</button>
+            <p id="tag-zone-reg-status" style="font-size:13px;color:#64756b;" aria-live="polite"></p>
+          </div>
+          <h3 style="margin-top:18px;">📋 Orodha ya Washirika wa Zone</h3>
+          <div id="tag-zone-members-roster"><p style="color:#777;">Orodha ya washirika itaonekana hapa.</p></div>
+          <div id="tag-zone-reports" style="display:none;margin-top:14px;">
+            <h3>📥 Ripoti za Viongozi wa Zone</h3>
+            <p style="font-size:13px;color:#64756b;">Shemasi wa Zone na Katibu wa Zone wanaweza kupakua ripoti za washirika wa Zone hili.</p>
+            <button type="button" class="kitufe-ongeza" onclick="pakuaRipotiWashirikaZone('Shemasi')">📄 Pakua Ripoti ya Shemasi</button>
+            <button type="button" class="kitufe-ongeza" onclick="pakuaRipotiWashirikaZone('Katibu')">📄 Pakua Ripoti ya Katibu</button>
+          </div>
+        </div>
+
         <!-- TAG_ZONE_MEMBER_DASHBOARD: Takwimu za washirika wa Zone -->
         <div class="sehemu-ndogo" id="tag-zone-members-dashboard">
           <h3>📊 Dashboard ya Washirika wa Zone</h3>
@@ -3039,7 +3064,7 @@
       if(!tagPlans.length){box.innerHTML='<p class="tag-hint">Bado hakuna mipango iliyohifadhiwa.</p>';return;}
       box.innerHTML=tagPlans.slice().sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);}).map(function(p){var n=Math.max(0,Math.min(100,Number(p.progress)||0));return '<div class="tag-plan-item"><strong>'+tagEsc(p.title)+'</strong><div class="tag-hint">'+tagEsc(p.department)+' • '+tagEsc(p.period||'Muda haujawekwa')+'</div><div class="tag-progress"><span style="width:'+n+'%"></span></div><strong>'+n+'% imetekelezwa</strong><p class="tag-hint">'+tagEsc(p.notes||'')+'</p></div>';}).join('');
     }
-    window.tagReceiveMembers=function(list){tagMembers=list||[];tagRenderMembers();};
+    window.tagReceiveMembers=function(list){tagMembers=list||[];tagRenderMembers();if(typeof onyeshaWashirikaZone==='function' && shemasiIliyofunguliwa) onyeshaWashirikaZone();};
     window.tagReceivePlans=function(list){tagPlans=list||[];tagRenderPlans();};
   </script>
 
@@ -3368,6 +3393,7 @@
       set('onyesha-shemasi-msaidizi', d.msaidizi);
       set('onyesha-katibu-shemasi', d.katibu);
       onyeshaDashboardWashirikaZone(d);
+      onyeshaWashirikaZone();
       const mkuu=document.getElementById('onyesha-shemasi-mkuu');
       if(mkuu) mkuu.textContent=shemasiData.shemasiMkuu || 'Hajatajwa bado';
       const list=document.getElementById('orodha-taarifa-shemasi');
@@ -3416,6 +3442,78 @@
       const values={ 'tag-zone-count-wanaume':d.wanaume, 'tag-zone-count-wanawake':d.wanawake, 'tag-zone-count-boys':d.watotoKiume, 'tag-zone-count-girls':d.watotoKike };
       Object.keys(values).forEach(id=>{const el=document.getElementById(id);if(el && document.activeElement!==el)el.value=values[id]||0;});
     }
+    function washirikaWaZoneSasa() {
+      if(!shemasiIliyofunguliwa)return [];
+      return (window.tagMembers || tagMembers || []).filter(m=>m && m.scope==='zone' && m.zoneId===shemasiIliyofunguliwa);
+    }
+    function kundiMshirikaZone(m) {
+      const g=m.group||'';
+      if(g==='Mwanaume'||g==='Mwanamke'||g==='Mtoto wa kiume'||g==='Mtoto wa kike')return g;
+      return 'Mwanachama';
+    }
+    function onyeshaWashirikaZone() {
+      if(!shemasiIliyofunguliwa)return;
+      const list=washirikaWaZoneSasa();
+      const counts={'Mwanaume':0,'Mwanamke':0,'Mtoto wa kiume':0,'Mtoto wa kike':0};
+      list.forEach(m=>{const g=kundiMshirikaZone(m);if(counts[g]!==undefined)counts[g]++;});
+      const d=shemasiData.zones[shemasiIliyofunguliwa];
+      d.wanaume=counts['Mwanaume'];d.wanawake=counts['Mwanamke'];d.watotoKiume=counts['Mtoto wa kiume'];d.watotoKike=counts['Mtoto wa kike'];
+      onyeshaDashboardWashirikaZone(d);
+      const box=document.getElementById('tag-zone-members-roster');
+      if(!box)return;
+      if(!list.length){box.innerHTML='<p style="color:#777;">Bado hakuna mshirika aliyesajiliwa kwenye Zone hili.</p>';}
+      else {
+        const table=document.createElement('table');
+        table.style.cssText='width:100%;border-collapse:collapse;font-size:13px;background:#fff;';
+        table.innerHTML='<thead><tr style="background:#eaf3ef"><th style="border:1px solid #cbd5d1;padding:7px">Na.</th><th style="border:1px solid #cbd5d1;padding:7px">Jina</th><th style="border:1px solid #cbd5d1;padding:7px">Kundi</th><th style="border:1px solid #cbd5d1;padding:7px">Simu</th></tr></thead>';
+        const body=document.createElement('tbody');
+        list.forEach((m,i)=>{
+          const tr=document.createElement('tr');
+          [String(i+1),m.name||'—',kundiMshirikaZone(m),m.phone||'—'].forEach(v=>{const td=document.createElement('td');td.style.cssText='border:1px solid #cbd5d1;padding:7px;overflow-wrap:anywhere;';td.textContent=v;tr.appendChild(td);});
+          body.appendChild(tr);
+        });
+        table.appendChild(body);box.innerHTML='';box.appendChild(table);
+      }
+      const reports=document.getElementById('tag-zone-reports');
+      if(reports)reports.style.display=window.niKiongozi?'block':'none';
+    }
+    window.sajiliMshirikaZone = async function() {
+      if(!shemasiIliyofunguliwa){alert('Fungua Zone kwanza.');return;}
+      const name=document.getElementById('tag-zone-reg-name')?.value.trim();
+      const year=Number(document.getElementById('tag-zone-reg-year')?.value);
+      const phone=document.getElementById('tag-zone-reg-phone')?.value.trim()||'';
+      const gender=document.getElementById('tag-zone-reg-gender')?.value;
+      const current=new Date().getFullYear();
+      if(!name){alert('Weka jina kamili la mshirika.');return;}
+      if(!Number.isInteger(year)||year<1900||year>current){alert('Weka mwaka sahihi wa kuzaliwa.');return;}
+      const age=current-year;
+      const group=age>=18?(gender==='Mwanaume'?'Mwanaume':'Mwanamke'):(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike');
+      const normalized=phone.replace(/[\s()-]/g,'');
+      if(normalized && washirikaWaZoneSasa().some(m=>String(m.phone||'').replace(/[\s()-]/g,'')===normalized)){
+        alert('Namba hii tayari imesajiliwa kwenye Zone hili.');return;
+      }
+      const member={name:name,phone:phone,group:group,genderCode:gender==='Mwanaume'?'ME':'KE',memberType:age>=18?'adult':'child',birthYear:year,scope:'zone',zoneId:shemasiIliyofunguliwa,zoneName:(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||shemasiIliyofunguliwa,createdAt:Date.now(),joined:new Date().toISOString().slice(0,10),registrationType:window.niKiongozi?'registered-by-zone-leader':'zone-self-registration',registeredBy:mtumiajiSasaLabel||'Mshirika'};
+      const btn=document.getElementById('tag-zone-reg-submit'),status=document.getElementById('tag-zone-reg-status');
+      if(btn){btn.disabled=true;btn.textContent='Inahifadhi...';}
+      const ok=window.tagAddMemberCloud?await window.tagAddMemberCloud(member):false;
+      if(status)status.textContent=ok?'Usajili umehifadhiwa kwenye Cloud.':'Usajili haukufaulu. Hakikisha intaneti na ruhusa za database.';
+      if(ok){['tag-zone-reg-name','tag-zone-reg-year','tag-zone-reg-phone'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});}
+      if(btn){btn.disabled=false;btn.textContent='💾 Sajili Mshirika';}
+    };
+    window.pakuaRipotiWashirikaZone = function(role) {
+      if(!window.niKiongozi){alert('Ripoti hizi zinahitaji kuingia kama kiongozi wa kanisa.');return;}
+      if(!shemasiIliyofunguliwa)return;
+      const list=washirikaWaZoneSasa();
+      const zone=(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||shemasiIliyofunguliwa;
+      const counts={'Mwanaume':0,'Mwanamke':0,'Mtoto wa kiume':0,'Mtoto wa kike':0};
+      list.forEach(m=>{const g=kundiMshirikaZone(m);if(counts[g]!==undefined)counts[g]++;});
+      const rows=[['RIPOTI YA WASHIRIKA - ZONE '+zone],['Imeandaliwa kwa',role],['Tarehe',new Date().toLocaleDateString('sw-TZ')],[],['Kundi','Idadi'],...Object.keys(counts).map(k=>[k,counts[k]]),['JUMLA',list.length],[],['Na.','Jina kamili','Kundi','Namba ya simu','Mwaka wa kuzaliwa','Tarehe ya usajili']];
+      list.forEach((m,i)=>rows.push([i+1,m.name||'',kundiMshirikaZone(m),m.phone||'',m.birthYear||'',m.joined||'']));
+      const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+      const a=document.createElement('a');a.href=url;a.download='Ripoti_'+role+'_Zone_'+zone+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    };
+
     window.hifadhiTakwimuWashirikaZone = async function() {
       if(!window.niKiongozi){alert('Ruhusa ya kiongozi inahitajika kuhifadhi takwimu.');return;}
       if(!shemasiIliyofunguliwa)return;
