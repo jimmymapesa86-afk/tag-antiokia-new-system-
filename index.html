@@ -1870,7 +1870,20 @@
           if(tagRegType==='kanisa'&&role!=='Mchungaji wa Idara') idara='Uongozi Mkuu';
           var obj={jina:jina,simu:document.getElementById('tag-reg-leader-simu').value.trim(),idara:idara,cheo:cheo,username:username,password:pass,scopeType:tagRegType,scopeId:scope||'kanisa'};
           if(!window.sajiliKiongoziCloud){onyeshaUjumbeLogin('Huduma ya Firebase haijaanza. Fungua mfumo kupitia HTTPS.',true);return;}
-          var res=await window.sajiliKiongoziCloud(obj); if(res==='exists'){onyeshaUjumbeLogin('Nafasi hii ya uongozi tayari imechukuliwa na mtu mwingine. Unaweza kuchagua cheo kingine au idara nyingine.',true);return;} if(res==='already_registered'){onyeshaUjumbeLogin('Username hii tayari imesajiliwa kwenye nafasi hii. Akaunti yako ipo; unaweza kuingia badala ya kujisajili tena.',true);return;} if(res==='username_password_mismatch'){onyeshaUjumbeLogin('Username hii tayari ina akaunti. Weka password ileile ya akaunti yako ya awali ili kuongeza cheo kwenye idara nyingine.',true);return;} if(res!=='ok'){onyeshaUjumbeLogin('Usajili wa Cloud umeshindikana ('+String(res)+'). Hakikisha Firestore Rules zinaruhusu usajili.',true);return;}
+          // Kama username ipo, thibitisha password kwa hash ileile inayotumiwa na login,
+          // kisha tumia hash iliyohifadhiwa badala ya kuunda hash mpya.
+          if(window.pataKiongoziCloud){
+            var akauntiIliyopo=await window.pataKiongoziCloud(username);
+            if(akauntiIliyopo){
+              var hashIliyoingizwa=await badiliPasswordKuwaHash(pass);
+              if(!akauntiIliyopo.passHash || akauntiIliyopo.passHash!==hashIliyoingizwa){
+                onyeshaUjumbeLogin('Password haijathibitishwa kwa akaunti hii. Ingia kwanza uhakikishe unatumia password sahihi.',true);return;
+              }
+              obj.passHash=akauntiIliyopo.passHash;
+              delete obj.password;
+            }
+          }
+          var res=await window.sajiliKiongoziCloud(obj); if(res==='exists'){onyeshaUjumbeLogin('Nafasi hii ya uongozi tayari imechukuliwa na mtu mwingine. Unaweza kuchagua cheo kingine au idara nyingine.',true);return;} if(res==='already_registered'){onyeshaUjumbeLogin('Username hii tayari imesajiliwa kwenye nafasi hii. Akaunti yako ipo; unaweza kuingia badala ya kujisajili tena.',true);return;} if(res==='username_password_mismatch'){onyeshaUjumbeLogin('Imeshindikana kuthibitisha akaunti iliyopo. Ingia kwanza kwa username na password hizi, kisha jaribu tena kuongeza cheo.',true);return;} if(res!=='ok'){onyeshaUjumbeLogin('Usajili wa Cloud umeshindikana ('+String(res)+'). Hakikisha Firestore Rules zinaruhusu usajili.',true);return;}
         }
         document.getElementById('login-username').value=username;document.getElementById('login-password').value='';tagBackReg();onyeshaUjumbeLogin('Usajili umefanikiwa na taarifa zimehifadhiwa Cloud. Sasa ingia kwa username na password yako.',false);badiliTabLogin('ingia');
       } catch(err){console.error('Usajili umeshindikana:',err);onyeshaUjumbeLogin('Usajili umeshindikana: '+(err.code||err.message||'Kosa la mtandao/Firebase'),true);}
