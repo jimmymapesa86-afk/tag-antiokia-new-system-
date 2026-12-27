@@ -1492,9 +1492,11 @@
 
         <!-- TAG_ZONE_REGISTRATION_V1 -->
         <div class="sehemu-ndogo" id="tag-zone-registration-panel" style="display:none;">
-          <h3>📝 Usajili wa Washirika wa Zone</h3>
-          <p style="font-size:13px;color:#64756b;">Sajili mshirika moja kwa moja kwenye Zone hili. Mfumo utapanga kundi lake kulingana na jinsia na umri.</p>
-          <div class="fomu-ndogo" id="tag-zone-registration-form">
+          <!-- TAG_ZONE_SEPARATE_FILE_CONTENTS_V1 -->
+          <div id="tag-zone-registration-section">
+          <h3>📝 Sajili Mshirika Mpya</h3>
+          <p style="font-size:13px;color:#64756b;">Jaza taarifa za mshirika wa Zone hili.</p>
+          <div class="fomu-ndogo" id="tag-zone-registration-form" style="display:block;">
             <input id="tag-zone-reg-name" type="text" placeholder="Jina kamili la mshirika" autocomplete="name">
             <select id="tag-zone-reg-gender" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin:6px 0;">
               <option value="Mwanaume">Mwanaume / Mtoto wa kiume</option>
@@ -1505,8 +1507,11 @@
             <button type="button" class="kitufe-ongeza" id="tag-zone-reg-submit" onclick="sajiliMshirikaZone()">💾 Sajili Mshirika</button>
             <p id="tag-zone-reg-status" style="font-size:13px;color:#64756b;" aria-live="polite"></p>
           </div>
-          <h3 style="margin-top:18px;">📋 Orodha ya Washirika wa Zone</h3>
+          </div>
+          <div id="tag-zone-roster-section" style="display:none;">
+          <h3 style="margin-top:8px;">📋 Orodha ya Washirika wa Zone</h3>
           <div id="tag-zone-members-roster"><p style="color:#777;">Orodha ya washirika itaonekana hapa.</p></div>
+          </div>
           <div id="tag-zone-reports" style="display:none;margin-top:14px;">
             <h3>📥 Ripoti za Viongozi wa Zone</h3>
             <p style="font-size:13px;color:#64756b;">Shemasi wa Zone na Katibu wa Zone wanaweza kupakua ripoti za washirika wa Zone hili.</p>
@@ -3457,46 +3462,70 @@
       ['fomu-wahudumu-shemasi','fomu-taarifa-shemasi','fomu-mahudhurio-shemasi','fomu-shemasi-mkuu'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=editable?'block':'none';});
     }
     window.funguaFailiShemasi = function(file) {
-      const panels={
-        usajili:['tag-zone-registration-panel','📝 Usajili wa Washirika'],
-        orodha:['tag-zone-registration-panel','👥 Orodha ya Washirika na Ripoti'],
-        dashboard:['tag-zone-members-dashboard','📊 Dashboard ya Washirika'],
-        viongozi:['tag-zone-leaders-panel','🛡️ Viongozi wa Zone'],
-        'ripoti-shemasi':['tag-zone-registration-panel','📄 Ripoti ya Shemasi'],
-        'ripoti-katibu':['tag-zone-registration-panel','📑 Ripoti ya Katibu'],
-        majukumu:['tag-zone-tasks-panel','📅 Majukumu, Ratiba na Taarifa'],
-        mahudhurio:['tag-zone-tasks-panel','📋 Mahudhurio na Taarifa za Huduma'],
-        muhtasari:['tag-zone-members-dashboard','📁 Muhtasari wa Zone']
+      const titles={
+        usajili:'📝 Usajili wa Washirika',
+        orodha:'👥 Orodha ya Washirika',
+        dashboard:'📊 Dashboard ya Washirika',
+        viongozi:'🛡️ Viongozi wa Zone',
+        'ripoti-shemasi':'📄 Ripoti ya Shemasi',
+        'ripoti-katibu':'📑 Ripoti ya Katibu',
+        majukumu:'📅 Majukumu na Ratiba',
+        mahudhurio:'📋 Mahudhurio',
+        muhtasari:'📁 Muhtasari wa Zone'
       };
-      const selected=panels[file];if(!selected)return;
+      if(!titles[file])return;
       const menu=document.getElementById('tag-zone-inner-files');
       const toolbar=document.getElementById('tag-zone-file-toolbar');
-      if(menu)menu.style.display='none';if(toolbar)toolbar.style.display='block';
-      const title=document.getElementById('tag-zone-file-title');if(title)title.textContent=selected[1];
-      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.display='none';el.hidden=true;}});
-      const panel=document.getElementById(selected[0]);if(panel){panel.hidden=false;panel.style.display='block';}
-      if(file==='ripoti-shemasi'||file==='ripoti-katibu'){
-        const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='block';
-        const buttons=reports?reports.querySelectorAll('button'):[];buttons.forEach(btn=>{btn.style.display=(file==='ripoti-shemasi'?btn.textContent.includes('Shemasi'):btn.textContent.includes('Katibu'))?'inline-block':'none';});
+      if(menu)menu.style.display='none';
+      if(toolbar)toolbar.style.display='block';
+      const title=document.getElementById('tag-zone-file-title');
+      if(title)title.textContent=titles[file];
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el){el.hidden=true;el.style.display='none';}
+      });
+      const registration=document.getElementById('tag-zone-registration-panel');
+      const dashboard=document.getElementById('tag-zone-members-dashboard');
+      const leaders=document.getElementById('tag-zone-leaders-panel');
+      const tasks=document.getElementById('tag-zone-tasks-panel');
+      const regSection=document.getElementById('tag-zone-registration-section');
+      const rosterSection=document.getElementById('tag-zone-roster-section');
+      const form=document.getElementById('tag-zone-registration-form');
+      const roster=document.getElementById('tag-zone-members-roster');
+      const reports=document.getElementById('tag-zone-reports');
+      if(registration && (file==='usajili'||file==='orodha'||file==='ripoti-shemasi'||file==='ripoti-katibu')){
+        registration.hidden=false;registration.style.display='block';
       }
-      if(file==='usajili'){
-        const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='none';
-        const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='none';
-      } else {
-        const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='block';
-        if(file==='orodha'){
-          const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display=ruhusaRipotiZone()?'block':'none';
-          if(reports)reports.querySelectorAll('button').forEach(btn=>btn.style.display='inline-block');
-        }
+      if(regSection)regSection.style.display=file==='usajili'?'block':'none';
+      if(form)form.style.display=file==='usajili'?'block':'none';
+      if(rosterSection)rosterSection.style.display=file==='orodha'?'block':'none';
+      if(roster)roster.style.display=file==='orodha'?'block':'none';
+      if(reports){
+        const showReports=file==='ripoti-shemasi'||file==='ripoti-katibu'||(file==='orodha'&&ruhusaRipotiZone());
+        reports.style.display=showReports?'block':'none';
+        reports.querySelectorAll('button').forEach(btn=>{
+          btn.style.display=(file==='ripoti-shemasi'?btn.textContent.includes('Shemasi'):
+            file==='ripoti-katibu'?btn.textContent.includes('Katibu'):
+            file==='orodha')?'inline-block':'none';
+        });
       }
-      if(file==='dashboard'||file==='muhtasari') onyeshaWashirikaZone();
-      if(file==='mahudhurio'){
-        const list=document.getElementById('orodha-taarifa-shemasi');if(list)list.parentElement.style.display='block';
+      if(file==='dashboard'||file==='muhtasari'){
+        if(dashboard){dashboard.hidden=false;dashboard.style.display='block';}
+        onyeshaWashirikaZone();
+      }
+      if(file==='viongozi'&&leaders){leaders.hidden=false;leaders.style.display='block';}
+      if((file==='majukumu'||file==='mahudhurio')&&tasks){
+        tasks.hidden=false;tasks.style.display='block';
+        const list=document.getElementById('orodha-taarifa-shemasi');
+        if(list&&file==='mahudhurio')list.parentElement.style.display='block';
       }
     };
     window.rudiMafailiShemasi = function() {
-      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
-      const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='block';
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el){el.hidden=true;el.style.display='none';}});
+      const regSection=document.getElementById('tag-zone-registration-section');if(regSection)regSection.style.display='none';
+      const rosterSection=document.getElementById('tag-zone-roster-section');if(rosterSection)rosterSection.style.display='none';
+      const form=document.getElementById('tag-zone-registration-form');if(form)form.style.display='none';
+      const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='none';
       const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='none';
       const menu=document.getElementById('tag-zone-inner-files');if(menu){menu.hidden=false;menu.style.display='block';}
       const toolbar=document.getElementById('tag-zone-file-toolbar');if(toolbar)toolbar.style.display='none';
