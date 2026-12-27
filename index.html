@@ -1280,6 +1280,13 @@
               <option>Mwenyekiti</option><option>Makamu Mwenyekiti</option><option>Katibu</option><option>Katibu Msaidizi</option><option>Mweka Hazina</option><option>Msaidizi wa Mweka Hazina</option><option>Mchungaji</option><option>Mshauri wa Idara</option>
             </select>
             <button class="kitufe-ongeza" onclick="ongezaKiongoziIdara()">💾 Hifadhi Cheo cha Kiongozi</button>
+            <div style="border-top:1px dashed #cbd5cf;margin-top:14px;padding-top:12px;">
+              <p style="font-size:13px;color:#285c49;font-weight:700;margin:0 0 6px;">Au ongeza kiongozi aliyesajiliwa katika idara nyingine</p>
+              <label for="kiongozi-username-existing">Username ya kiongozi (mf. wa CAs)</label>
+              <input id="kiongozi-username-existing" type="text" placeholder="Andika username yake" autocomplete="off" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0;">
+              <button type="button" class="kitufe-ongeza" onclick="ongezaKiongoziAliyesajiliwaIdara()">➕ Ongeza kiongozi aliyepo hapa</button>
+              <small style="display:block;color:#64756b;margin-top:6px;">Hahitaji kujisajili tena kama mwanachama. Tumia username yake ya uongozi iliyopo.</small>
+            </div>
           </div>
         </div>
 
@@ -1932,7 +1939,9 @@
         var passHash=await badiliPasswordKuwaHash(password), mtumiaji=null;
         if(window.pataKiongoziCloud) mtumiaji=await window.pataKiongoziCloud(username);
         if(mtumiaji&&mtumiaji.passHash===passHash){
-          document.getElementById('ujumbe-login-hali').style.display='none';niKiongozi=true;jukumuMtumiaji=mtumiaji.idara||'';window.mtumiajiCheoSasa=mtumiaji.cheo||'';
+          document.getElementById('ujumbe-login-hali').style.display='none';niKiongozi=true;
+          mtumiajiRolesSasa=Array.isArray(mtumiaji.roles)?mtumiaji.roles.slice():[{jina:mtumiaji.jina,cheo:mtumiaji.cheo,idara:mtumiaji.idara,scopeType:mtumiaji.scopeType||'kanisa',scopeId:mtumiaji.scopeId||'kanisa'}];
+          jukumuMtumiaji=mtumiaji.idara||'';window.mtumiajiCheoSasa=mtumiaji.cheo||'';
           var maelezoCheo=mtumiaji.cheo?(mtumiaji.cheo+' • '+jukumuMtumiaji):jukumuMtumiaji;mtumiajiSasaLabel=mtumiaji.jina+' ('+maelezoCheo+')';mtumiajiUsername=mtumiaji.username||'';tagHifadhiKikao();funguaApp(mtumiaji.jina+' ('+maelezoCheo+')');return;
         }
         if(window.tagLoginMember){
@@ -1954,6 +1963,7 @@
           niKiongozi: !!niKiongozi,
           idara: jukumuMtumiaji || '',
           cheo: window.mtumiajiCheoSasa || '',
+          roles: Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[],
           jina: mtumiajiSasaLabel || (niKiongozi ? 'Kiongozi' : 'Muumini'),
           username: mtumiajiUsername || '',
           memberProfile: window.tagMemberProfile || null,
@@ -1971,6 +1981,7 @@
         niKiongozi = !!session.niKiongozi;
         jukumuMtumiaji = session.idara || (niKiongozi ? '' : 'Muumini');
         window.mtumiajiCheoSasa = session.cheo || '';
+        mtumiajiRolesSasa = Array.isArray(session.roles)?session.roles:[];
         mtumiajiSasaLabel = session.jina || (niKiongozi ? 'Kiongozi' : 'Muumini');
         mtumiajiUsername = session.username || '';
         window.tagMemberProfile = session.memberProfile || null;
@@ -1991,22 +2002,32 @@
       if (!niKiongozi) return false;
       var role = tagNormalizeRole(jukumuMtumiaji);
       var churchRole = tagNormalizeRole(window.mtumiajiCheoSasa);
-      // Viongozi wa kanisa wenye mamlaka ya kusimamia taarifa za idara zote.
       if (["mchungaji kiongozi", "katibu wa kanisa", "mzee kiongozi", "uongozi mkuu"].includes(role) ||
           ["mchungaji kiongozi", "katibu wa kanisa", "mzee kiongozi"].includes(churchRole)) return true;
       var info = IDARA_LIST.find(function(x) { return x.id === idaraId; });
-      var leaderRole = churchRole;
-      if (leaderRole !== "mwenyekiti" && leaderRole !== "katibu") return false;
       if (!info) return false;
-      // Mwenyekiti/Katibu ana ruhusa kwenye idara yake pekee.
       var aliases = [tagNormalizeRole(info.jina), tagNormalizeRole(info.id)];
       if (idaraId === 'dms') aliases.push("dms (department of music and sing)");
+      var roles = Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[];
+      var hasDepartmentRole = roles.some(function(r){
+        var rType=String(r.scopeType||'').toLowerCase();
+        var rScope=String(r.scopeId||'');
+        var rDept=tagNormalizeRole(r.idara||'');
+        var rTitle=tagNormalizeRole(r.cheo||'');
+        return rType==='idara' && rScope===idaraId &&
+          aliases.indexOf(rDept)!==-1 && ['mwenyekiti','katibu'].indexOf(rTitle)!==-1;
+      });
+      if (hasDepartmentRole) return true;
+      // Utangamano na akaunti za zamani zenye wadhifa mmoja tu.
+      var leaderRole = churchRole;
+      if (leaderRole !== "mwenyekiti" && leaderRole !== "katibu") return false;
       return aliases.indexOf(role) !== -1;
     }
 
 
     var mtumiajiSasaLabel = "";
     var mtumiajiUsername = "";
+    var mtumiajiRolesSasa = [];
     var arifaList = [];
 
     function pataLastReadArifa() {
@@ -2742,6 +2763,36 @@
         options += '<option value="' + escapeMaandishiIdara(key) + '">' + escapeMaandishiIdara(name) + (m.simu ? ' · ' + escapeMaandishiIdara(m.simu) : '') + '</option>';
       });
       sel.innerHTML = options;
+    }
+
+    async function ongezaKiongoziAliyesajiliwaIdara() {
+      if (!idaraIliyofunguliwa || !anaRuhusaYaIdara(idaraIliyofunguliwa)) { alert('Huna ruhusa ya kuongeza kiongozi katika idara hii.'); return; }
+      var input=document.getElementById('kiongozi-username-existing');
+      var roleSel=document.getElementById('kiongozi-role-select');
+      var username=String(input&&input.value||'').trim().toLowerCase();
+      var cheo=String(roleSel&&roleSel.value||'').trim();
+      if(!username||!cheo){alert('Andika username na chagua cheo cha uongozi.');return;}
+      if(!window.pataKiongoziCloud){alert('Huduma ya akaunti za viongozi haijaanza.');return;}
+      var account=await window.pataKiongoziCloud(username);
+      if(!account||!account.passHash){alert('Username hii haijapatikana kwenye akaunti za viongozi. Hakikisha ni username sahihi.');return;}
+      var dept=IDARA_LIST.find(function(x){return x.id===idaraIliyofunguliwa;});
+      if(!dept){alert('Idara haijatambulika.');return;}
+      if(!window.sajiliKiongoziCloud){alert('Huduma ya usajili wa viongozi haijaanza.');return;}
+      var result=await window.sajiliKiongoziCloud({jina:account.jina,simu:account.simu||'',idara:dept.jina,cheo:cheo,username:username,passHash:account.passHash,scopeType:'idara',scopeId:idaraIliyofunguliwa});
+      if(result==='exists'){alert('Nafasi hii tayari imejazwa na kiongozi mwingine.');return;}
+      if(result!=='ok'){alert('Imeshindikana kuongeza kiongozi ('+String(result)+').');return;}
+      var d=idaraData[idaraIliyofunguliwa]||{};
+      d.viongozi=Array.isArray(d.viongozi)?d.viongozi:[];
+      if(d.viongozi.some(function(v){return String(v.username||'').toLowerCase()===username && String(v.cheo||'')===cheo;})){
+        alert('Kiongozi huyu tayari ameongezwa katika idara hii.');return;
+      }
+      d.viongozi.push({jina:account.jina,cheo:cheo,username:username,memberId:'account:'+username,simu:account.simu||'',tareheKuteuliwa:new Date().toISOString()});
+      await hifadhiDataYoteIdara(idaraIliyofunguliwa);
+      mtumiajiRolesSasa=Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[];
+      if(username===mtumiajiUsername){tagHifadhiKikao();}
+      if(input)input.value='';
+      jazaMaelezoYaIdara();
+      alert('Kiongozi ameongezwa kwenye idara hii bila kujisajili tena kama mwanachama.');
     }
 
     function ongezaKiongoziIdara() {
