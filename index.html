@@ -238,6 +238,13 @@
       box-shadow:0 3px 10px rgba(13,65,46,.07); display:flex; align-items:center; gap:9px;
       min-width:0; min-height:82px; overflow:hidden; transition:transform .16s ease,box-shadow .16s ease;
     }
+    .tag-zone-inner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+    .tag-zone-file-card{min-width:0;min-height:112px;padding:12px 5px;border:1px solid #dce8e1;border-radius:14px;background:linear-gradient(145deg,#fff,#f5faf7);box-shadow:0 3px 10px rgba(13,65,46,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#14513f;cursor:pointer;text-align:center;}
+    .tag-zone-file-card>span{font-size:30px;line-height:1.1;}
+    .tag-zone-file-card strong{font-size:12px;line-height:1.2;overflow-wrap:anywhere;}
+    .tag-zone-file-card small{font-size:9px;color:#64756b;line-height:1.2;}
+    .tag-zone-file-card:active{transform:scale(.97);}
+    @media(max-width:360px){.tag-zone-inner-grid{gap:7px;}.tag-zone-file-card{min-height:102px;padding:8px 3px;}.tag-zone-file-card strong{font-size:11px;}}
     /* TAG_SHEMASI_FILE_GRID_V1: Mafaili ya Zone katika mpangilio wa 3 kwa mstari */
     #grid-shemasi { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     #grid-shemasi .kadi-idara-btn {
@@ -1463,8 +1470,28 @@
           </div>
         </div>
 
+        <!-- TAG_ZONE_INNER_FILES_V1 -->
+        <div id="tag-zone-inner-files">
+          <p style="font-size:13px;color:#64756b;margin:0 0 12px;">Chagua faili unalotaka kufungua ndani ya Zone hili:</p>
+          <div class="tag-zone-inner-grid">
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('usajili')"><span>📝</span><strong>Usajili</strong><small>Sajili mshirika</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('orodha')"><span>👥</span><strong>Washirika</strong><small>Orodha na ripoti</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('dashboard')"><span>📊</span><strong>Dashboard</strong><small>Takwimu za Zone</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('viongozi')"><span>🛡️</span><strong>Viongozi</strong><small>Shemasi na Katibu</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('ripoti-shemasi')"><span>📄</span><strong>Ripoti Shemasi</strong><small>Pakua ripoti</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('ripoti-katibu')"><span>📑</span><strong>Ripoti Katibu</strong><small>Pakua ripoti</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('majukumu')"><span>📅</span><strong>Majukumu</strong><small>Ratiba na taarifa</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('mahudhurio')"><span>📋</span><strong>Mahudhurio</strong><small>Huduma za Zone</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('muhtasari')"><span>📁</span><strong>Muhtasari</strong><small>Taarifa za Zone</small></button>
+          </div>
+        </div>
+        <div id="tag-zone-file-toolbar" style="display:none;margin:0 0 12px;">
+          <button type="button" class="kitufe-rudi-idara" onclick="rudiMafailiShemasi()">← Rudi kwenye mafaili ya Zone</button>
+          <strong id="tag-zone-file-title" style="display:block;color:#145c43;font-size:18px;margin:4px 0 10px;"></strong>
+        </div>
+
         <!-- TAG_ZONE_REGISTRATION_V1 -->
-        <div class="sehemu-ndogo" id="tag-zone-registration-panel">
+        <div class="sehemu-ndogo" id="tag-zone-registration-panel" style="display:none;">
           <h3>📝 Usajili wa Washirika wa Zone</h3>
           <p style="font-size:13px;color:#64756b;">Sajili mshirika moja kwa moja kwenye Zone hili. Mfumo utapanga kundi lake kulingana na jinsia na umri.</p>
           <div class="fomu-ndogo" id="tag-zone-registration-form">
@@ -1489,7 +1516,7 @@
         </div>
 
         <!-- TAG_ZONE_MEMBER_DASHBOARD: Takwimu za washirika wa Zone -->
-        <div class="sehemu-ndogo" id="tag-zone-members-dashboard">
+        <div class="sehemu-ndogo" id="tag-zone-members-dashboard" style="display:none;">
           <h3>📊 Dashboard ya Washirika wa Zone</h3>
           <div id="tag-zone-member-cards" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;"></div>
           <div style="border-top:1px solid #d9e2dc;padding-top:12px;text-align:center;font-weight:800;font-size:18px;">
@@ -1504,7 +1531,7 @@
           </div>
         </div>
 
-        <div class="sehemu-ndogo">
+        <div class="sehemu-ndogo" id="tag-zone-leaders-panel" style="display:none;">
           <h3>👤 Viongozi wa Zone</h3>
           <p style="margin:6px 0; font-size:14px;"><strong>Shemasi wa Zone:</strong> <span id="onyesha-shemasi-zone">-</span></p>
           <p style="margin:6px 0; font-size:14px;"><strong>Shemasi Msaidizi:</strong> <span id="onyesha-shemasi-msaidizi">-</span></p>
@@ -1517,7 +1544,7 @@
           </div>
         </div>
 
-        <div class="sehemu-ndogo">
+        <div class="sehemu-ndogo" id="tag-zone-tasks-panel" style="display:none;">
           <h3>📋 Majukumu, Ratiba &amp; Taarifa za Zone</h3>
           <ul id="orodha-taarifa-shemasi" style="padding-left:18px; margin:0;"></ul>
           <div id="fomu-taarifa-shemasi" class="fomu-ndogo">
@@ -3406,6 +3433,7 @@
       const d = shemasiData.zones[z.id];
       const set = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value || '—'; };
       set('kichwa-shemasi-moja', z.name);
+      window.rudiMafailiShemasi();
       set('onyesha-shemasi-zone', d.shemasi);
       set('onyesha-shemasi-msaidizi', d.msaidizi);
       set('onyesha-katibu-shemasi', d.katibu);
@@ -3420,6 +3448,52 @@
       const editable=!!window.niKiongozi;
       ['fomu-wahudumu-shemasi','fomu-taarifa-shemasi','fomu-mahudhurio-shemasi','fomu-shemasi-mkuu'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=editable?'block':'none';});
     }
+    window.funguaFailiShemasi = function(file) {
+      const panels={
+        usajili:['tag-zone-registration-panel','📝 Usajili wa Washirika'],
+        orodha:['tag-zone-registration-panel','👥 Orodha ya Washirika na Ripoti'],
+        dashboard:['tag-zone-members-dashboard','📊 Dashboard ya Washirika'],
+        viongozi:['tag-zone-leaders-panel','🛡️ Viongozi wa Zone'],
+        'ripoti-shemasi':['tag-zone-registration-panel','📄 Ripoti ya Shemasi'],
+        'ripoti-katibu':['tag-zone-registration-panel','📑 Ripoti ya Katibu'],
+        majukumu:['tag-zone-tasks-panel','📅 Majukumu, Ratiba na Taarifa'],
+        mahudhurio:['tag-zone-tasks-panel','📋 Mahudhurio na Taarifa za Huduma'],
+        muhtasari:['tag-zone-members-dashboard','📁 Muhtasari wa Zone']
+      };
+      const selected=panels[file];if(!selected)return;
+      const menu=document.getElementById('tag-zone-inner-files');
+      const toolbar=document.getElementById('tag-zone-file-toolbar');
+      if(menu)menu.style.display='none';if(toolbar)toolbar.style.display='block';
+      const title=document.getElementById('tag-zone-file-title');if(title)title.textContent=selected[1];
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+      const panel=document.getElementById(selected[0]);if(panel)panel.style.display='block';
+      if(file==='ripoti-shemasi'||file==='ripoti-katibu'){
+        const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='block';
+        const buttons=reports?reports.querySelectorAll('button'):[];buttons.forEach(btn=>{btn.style.display=(file==='ripoti-shemasi'?btn.textContent.includes('Shemasi'):btn.textContent.includes('Katibu'))?'inline-block':'none';});
+      }
+      if(file==='usajili'){
+        const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='none';
+        const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='none';
+      } else {
+        const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='block';
+        if(file==='orodha'){
+          const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display=ruhusaRipotiZone()?'block':'none';
+          if(reports)reports.querySelectorAll('button').forEach(btn=>btn.style.display='inline-block');
+        }
+      }
+      if(file==='dashboard'||file==='muhtasari') onyeshaWashirikaZone();
+      if(file==='mahudhurio'){
+        const list=document.getElementById('orodha-taarifa-shemasi');if(list)list.parentElement.style.display='block';
+      }
+    };
+    window.rudiMafailiShemasi = function() {
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+      const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='block';
+      const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='none';
+      const menu=document.getElementById('tag-zone-inner-files');if(menu)menu.style.display='block';
+      const toolbar=document.getElementById('tag-zone-file-toolbar');if(toolbar)toolbar.style.display='none';
+    };
+
     window.funguaShemasiMoja = function(id) {
       shemasiIliyofunguliwa=id;
       const list=document.getElementById('shemasi-orodha-view'), detail=document.getElementById('shemasi-ndani-view');
