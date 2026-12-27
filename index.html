@@ -1499,13 +1499,14 @@
         <div id="tag-zone-inner-files">
           <p style="font-size:13px;color:#64756b;margin:0 0 12px;">Chagua faili unalotaka kufungua ndani ya Zone hili:</p>
           <div class="tag-zone-inner-grid">
-            <!-- TAG_ZONE_MINISTRY_FILES_V2 -->
-            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('dashboard')"><span>📊</span><strong>Dashboard</strong><small>Takwimu za Zone</small></button>
-            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('viongozi')"><span>🛡️</span><strong>Viongozi wa Zone</strong><small>Shemasi na Katibu</small></button>
-            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('usajili')"><span>📝</span><strong>Usajili wa Zone</strong><small>Sajili mshirika</small></button>
-            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('ratiba-ibada')"><span>📅</span><strong>Ratiba za Ibada</strong><small>Ratiba za Zone</small></button>
-            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('sadaka-ibada')"><span>💛</span><strong>Sadaka za Ibada</strong><small>Michango na makusanyo</small></button>
-            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('mipango-mwaka')"><span>🎯</span><strong>Mipango ya Mwaka</strong><small>Malengo na utekelezaji</small></button>
+            <!-- TAG_ZONE_ORDER_V3: mafaili kwa mpangilio wa uongozi -->
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('viongozi')"><span>🛡️</span><strong>1. Viongozi wa Zone</strong><small>Shemasi na Katibu</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('wanazoni')"><span>👥</span><strong>2. Wanazoni</strong><small>Orodha ya washirika</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('usajili')"><span>📝</span><strong>3. Sajili Mwanazone</strong><small>Sajili mshirika mpya</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('ratiba-ibada')"><span>📅</span><strong>4. Ratiba za Ibada</strong><small>Ibada kila Jumamosi</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('mahudhurio-ibada')"><span>📋</span><strong>5. Mahudhurio ya Ibada</strong><small>Rekodi ya waliohudhuria</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('sadaka-ibada')"><span>💛</span><strong>6. Sadaka ya Ibada</strong><small>Makusanyo ya ibada</small></button>
+            <button type="button" class="tag-zone-file-card" onclick="funguaFailiShemasi('mipango-mwaka')"><span>🎯</span><strong>7. Mipango ya Zone</strong><small>Malengo na utekelezaji</small></button>
           </div>
         </div>
         <div id="tag-zone-file-toolbar" style="display:none;margin:0 0 12px;">
@@ -1575,15 +1576,30 @@
         <!-- TAG_ZONE_MINISTRY_FILES_V2: Ratiba, Sadaka, Mipango -->
         <div class="sehemu-ndogo" id="tag-zone-schedule-panel" style="display:none;">
           <h3>📅 Ratiba za Ibada za Zone</h3>
-          <p style="font-size:13px;color:#64756b;">Ongeza ibada, tarehe, muda na mahali pa ibada za Zone hili.</p>
+          <p style="font-size:13px;color:#64756b;">Ratiba ya kawaida ya Zone ni kila Jumamosi. Rekodi tarehe, muda na mahali pa ibada.</p>
           <div class="fomu-ndogo" id="tag-zone-schedule-form">
-            <input id="tag-zone-schedule-name" type="text" placeholder="Aina ya ibada / shughuli">
+            <input id="tag-zone-schedule-name" type="text" placeholder="Aina ya ibada / shughuli" value="Ibada ya Jumamosi">
             <input id="tag-zone-schedule-date" type="date">
             <input id="tag-zone-schedule-time" type="time">
             <input id="tag-zone-schedule-place" type="text" placeholder="Mahali pa ibada">
             <button type="button" class="kitufe-ongeza" onclick="hifadhiTaarifaZone('ratiba')">💾 Hifadhi Ratiba</button>
           </div>
           <ul id="tag-zone-schedule-list" style="padding-left:18px;"></ul>
+        </div>
+        <div class="sehemu-ndogo" id="tag-zone-attendance-panel" style="display:none;">
+          <h3>📋 Mahudhurio ya Ibada ya Zone</h3>
+          <p style="font-size:13px;color:#64756b;">Rekodi mahudhurio ya ibada za kila Jumamosi.</p>
+          <div class="fomu-ndogo" id="tag-zone-attendance-form">
+            <input id="tag-zone-attendance-date" type="date">
+            <input id="tag-zone-attendance-service" type="text" placeholder="Ibada ya Jumamosi / aina ya ibada" value="Ibada ya Jumamosi">
+            <input id="tag-zone-attendance-men" type="number" min="0" step="1" inputmode="numeric" placeholder="Wanaume">
+            <input id="tag-zone-attendance-women" type="number" min="0" step="1" inputmode="numeric" placeholder="Wanawake">
+            <input id="tag-zone-attendance-boys" type="number" min="0" step="1" inputmode="numeric" placeholder="Watoto wa kiume">
+            <input id="tag-zone-attendance-girls" type="number" min="0" step="1" inputmode="numeric" placeholder="Watoto wa kike">
+            <input id="tag-zone-attendance-notes" type="text" placeholder="Maelezo ya ziada (si lazima)">
+            <button type="button" class="kitufe-ongeza" onclick="hifadhiTaarifaZone('mahudhurio')">💾 Hifadhi Mahudhurio</button>
+          </div>
+          <ul id="tag-zone-attendance-list" style="padding-left:18px;"></ul>
         </div>
         <div class="sehemu-ndogo" id="tag-zone-offerings-panel" style="display:none;">
           <h3>💛 Sadaka za Ibada za Zone</h3>
@@ -3480,6 +3496,7 @@
           taarifa: Array.isArray(old.taarifa) ? old.taarifa : [],
           mahudhurio: Array.isArray(old.mahudhurio) ? old.mahudhurio : [],
           ratibaIbada: Array.isArray(old.ratibaIbada) ? old.ratibaIbada : [],
+          mahudhurioIbada: Array.isArray(old.mahudhurioIbada) ? old.mahudhurioIbada : [],
           sadakaIbada: Array.isArray(old.sadakaIbada) ? old.sadakaIbada : [],
           mipangoMwaka: Array.isArray(old.mipangoMwaka) ? old.mipangoMwaka : []
         };
@@ -3534,12 +3551,13 @@
     }
     window.funguaFailiShemasi = function(file) {
       const titles={
-        usajili:'📝 Usajili wa Washirika wa Zone',
-        dashboard:'📊 Dashboard ya Zone',
         viongozi:'🛡️ Viongozi wa Zone',
-        'ratiba-ibada':'📅 Ratiba za Ibada',
-        'sadaka-ibada':'💛 Sadaka za Ibada',
-        'mipango-mwaka':'🎯 Mipango ya Mwaka'
+        wanazoni:'👥 Wanazoni',
+        usajili:'📝 Sajili Mwanazone',
+        'ratiba-ibada':'📅 Ratiba za Ibada za Kila Jumamosi',
+        'mahudhurio-ibada':'📋 Mahudhurio ya Ibada',
+        'sadaka-ibada':'💛 Sadaka ya Ibada',
+        'mipango-mwaka':'🎯 Mipango ya Zone'
       };
       if(!titles[file])return;
       const menu=document.getElementById('tag-zone-inner-files');
@@ -3548,7 +3566,7 @@
       if(toolbar)toolbar.style.display='block';
       const title=document.getElementById('tag-zone-file-title');
       if(title)title.textContent=titles[file];
-      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel','tag-zone-schedule-panel','tag-zone-attendance-panel','tag-zone-offerings-panel','tag-zone-plans-panel'].forEach(id=>{
         const el=document.getElementById(id);
         if(el){el.hidden=true;el.style.display='none';}
       });
@@ -3561,15 +3579,15 @@
       const form=document.getElementById('tag-zone-registration-form');
       const roster=document.getElementById('tag-zone-members-roster');
       const reports=document.getElementById('tag-zone-reports');
-      if(registration && (file==='usajili'||file==='orodha'||file==='ripoti-shemasi'||file==='ripoti-katibu')){
+      if(registration && (file==='usajili'||file==='wanazoni')){
         registration.hidden=false;registration.style.display='block';
       }
       if(regSection)regSection.style.display=file==='usajili'?'block':'none';
       if(form)form.style.display=file==='usajili'?'block':'none';
-      if(rosterSection)rosterSection.style.display=file==='orodha'?'block':'none';
-      if(roster)roster.style.display=file==='orodha'?'block':'none';
+      if(rosterSection)rosterSection.style.display=file==='wanazoni'?'block':'none';
+      if(roster)roster.style.display=file==='wanazoni'?'block':'none';
       if(reports){
-        const showReports=file==='ripoti-shemasi'||file==='ripoti-katibu'||(file==='orodha'&&ruhusaRipotiZone());
+        const showReports=file==='wanazoni'&&ruhusaRipotiZone();
         reports.style.display=showReports?'block':'none';
         reports.querySelectorAll('button').forEach(btn=>{
           btn.style.display=(file==='ripoti-shemasi'?btn.textContent.includes('Shemasi'):
@@ -3577,20 +3595,18 @@
             file==='orodha')?'inline-block':'none';
         });
       }
-      if(file==='dashboard'||file==='muhtasari'){
-        if(dashboard){dashboard.hidden=false;dashboard.style.display='block';}
-        onyeshaWashirikaZone();
-      }
       if(file==='viongozi'&&leaders){leaders.hidden=false;leaders.style.display='block';}
       const schedule=document.getElementById('tag-zone-schedule-panel');
+      const attendance=document.getElementById('tag-zone-attendance-panel');
       const offerings=document.getElementById('tag-zone-offerings-panel');
       const plans=document.getElementById('tag-zone-plans-panel');
       if(file==='ratiba-ibada'&&schedule){schedule.hidden=false;schedule.style.display='block';onyeshaTaarifaZone('ratiba');}
+      if(file==='mahudhurio-ibada'&&attendance){attendance.hidden=false;attendance.style.display='block';onyeshaTaarifaZone('mahudhurio');}
       if(file==='sadaka-ibada'&&offerings){offerings.hidden=false;offerings.style.display='block';onyeshaTaarifaZone('sadaka');}
       if(file==='mipango-mwaka'&&plans){plans.hidden=false;plans.style.display='block';onyeshaTaarifaZone('mpango');}
     };
     window.rudiMafailiShemasi = function() {
-      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel','tag-zone-schedule-panel','tag-zone-offerings-panel','tag-zone-plans-panel'].forEach(id=>{const el=document.getElementById(id);if(el){el.hidden=true;el.style.display='none';}});
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel','tag-zone-schedule-panel','tag-zone-attendance-panel','tag-zone-offerings-panel','tag-zone-plans-panel'].forEach(id=>{const el=document.getElementById(id);if(el){el.hidden=true;el.style.display='none';}});
       const regSection=document.getElementById('tag-zone-registration-section');if(regSection)regSection.style.display='none';
       const rosterSection=document.getElementById('tag-zone-roster-section');if(rosterSection)rosterSection.style.display='none';
       const form=document.getElementById('tag-zone-registration-form');if(form)form.style.display='none';
@@ -3787,6 +3803,7 @@
       const d=shemasiData.zones[shemasiIliyofunguliwa];
       const config={
         ratiba:{data:d.ratibaIbada||[],list:'tag-zone-schedule-list'},
+        mahudhurio:{data:d.mahudhurioIbada||[],list:'tag-zone-attendance-list'},
         sadaka:{data:d.sadakaIbada||[],list:'tag-zone-offerings-list'},
         mpango:{data:d.mipangoMwaka||[],list:'tag-zone-plans-list'}
       }[type];
@@ -3796,7 +3813,8 @@
       let total=0;
       config.data.forEach(item=>{
         const li=document.createElement('li');
-        if(type==='ratiba')li.textContent=[item.tarehe,item.muda,item.jina,item.mahali].filter(Boolean).join(' • ');
+        if(type==='ratiba')li.textContent=[item.marudio||'Kila Jumamosi',item.tarehe,item.muda,item.jina,item.mahali].filter(Boolean).join(' • ');
+        else if(type==='mahudhurio')li.textContent=[item.tarehe,item.ibada,'Wanaume: '+item.wanaume,'Wanawake: '+item.wanawake,'Watoto wa kiume: '+item.watotoKiume,'Watoto wa kike: '+item.watotoKike,item.maelezo].filter(Boolean).join(' • ');
         else if(type==='sadaka'){total+=Number(item.kiasi)||0;li.textContent=[item.tarehe,item.ibada,'TSh '+(Number(item.kiasi)||0).toLocaleString('en-US'),item.maelezo].filter(Boolean).join(' • ');}
         else li.textContent=[item.tarehe,item.jina,item.hali,item.maelezo].filter(Boolean).join(' • ');
         box.appendChild(li);
@@ -3811,8 +3829,12 @@
       const val=id=>document.getElementById(id)?.value?.trim()||'';
       let item,arr;
       if(type==='ratiba'){
-        item={jina:val('tag-zone-schedule-name'),tarehe:val('tag-zone-schedule-date'),muda:val('tag-zone-schedule-time'),mahali:val('tag-zone-schedule-place')};
+        item={jina:val('tag-zone-schedule-name')||'Ibada ya Jumamosi',tarehe:val('tag-zone-schedule-date'),muda:val('tag-zone-schedule-time'),mahali:val('tag-zone-schedule-place'),marudio:'Kila Jumamosi'};
         arr='ratibaIbada';if(!item.jina||!item.tarehe){alert('Jaza aina ya ibada na tarehe.');return;}
+      } else if(type==='mahudhurio'){
+        const count=id=>Math.max(0,Math.floor(Number(val(id))||0));
+        item={tarehe:val('tag-zone-attendance-date'),ibada:val('tag-zone-attendance-service')||'Ibada ya Jumamosi',wanaume:count('tag-zone-attendance-men'),wanawake:count('tag-zone-attendance-women'),watotoKiume:count('tag-zone-attendance-boys'),watotoKike:count('tag-zone-attendance-girls'),maelezo:val('tag-zone-attendance-notes')};
+        arr='mahudhurioIbada';if(!item.tarehe){alert('Chagua tarehe ya ibada.');return;}
       } else if(type==='sadaka'){
         item={tarehe:val('tag-zone-offering-date'),ibada:val('tag-zone-offering-service'),kiasi:Math.max(0,Number(val('tag-zone-offering-amount'))||0),maelezo:val('tag-zone-offering-notes')};
         arr='sadakaIbada';if(!item.tarehe||!item.ibada||!item.kiasi){alert('Jaza tarehe, ibada na kiasi cha sadaka.');return;}
@@ -3823,7 +3845,7 @@
       d[arr].push(item);
       const ok=window.hifadhiShemasiCloud?await window.hifadhiShemasiCloud(shemasiData):false;
       if(!ok){d[arr].pop();return;}
-      ['tag-zone-schedule-name','tag-zone-schedule-date','tag-zone-schedule-time','tag-zone-schedule-place','tag-zone-offering-date','tag-zone-offering-service','tag-zone-offering-amount','tag-zone-offering-notes','tag-zone-plan-title','tag-zone-plan-date','tag-zone-plan-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+      ['tag-zone-schedule-name','tag-zone-schedule-date','tag-zone-schedule-time','tag-zone-schedule-place','tag-zone-attendance-date','tag-zone-attendance-service','tag-zone-attendance-men','tag-zone-attendance-women','tag-zone-attendance-boys','tag-zone-attendance-girls','tag-zone-attendance-notes','tag-zone-offering-date','tag-zone-offering-service','tag-zone-offering-amount','tag-zone-offering-notes','tag-zone-plan-title','tag-zone-plan-date','tag-zone-plan-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
       onyeshaTaarifaZone(type);
       alert('Taarifa zimehifadhiwa kwenye Cloud kwa Zone hili.');
     };
