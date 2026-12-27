@@ -3206,7 +3206,7 @@
   </script>
 
   <!-- FIREBASE CLOUD DATABASE -->
-  <script>window.addEventListener("error",function(e){var el=document.getElementById("hali-cloud");if(el&&!window.tagFirebaseReady){el.textContent="🔴 Sehemu ya Firebase haijaanza: "+(e.message||"kagua mtandao/HTTPS");el.style.color="#b91c1c";}});</script>
+  <script>window.addEventListener("error",function(e){var el=document.getElementById("hali-cloud");if(el&&!window.tagFirebaseReady){var detail=e.message||(e.target&&e.target.src?("Imeshindwa kupakia: "+e.target.src):"Hitilafu ya JavaScript");el.textContent="🔴 Firebase haijaanza: "+detail;el.style.color="#b91c1c";}},true);window.addEventListener("unhandledrejection",function(e){var el=document.getElementById("hali-cloud");if(el&&!window.tagFirebaseReady){var r=e.reason;el.textContent="🔴 Firebase haijaanza: "+(r&&(r.message||r.code)||"Hitilafu ya kuanzisha huduma");el.style.color="#b91c1c";}});</script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
