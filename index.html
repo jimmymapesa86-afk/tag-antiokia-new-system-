@@ -3442,6 +3442,16 @@
       const values={ 'tag-zone-count-wanaume':d.wanaume, 'tag-zone-count-wanawake':d.wanawake, 'tag-zone-count-boys':d.watotoKiume, 'tag-zone-count-girls':d.watotoKike };
       Object.keys(values).forEach(id=>{const el=document.getElementById(id);if(el && document.activeElement!==el)el.value=values[id]||0;});
     }
+    function ruhusaRipotiZone() {
+      if(!window.niKiongozi && !niKiongozi)return false;
+      const role=String(window.mtumiajiCheoSasa||'').toLowerCase().replace(/\s+/g,' ').trim();
+      const scope=String(jukumuMtumiaji||'').toLowerCase().replace(/\s+/g,' ').trim();
+      const zone=(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||'';
+      const zoneScope=String(zone).toLowerCase().trim();
+      const senior=['mchungaji kiongozi','katibu wa kanisa','mzee kiongozi','uongozi mkuu'];
+      if(senior.includes(role)||senior.includes(scope))return true;
+      return ['shemasi wa zoni','shemasi msaidizi','katibu wa zoni'].includes(role) && scope===zoneScope;
+    }
     function washirikaWaZoneSasa() {
       if(!shemasiIliyofunguliwa)return [];
       return (window.tagMembers || tagMembers || []).filter(m=>m && m.scope==='zone' && m.zoneId===shemasiIliyofunguliwa);
@@ -3461,7 +3471,9 @@
       onyeshaDashboardWashirikaZone(d);
       const box=document.getElementById('tag-zone-members-roster');
       if(!box)return;
-      if(!list.length){box.innerHTML='<p style="color:#777;">Bado hakuna mshirika aliyesajiliwa kwenye Zone hili.</p>';}
+      const canView=ruhusaRipotiZone();
+      if(!canView){box.innerHTML='<p style="color:#777;">Orodha ya majina na simu inapatikana kwa Shemasi wa Zone, Katibu wa Zone na uongozi mkuu wa kanisa pekee.</p>';}
+      else if(!list.length){box.innerHTML='<p style="color:#777;">Bado hakuna mshirika aliyesajiliwa kwenye Zone hili.</p>';}
       else {
         const table=document.createElement('table');
         table.style.cssText='width:100%;border-collapse:collapse;font-size:13px;background:#fff;';
@@ -3475,7 +3487,7 @@
         table.appendChild(body);box.innerHTML='';box.appendChild(table);
       }
       const reports=document.getElementById('tag-zone-reports');
-      if(reports)reports.style.display=window.niKiongozi?'block':'none';
+      if(reports)reports.style.display=canView?'block':'none';
     }
     window.sajiliMshirikaZone = async function() {
       if(!shemasiIliyofunguliwa){alert('Fungua Zone kwanza.');return;}
@@ -3501,7 +3513,7 @@
       if(btn){btn.disabled=false;btn.textContent='💾 Sajili Mshirika';}
     };
     window.pakuaRipotiWashirikaZone = function(role) {
-      if(!window.niKiongozi){alert('Ripoti hizi zinahitaji kuingia kama kiongozi wa kanisa.');return;}
+      if(!ruhusaRipotiZone()){alert('Ripoti hizi zinapatikana kwa Shemasi wa Zone, Katibu wa Zone na uongozi mkuu wa kanisa wa Zone hili pekee.');return;}
       if(!shemasiIliyofunguliwa)return;
       const list=washirikaWaZoneSasa();
       const zone=(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||shemasiIliyofunguliwa;
