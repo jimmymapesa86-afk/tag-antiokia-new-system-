@@ -1451,9 +1451,11 @@
           <h3>👤 Viongozi wa Zone</h3>
           <p style="margin:6px 0; font-size:14px;"><strong>Shemasi wa Zone:</strong> <span id="onyesha-shemasi-zone">-</span></p>
           <p style="margin:6px 0; font-size:14px;"><strong>Shemasi Msaidizi:</strong> <span id="onyesha-shemasi-msaidizi">-</span></p>
+          <p style="margin:6px 0; font-size:14px;"><strong>Katibu wa Zone:</strong> <span id="onyesha-katibu-shemasi">-</span></p>
           <div id="fomu-wahudumu-shemasi" class="fomu-ndogo" style="margin-top:8px;">
             <input type="text" id="input-shemasi-zone" placeholder="Jina la Shemasi wa Zone">
             <input type="text" id="input-shemasi-msaidizi" placeholder="Jina la Shemasi Msaidizi">
+            <input type="text" id="input-shemasi-katibu" placeholder="Jina la Katibu wa Zone">
             <button class="kitufe-ongeza" onclick="hifadhiViongoziZone()">Hifadhi Viongozi wa Zone</button>
           </div>
         </div>
@@ -3294,13 +3296,121 @@
       try { await setDoc(doc(db, "kanisa", "matangazo"), { orodha: orodha }); } catch (e) {}
     };
 
+
+    // === MAREKEBISHO YA SEHEMU YA MASHEMASI NA ZONE ===
+    let shemasiData = { shemasiMkuu: '', zones: {} };
+    let shemasiIliyofunguliwa = null;
+    const TAG_SHEMASI_ZONES = [
+      {id:'antiokia',name:'Antiokia'},{id:'efeso',name:'Efeso'},
+      {id:'yerusalemu',name:'Yerusalemu'},{id:'maranatha',name:'Maranatha'},
+      {id:'galilaya',name:'Galilaya'},{id:'patmo',name:'Patmo'},
+      {id:'betlehemu',name:'Betlehemu'},{id:'yudea',name:'Yudea'},
+      {id:'nazareti',name:'Nazareti'},{id:'bethania',name:'Bethania'}
+    ];
+    function hakikishaMuundoShemasi() {
+      if (!shemasiData || typeof shemasiData !== 'object') shemasiData = {};
+      if (!shemasiData.zones || typeof shemasiData.zones !== 'object') shemasiData.zones = {};
+      if (typeof shemasiData.shemasiMkuu !== 'string') shemasiData.shemasiMkuu = shemasiData.shemasiMkuu || '';
+      TAG_SHEMASI_ZONES.forEach(z => {
+        const old = shemasiData.zones[z.id] || {};
+        shemasiData.zones[z.id] = {
+          shemasi: old.shemasi || '', msaidizi: old.msaidizi || '',
+          katibu: old.katibu || '', taarifa: Array.isArray(old.taarifa) ? old.taarifa : [],
+          mahudhurio: Array.isArray(old.mahudhurio) ? old.mahudhurio : []
+        };
+      });
+    }
+    function onyeshaGridShemasi() {
+      hakikishaMuundoShemasi();
+      const grid = document.getElementById('grid-shemasi');
+      if (!grid) return;
+      grid.innerHTML = '';
+      TAG_SHEMASI_ZONES.forEach(z => {
+        const d = shemasiData.zones[z.id];
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'kadi-idara-btn';
+        card.innerHTML = '<span class="logo-idara-dogo">🛡️</span><span><strong></strong><small class="idara-maelezo"></small><small class="idara-fungua">FUNGUA ZONE →</small></span>';
+        card.querySelector('strong').textContent = z.name;
+        card.querySelector('.idara-maelezo').textContent = d.shemasi ? 'Shemasi: ' + d.shemasi : 'Viongozi hawajat 등록wa bado';
+        card.addEventListener('click', () => window.funguaShemasiMoja(z.id));
+        grid.appendChild(card);
+      });
+    }
+    function jazaMaelezoYaShemasi() {
+      const z = TAG_SHEMASI_ZONES.find(x => x.id === shemasiIliyofunguliwa);
+      if (!z) return;
+      const d = shemasiData.zones[z.id];
+      const set = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value || '—'; };
+      set('kichwa-shemasi-moja', z.name);
+      set('onyesha-shemasi-zone', d.shemasi);
+      set('onyesha-shemasi-msaidizi', d.msaidizi);
+      set('onyesha-katibu-shemasi', d.katibu);
+      const mkuu=document.getElementById('onyesha-shemasi-mkuu');
+      if(mkuu) mkuu.textContent=shemasiData.shemasiMkuu || 'Hajatajwa bado';
+      const list=document.getElementById('orodha-taarifa-shemasi');
+      if(list){list.innerHTML=''; d.taarifa.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.appendChild(li);});}
+      const a=document.getElementById('input-shemasi-zone'), b=document.getElementById('input-shemasi-msaidizi'), c=document.getElementById('input-shemasi-katibu');
+      if(a)a.value=d.shemasi;if(b)b.value=d.msaidizi;if(c)c.value=d.katibu;
+      const editable=!!window.niKiongozi;
+      ['fomu-wahudumu-shemasi','fomu-taarifa-shemasi','fomu-mahudhurio-shemasi','fomu-shemasi-mkuu'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=editable?'block':'none';});
+    }
+    window.funguaShemasiMoja = function(id) {
+      shemasiIliyofunguliwa=id;
+      const list=document.getElementById('shemasi-orodha-view'), detail=document.getElementById('shemasi-ndani-view');
+      if(list)list.style.display='none';if(detail)detail.style.display='block';
+      jazaMaelezoYaShemasi();
+    };
+    window.fungaShemasiMoja = function() {
+      shemasiIliyofunguliwa=null;
+      const list=document.getElementById('shemasi-orodha-view'), detail=document.getElementById('shemasi-ndani-view');
+      if(list)list.style.display='block';if(detail)detail.style.display='none';
+      onyeshaGridShemasi();
+    };
+    window.hifadhiShemasiMkuu = async function() {
+      if(!window.niKiongozi){alert('Ruhusa ya kiongozi inahitajika.');return;}
+      const el=document.getElementById('input-shemasi-mkuu');if(!el)return;
+      shemasiData.shemasiMkuu=el.value.trim();
+      if(window.hifadhiShemasiCloud)await window.hifadhiShemasiCloud(shemasiData);
+      onyeshaGridShemasi();jazaMaelezoYaShemasi();
+    };
+    window.hifadhiViongoziZone = async function() {
+      if(!window.niKiongozi){alert('Ruhusa ya kiongozi inahitajika.');return;}
+      if(!shemasiIliyofunguliwa)return;
+      const d=shemasiData.zones[shemasiIliyofunguliwa];
+      d.shemasi=(document.getElementById('input-shemasi-zone')?.value||'').trim();
+      d.msaidizi=(document.getElementById('input-shemasi-msaidizi')?.value||'').trim();
+      d.katibu=(document.getElementById('input-shemasi-katibu')?.value||'').trim();
+      if(window.hifadhiShemasiCloud)await window.hifadhiShemasiCloud(shemasiData);
+      jazaMaelezoYaShemasi();onyeshaGridShemasi();
+      alert('Viongozi wa Zone wamehifadhiwa.');
+    };
+    window.ongezaTaarifaShemasi = async function() {
+      if(!window.niKiongozi){alert('Ruhusa ya kiongozi inahitajika.');return;}
+      if(!shemasiIliyofunguliwa)return;
+      const el=document.getElementById('shemasi-taarifa'), value=el?.value.trim();
+      if(!value)return;
+      shemasiData.zones[shemasiIliyofunguliwa].taarifa.push(value);
+      if(window.hifadhiShemasiCloud)await window.hifadhiShemasiCloud(shemasiData);
+      if(el)el.value='';jazaMaelezoYaShemasi();
+    };
+    window.ongezaMahudhurioShemasi = async function() {
+      if(!window.niKiongozi||!shemasiIliyofunguliwa)return;
+      const el=document.getElementById('shemasi-mahudhurio'), value=el?.value.trim();if(!value)return;
+      shemasiData.zones[shemasiIliyofunguliwa].mahudhurio.push({tarehe:new Date().toISOString(),maelezo:value});
+      if(window.hifadhiShemasiCloud)await window.hifadhiShemasiCloud(shemasiData);
+      el.value='';alert('Mahudhurio yamehifadhiwa.');
+    };
+    hakikishaMuundoShemasi();
+    window.hakikishaMuundoShemasi=hakikishaMuundoShemasi;
+    window.onyeshaGridShemasi=onyeshaGridShemasi;
+
     onSnapshot(doc(db, "kanisa", "shemasi"), (snap) => {
       if (snap.exists() && snap.data().data) {
         shemasiData = snap.data().data;
-        hakikishaMuundoShemasi();
-        onyeshaGridShemasi();
-        if (shemasiIliyofunguliwa) jazaMaelezoYaShemasi();
       }
+      hakikishaMuundoShemasi();
+      onyeshaGridShemasi();
+      if (shemasiIliyofunguliwa) jazaMaelezoYaShemasi();
     });
 
     window.hifadhiShemasiCloud = async function(data) {
