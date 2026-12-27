@@ -1268,6 +1268,26 @@
         <div class="sehemu-ndogo" id="sehemu-uongozi-idara">
           <h3>👤 Majina ya Viongozi</h3>
           <ul id="orodha-viongozi-idara" style="padding-left:18px; margin:0;"></ul>
+
+          <div id="fomu-jisajili-kiongozi-idara" class="fomu-ndogo" style="display:block;margin:14px 0;padding:14px;border:1px solid #c9dfd3;border-radius:12px;background:#f3faf6;">
+            <h4 style="margin:0 0 8px;color:#174b3b;">📝 Jisajili kama Kiongozi wa Idara hii</h4>
+            <p style="font-size:13px;color:#52675d;margin:0 0 10px;">Jaza taarifa zako hapa. Kama tayari una akaunti ya uongozi, tumia username na password zilezile. Akaunti yako itaongezewa cheo hiki bila kutengeneza akaunti ya pili.</p>
+            <label for="idara-self-jina">Jina kamili</label>
+            <input id="idara-self-jina" type="text" autocomplete="name" placeholder="Andika jina lako kamili" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0 10px;">
+            <label for="idara-self-simu">Namba ya simu</label>
+            <input id="idara-self-simu" type="tel" autocomplete="tel" placeholder="Mf. 07XXXXXXXX" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0 10px;">
+            <label for="idara-self-username">Username yako</label>
+            <input id="idara-self-username" type="text" autocomplete="username" placeholder="Username unayotumia kuingia" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0 10px;">
+            <label for="idara-self-password">Password yako</label>
+            <input id="idara-self-password" type="password" autocomplete="current-password" placeholder="Tumia password yako ya sasa" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0 10px;">
+            <label for="idara-self-role">Cheo unachoomba</label>
+            <select id="idara-self-role" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0 12px;">
+              <option value="">-- Chagua cheo --</option><option>Mwenyekiti</option><option>Makamu Mwenyekiti</option><option>Katibu</option><option>Katibu Msaidizi</option><option>Mweka Hazina</option><option>Msaidizi wa Mweka Hazina</option><option>Mchungaji</option><option>Mshauri wa Idara</option>
+            </select>
+            <button type="button" class="kitufe-ongeza" id="btn-jisajili-kiongozi-idara" onclick="jisajiliMwenyeweKiongoziIdara()" style="width:100%;">Jisajili kwenye Idara hii</button>
+            <div id="ujumbe-jisajili-kiongozi-idara" role="status" aria-live="polite" style="display:none;margin-top:10px;font-size:13px;"></div>
+          </div>
+
           <div id="fomu-viongozi-idara" class="fomu-ndogo">
             <p style="font-size:12px;color:#64756b;margin:0 0 8px;">Chagua mwanachama aliyesajiliwa tayari. Hatutengenezi usajili wa pili wa kiongozi.</p>
             <label for="kiongozi-member-select">Chagua mwanachama</label>
@@ -2777,6 +2797,49 @@
         options += '<option value="' + escapeMaandishiIdara(key) + '">' + escapeMaandishiIdara(name) + (m.simu ? ' · ' + escapeMaandishiIdara(m.simu) : '') + '</option>';
       });
       sel.innerHTML = options;
+    }
+
+    async function jisajiliMwenyeweKiongoziIdara() {
+      var btn=document.getElementById('btn-jisajili-kiongozi-idara');
+      var msg=document.getElementById('ujumbe-jisajili-kiongozi-idara');
+      function taarifa(text,kosa){if(msg){msg.textContent=text;msg.style.display='block';msg.style.color=kosa?'#a12626':'#176044';}}
+      if(!idaraIliyofunguliwa){taarifa('Fungua idara unayotaka kujiunga nayo kwanza.',true);return;}
+      var jina=String(document.getElementById('idara-self-jina').value||'').trim();
+      var simu=String(document.getElementById('idara-self-simu').value||'').trim();
+      var username=String(document.getElementById('idara-self-username').value||'').trim().toLowerCase().replace(/\s+/g,'');
+      var password=String(document.getElementById('idara-self-password').value||'');
+      var cheo=String(document.getElementById('idara-self-role').value||'').trim();
+      if(!jina||!username||!password||!cheo){taarifa('Jaza jina, username, password na uchague cheo.',true);return;}
+      if(password.length<4){taarifa('Password iwe na angalau herufi/namba 4.',true);return;}
+      if(!window.sajiliKiongoziCloud||!window.pataKiongoziCloud){taarifa('Huduma ya akaunti haijaanza. Hakikisha mtandao upo kisha jaribu tena.',true);return;}
+      var dept=IDARA_LIST.find(function(x){return x.id===idaraIliyofunguliwa;});
+      if(!dept){taarifa('Idara haijatambulika. Fungua upya ukurasa wa idara.',true);return;}
+      if(btn){btn.disabled=true;btn.textContent='Inasajili...';}
+      try{
+        var hash=await badiliPasswordKuwaHash(password);
+        var account=await window.pataKiongoziCloud(username);
+        if(account){
+          if(!account.passHash||account.passHash!==hash){taarifa('Password si sahihi kwa username hii. Tumia password ileile ya akaunti yako.',true);return;}
+          jina=account.jina||jina;simu=account.simu||simu;
+        }
+        var result=await window.sajiliKiongoziCloud({jina:jina,simu:simu,idara:dept.jina,cheo:cheo,username:username,passHash:hash,scopeType:'idara',scopeId:idaraIliyofunguliwa});
+        if(result==='exists'){taarifa('Cheo hiki tayari kimechukuliwa na kiongozi mwingine katika idara hii. Chagua cheo kingine au wasiliana na uongozi.',true);return;}
+        if(result==='already_registered'){taarifa('Akaunti yako tayari imesajiliwa kwenye cheo hiki katika idara hii. Hakuna haja ya kujisajili tena.',true);return;}
+        if(result!=='ok'){taarifa('Usajili haukukamilika: '+String(result)+'. Jaribu tena au wasiliana na msimamizi.',true);return;}
+        var d=idaraData[idaraIliyofunguliwa]||{};d.viongozi=Array.isArray(d.viongozi)?d.viongozi:[];
+        if(!d.viongozi.some(function(v){return String(v.username||'').toLowerCase()===username&&String(v.cheo||'').toLowerCase()===cheo.toLowerCase();})){
+          d.viongozi.push({jina:jina,cheo:cheo,username:username,memberId:'account:'+username,simu:simu,tareheKuteuliwa:new Date().toISOString()});
+          await hifadhiDataYoteIdara(idaraIliyofunguliwa);
+        }
+        mtumiajiUsername=username;mtumiajiSasaLabel=jina;niKiongozi=true;
+        mtumiajiRolesSasa=Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[];
+        mtumiajiRolesSasa.push({jina:jina,cheo:cheo,idara:dept.jina,scopeType:'idara',scopeId:idaraIliyofunguliwa});
+        if(!window.mtumiajiCheoSasa)window.mtumiajiCheoSasa=cheo;
+        tagHifadhiKikao();jazaMaelezoYaIdara();
+        document.getElementById('idara-self-password').value='';
+        taarifa('Hongera! Usajili wako umefanikiwa. Umeongezwa kama '+cheo+' wa '+dept.jina+'. Tumia username na password hizi hizi kuingia tena.',false);
+      }catch(err){console.error('Usajili binafsi wa idara:',err);taarifa('Usajili umeshindikana: '+(err.code||err.message||'Kosa la mtandao. Jaribu tena.'),true);}
+      finally{if(btn){btn.disabled=false;btn.textContent='Jisajili kwenye Idara hii';}}
     }
 
     async function ongezaKiongoziAliyesajiliwaIdara() {
