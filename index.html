@@ -241,6 +241,9 @@
       box-shadow:0 3px 10px rgba(13,65,46,.07); display:flex; align-items:center; gap:9px;
       min-width:0; min-height:82px; overflow:hidden; transition:transform .16s ease,box-shadow .16s ease;
     }
+    .tag-zone-overview-card{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:12px 6px;text-align:center;min-width:0;}
+    .tag-zone-overview-card strong{display:block;font-size:25px;line-height:1.2;}
+    .tag-zone-overview-card span{display:block;font-size:11px;margin-top:5px;line-height:1.25;}
     .tag-zone-inner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
     .tag-zone-file-card{min-width:0;min-height:112px;padding:12px 5px;border:1px solid #dce8e1;border-radius:14px;background:linear-gradient(145deg,#fff,#f5faf7);box-shadow:0 3px 10px rgba(13,65,46,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#14513f;cursor:pointer;text-align:center;}
     .tag-zone-file-card>span{font-size:30px;line-height:1.1;}
@@ -1470,6 +1473,25 @@
           <div>
             <h2 id="kichwa-shemasi-moja" style="border:none; padding:0; margin:0;">Zone</h2>
             <span style="font-size:12px; color:#666;">Uongozi wa Mashemasi wa Zone</span>
+          </div>
+        </div>
+
+        <!-- TAG_ZONE_OVERVIEW_DASHBOARD_V1 -->
+        <div id="tag-zone-overview-dashboard" style="background:linear-gradient(145deg,#0b3f33,#17634d);color:#fff;border-radius:18px;padding:16px;margin:14px 0 18px;box-shadow:0 5px 14px rgba(10,60,45,.14);">
+          <div style="text-align:center;margin-bottom:12px;">
+            <div style="font-size:34px;">🛡️</div>
+            <h3 id="tag-zone-dashboard-name" style="color:#fff;margin:4px 0;border:0;padding:0;font-size:22px;">Zone</h3>
+            <div style="font-size:12px;opacity:.85;">DASHBOARD YA WASHIRIKA WA ZONE</div>
+          </div>
+          <div id="tag-zone-overview-cards" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;">
+            <div class="tag-zone-overview-card"><strong id="tag-zone-overview-men">0</strong><span>👨 Wanaume</span></div>
+            <div class="tag-zone-overview-card"><strong id="tag-zone-overview-women">0</strong><span>👩 Wanawake</span></div>
+            <div class="tag-zone-overview-card"><strong id="tag-zone-overview-boys">0</strong><span>👦 Watoto wa kiume</span></div>
+            <div class="tag-zone-overview-card"><strong id="tag-zone-overview-girls">0</strong><span>👧 Watoto wa kike</span></div>
+          </div>
+          <div style="border-top:1px solid #ffffff55;margin-top:12px;padding-top:12px;text-align:center;">
+            <strong id="tag-zone-overview-total" style="display:block;font-size:38px;line-height:1.2;">0</strong>
+            <span style="font-size:13px;">JUMLA YA WASHIRIKA WALIOSAJILIWA</span>
           </div>
         </div>
 
@@ -3545,7 +3567,12 @@
       shemasiIliyofunguliwa=id;
       const list=document.getElementById('shemasi-orodha-view'), detail=document.getElementById('shemasi-ndani-view');
       if(list)list.style.display='none';if(detail)detail.style.display='block';
+      const backAll=detail?.querySelector(':scope > .kitufe-rudi-idara');if(backAll)backAll.style.display='inline-block';
+      const innerBack=document.getElementById('tag-zone-file-toolbar');if(innerBack)innerBack.style.display='none';
+      const innerFiles=document.getElementById('tag-zone-inner-files');if(innerFiles)innerFiles.style.display='block';
+      const overview=document.getElementById('tag-zone-overview-dashboard');if(overview)overview.style.display='block';
       jazaMaelezoYaShemasi();
+      if(typeof onyeshaWashirikaZone==='function')onyeshaWashirikaZone();
     };
     window.fungaShemasiMoja = function() {
       shemasiIliyofunguliwa=null;
@@ -3575,6 +3602,16 @@
         card.append(number,caption);box.appendChild(card);
       });
       if(totalEl)totalEl.textContent=String(total);
+      const overviewValues={
+        'tag-zone-overview-men':counts['Mwanaume'],
+        'tag-zone-overview-women':counts['Mwanamke'],
+        'tag-zone-overview-boys':counts['Mtoto wa kiume'],
+        'tag-zone-overview-girls':counts['Mtoto wa kike'],
+        'tag-zone-overview-total':list.length
+      };
+      Object.keys(overviewValues).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(overviewValues[id]);});
+      const zoneName=(TAG_SHEMASI_ZONES.find(z=>z.id===shemasiIliyofunguliwa)||{}).name||'Zone';
+      const nameEl=document.getElementById('tag-zone-dashboard-name');if(nameEl)nameEl.textContent=zoneName;
       const editable=!!window.niKiongozi;
       if(form)form.style.display=editable?'block':'none';
       const values={ 'tag-zone-count-wanaume':d.wanaume, 'tag-zone-count-wanawake':d.wanawake, 'tag-zone-count-boys':d.watotoKiume, 'tag-zone-count-girls':d.watotoKike };
