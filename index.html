@@ -3433,7 +3433,15 @@
       const d = shemasiData.zones[z.id];
       const set = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value || '—'; };
       set('kichwa-shemasi-moja', z.name);
-      window.rudiMafailiShemasi();
+      // Kila Zone likifunguliwa, onyesha mwanzo wa mafaili pekee.
+      const zoneMenu=document.getElementById('tag-zone-inner-files');
+      if(zoneMenu){zoneMenu.style.display='block';zoneMenu.hidden=false;}
+      const zoneToolbar=document.getElementById('tag-zone-file-toolbar');
+      if(zoneToolbar)zoneToolbar.style.display='none';
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const panel=document.getElementById(id);if(panel){panel.style.display='none';panel.hidden=true;}});
+      const zoneRoster=document.getElementById('tag-zone-members-roster');if(zoneRoster)zoneRoster.style.display='block';
+      const zoneReports=document.getElementById('tag-zone-reports');if(zoneReports)zoneReports.style.display='none';
+      const zoneGrid=zoneMenu?.querySelector('.tag-zone-inner-grid');if(zoneGrid)zoneGrid.style.display='grid';
       set('onyesha-shemasi-zone', d.shemasi);
       set('onyesha-shemasi-msaidizi', d.msaidizi);
       set('onyesha-katibu-shemasi', d.katibu);
@@ -3465,8 +3473,8 @@
       const toolbar=document.getElementById('tag-zone-file-toolbar');
       if(menu)menu.style.display='none';if(toolbar)toolbar.style.display='block';
       const title=document.getElementById('tag-zone-file-title');if(title)title.textContent=selected[1];
-      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
-      const panel=document.getElementById(selected[0]);if(panel)panel.style.display='block';
+      ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.display='none';el.hidden=true;}});
+      const panel=document.getElementById(selected[0]);if(panel){panel.hidden=false;panel.style.display='block';}
       if(file==='ripoti-shemasi'||file==='ripoti-katibu'){
         const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='block';
         const buttons=reports?reports.querySelectorAll('button'):[];buttons.forEach(btn=>{btn.style.display=(file==='ripoti-shemasi'?btn.textContent.includes('Shemasi'):btn.textContent.includes('Katibu'))?'inline-block':'none';});
@@ -3490,8 +3498,9 @@
       ['tag-zone-registration-panel','tag-zone-members-dashboard','tag-zone-leaders-panel','tag-zone-tasks-panel'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
       const roster=document.getElementById('tag-zone-members-roster');if(roster)roster.style.display='block';
       const reports=document.getElementById('tag-zone-reports');if(reports)reports.style.display='none';
-      const menu=document.getElementById('tag-zone-inner-files');if(menu)menu.style.display='block';
+      const menu=document.getElementById('tag-zone-inner-files');if(menu){menu.hidden=false;menu.style.display='block';}
       const toolbar=document.getElementById('tag-zone-file-toolbar');if(toolbar)toolbar.style.display='none';
+      const grid=menu?.querySelector('.tag-zone-inner-grid');if(grid)grid.style.display='grid';
     };
 
     window.funguaShemasiMoja = function(id) {
