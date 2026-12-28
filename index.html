@@ -992,6 +992,33 @@
   #ukurasa-nje *,#ukurasa-nje *:before,#ukurasa-nje *:after{animation:none!important;transition:none!important}
 }
 
+
+    /* TAG_ANNOUNCEMENTS_REFERENCE_STYLE_V2 */
+    #matangazo .tag-ann-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:205px;overflow:hidden;margin:0 0 16px;padding:22px 20px;border:2px solid #d6c16d;border-radius:24px;background:radial-gradient(ellipse at 78% 35%,rgba(255,218,132,.95) 0%,rgba(255,184,77,.45) 22%,transparent 43%),linear-gradient(120deg,#063d2d 0%,#07563d 48%,#153f32 72%,#e3a84e 100%);box-shadow:0 8px 20px rgba(10,58,40,.16);color:#fff}
+    #matangazo .tag-ann-hero:before{content:"";position:absolute;left:-8%;right:20%;bottom:-48%;height:88%;border-radius:50%;border-top:5px solid #e2bd4e;background:linear-gradient(165deg,transparent 10%,rgba(3,44,32,.92) 50%,rgba(3,44,32,.25));transform:rotate(-7deg);pointer-events:none}
+    #matangazo .tag-ann-hero-copy{position:relative;z-index:2;max-width:70%;text-shadow:0 2px 5px rgba(0,0,0,.25)}
+    #matangazo .tag-ann-hero-kicker{display:block;font-size:10px;letter-spacing:1.1px;font-weight:800;color:#f8e8b1;margin-bottom:9px}
+    #matangazo .tag-ann-hero h2{margin:0!important;padding:0!important;border:0!important;color:#fff!important;font-size:clamp(25px,6vw,39px)!important;line-height:1.02!important;font-weight:900;letter-spacing:.2px}
+    #matangazo .tag-ann-hero h2 em{font-style:normal;color:#f4cc55}
+    #matangazo .tag-ann-hero-line{display:block;width:78%;height:5px;margin:12px 0 8px;border-radius:100%;background:#e9c44f;transform:rotate(-3deg)}
+    #matangazo .tag-ann-hero-note{font-size:11px;font-weight:700;color:#f5f4e9}
+    #matangazo .tag-ann-hero-art{position:absolute;inset:0 0 0 auto;width:49%;pointer-events:none}
+    #matangazo .tag-ann-cross{position:absolute;right:29%;top:13px;font-size:92px;line-height:1;color:#3b2415;text-shadow:0 2px 4px rgba(255,255,255,.2)}
+    #matangazo .tag-ann-dove{position:absolute;right:8%;top:12px;font-size:37px}
+    #matangazo .tag-ann-bible{position:absolute;right:6%;bottom:8px;font-size:53px;filter:drop-shadow(0 5px 4px rgba(0,0,0,.25))}
+    #matangazo .tag-ann-megaphone{position:absolute;left:2%;top:43%;font-size:43px;transform:rotate(-12deg)}
+    #matangazo .tag-ann-hero-pill{position:absolute;right:14px;bottom:57px;z-index:3;padding:7px 13px;border-radius:999px;background:#fff;color:#104a36;border:2px solid #e5c34d;font-size:11px;font-weight:900;white-space:nowrap}
+    #matangazo .tag-ann-header{background:linear-gradient(120deg,#edf7f0,#fff)!important;border:1px solid #d5e5d9!important;border-radius:16px!important}
+    #matangazo .tag-ann-card{border:1px solid #cbded0!important;border-radius:17px!important;background:#edf5ef!important;box-shadow:0 4px 13px rgba(20,75,55,.08)!important}
+    #matangazo .tag-ann-card-head{background:linear-gradient(110deg,#064b35,#08704b)!important;border-bottom:0!important;padding:15px 16px!important}
+    #matangazo .tag-ann-card-head h3{color:#fff!important;font-size:17px!important;font-weight:850!important}
+    #matangazo .tag-ann-dept{background:#fff!important;color:#104b37!important;border:2px solid #e4c65d!important}
+    #matangazo .tag-ann-meta{background:#edf5ef!important;gap:8px!important;padding:12px!important}
+    #matangazo .tag-ann-meta div{background:#fff!important;border:1px solid #d4dfd8!important;border-radius:11px!important;padding:10px!important}
+    #matangazo .tag-ann-meta strong{color:#104b37!important;font-weight:850!important}
+    #matangazo .tag-ann-desc{margin:0 11px 11px!important;border:1px solid #d7e7da!important;border-radius:11px!important;background:#e4f2e7!important;color:#263b30!important}
+    @media(max-width:430px){#matangazo .tag-ann-hero{min-height:190px;padding:17px 14px;border-radius:20px}#matangazo .tag-ann-hero-copy{max-width:73%}#matangazo .tag-ann-hero-kicker{font-size:8px;letter-spacing:.7px}#matangazo .tag-ann-hero h2{font-size:clamp(23px,7vw,31px)!important}#matangazo .tag-ann-cross{right:24%;top:25px;font-size:70px}#matangazo .tag-ann-dove{right:5%;top:15px;font-size:27px}#matangazo .tag-ann-bible{right:2%;bottom:13px;font-size:40px}#matangazo .tag-ann-megaphone{left:0;top:47%;font-size:32px}#matangazo .tag-ann-hero-pill{right:8px;bottom:55px;font-size:9px;padding:6px 9px}#matangazo .tag-ann-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 </style>
 
 <style id="tag-home-image-full-stable">
@@ -1300,12 +1327,25 @@
 
     <!-- MATANGAZO -->
     <section id="matangazo" class="kadi sehemu active">
+      <div class="tag-ann-hero" role="img" aria-label="Matangazo ya TAG Antiokia Christian Centre">
+        <div class="tag-ann-hero-copy">
+          <span class="tag-ann-hero-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span>
+          <h2>MATANGAZO<br><em>YA KANISA</em></h2>
+          <span class="tag-ann-hero-line"></span>
+          <span class="tag-ann-hero-note">Taarifa • Matukio • Ushirika</span>
+        </div>
+        <div class="tag-ann-hero-art" aria-hidden="true">
+          <span class="tag-ann-cross">✝</span><span class="tag-ann-dove">🕊️</span>
+          <span class="tag-ann-bible">📖</span><span class="tag-ann-megaphone">📢</span>
+        </div>
+        <span class="tag-ann-hero-pill">Matangazo rasmi</span>
+      </div>
       <div class="tag-ann-header">
         <div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>📢 Matangazo ya Kanisa</h2></div>
         <span class="tag-ann-count" id="idadi-matangazo">0 Matangazo</span>
       </div>
       <div id="panel-matangazo-umma">
-        <div class="tag-ann-toolbar"><strong>📢 Matangazo yaliyotolewa</strong><span class="tag-hint">Matangazo haya yanaonekana kwa washirika wote, viongozi na Mtaalamu wa Mfumo.</span></div>
+        <div class="tag-ann-toolbar"><strong>📢 Matangazo yaliyotolewa</strong></div>
         <div id="orodha-matangazo" class="tag-ann-list"></div>
       </div>
     </section>
