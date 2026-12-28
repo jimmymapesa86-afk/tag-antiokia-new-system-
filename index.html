@@ -1183,8 +1183,10 @@
         <div><h2>📢 Matangazo ya Kanisa</h2><p class="tag-hint">Ratiba ya matukio, taarifa na matangazo rasmi ya kanisa na idara.</p></div>
         <span class="tag-ann-count" id="idadi-matangazo">0 Matangazo</span>
       </div>
-      <div id="sehemu-ongeza-tangazo" class="tag-ann-form" style="display:none;">
-        <h3 id="kichwa-fomu-tangazo">+ Ongeza Tangazo</h3>
+      <div id="eneo-katibu-matangazo" style="display:none;margin:0 0 18px;padding:16px;border:1px solid #c9dfd3;border-radius:14px;background:#f2faf5;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:25px;">📝</span><div><h3 style="margin:0;color:#14513f;">Eneo la Katibu wa Kanisa</h3><p style="margin:3px 0 0;color:#64756b;font-size:13px;">Sehemu maalumu ya kuandika, kuchapisha na kusimamia matangazo rasmi ya kanisa.</p></div></div>
+        <div id="sehemu-ongeza-tangazo" class="tag-ann-form" style="display:none;">
+        <h3 id="kichwa-fomu-tangazo">+ Andaa Tangazo Jipya</h3>
         <div class="tag-form-grid">
           <label>Kichwa cha tukio / tangazo<input id="tangazo-kichwa" type="text" placeholder="Mfano: Semina ya kiroho"></label>
           <label>Tarehe ya tukio<input id="tangazo-tarehe" type="date"></label>
@@ -1194,9 +1196,11 @@
           <label>Tarehe ya kutolewa<input id="tangazo-tarehe-tolewa" type="date" readonly></label>
         </div>
         <label class="tag-full-label">Maelezo ya tangazo<textarea id="tangazo-maelezo" rows="3" placeholder="Andika maelezo ya ziada kuhusu tukio..."></textarea></label>
-        <div class="tag-ann-actions"><button class="tag-primary" id="kitufe-hifadhi-tangazo" onclick="ongezaTangazo()">Hifadhi Tangazo</button><button type="button" class="tag-ann-cancel" onclick="futaFomuTangazo()">Futa / Ghairi</button></div>
+        <div class="tag-ann-actions"><button class="tag-primary" id="kitufe-hifadhi-tangazo" onclick="ongezaTangazo()">Chapisha Tangazo</button><button type="button" class="tag-ann-cancel" onclick="futaFomuTangazo()">Futa / Ghairi</button></div>
+        </div>
+        <p id="ujumbe-katibu-matangazo" style="margin:8px 0 0;color:#52675d;font-size:12px;">Matangazo utakayochapisha yataonekana pia kwenye orodha hapa chini.</p>
       </div>
-      <div class="tag-ann-toolbar"><strong>Orodha ya matangazo</strong><span class="tag-hint">Matangazo mapya yataonekana hapa kwa washirika.</span></div>
+      <div class="tag-ann-toolbar"><strong>📢 Matangazo yaliyotolewa</strong><span class="tag-hint">Sehemu hii inaonekana kwa viongozi na washirika wote.</span></div>
       <div id="orodha-matangazo" class="tag-ann-list"></div>
     </section>
 
@@ -2265,6 +2269,16 @@
       return el;
     }
 
+    function anaRuhusaYaKuwekaMatangazo() {
+      if (!niKiongozi) return false;
+      var majukumu=[];
+      [jukumuMtumiaji,window.mtumiajiCheoSasa].forEach(function(v){if(v)majukumu.push(tagNormalizeRole(v));});
+      (Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[]).forEach(function(r){
+        if(String(r.scopeType||'kanisa').toLowerCase()!=='idara' && r.cheo)majukumu.push(tagNormalizeRole(r.cheo));
+      });
+      return majukumu.indexOf('katibu wa kanisa')!==-1;
+    }
+
     function onyeshaMatangazo() {
       var box = document.getElementById('orodha-matangazo');
       if (!box) return;
@@ -2290,7 +2304,7 @@
         });
         card.appendChild(meta);
         if (t.maelezo) { var desc = tengenezaKiini(t.maelezo); desc.className = 'tag-ann-desc'; card.appendChild(desc); }
-        if (niKiongozi) {
+        if (anaRuhusaYaKuwekaMatangazo()) {
           var foot = document.createElement('div'); foot.className = 'tag-ann-foot';
           var stamp = tengenezaKiini('Usimamizi wa tangazo'); stamp.className = 'tag-ann-date-added'; foot.appendChild(stamp);
           var actions = document.createElement('div');
@@ -2305,7 +2319,10 @@
     function funguaFomuTangazo() {
       var f = document.getElementById('sehemu-ongeza-tangazo');
       if (!f) return;
-      f.style.display = niKiongozi ? 'block' : 'none';
+      var canPost=anaRuhusaYaKuwekaMatangazo();
+      var area=document.getElementById('eneo-katibu-matangazo');
+      if(area)area.style.display=canPost?'block':'none';
+      f.style.display = canPost ? 'block' : 'none';
       var today = new Date().toISOString().slice(0,10);
       var issued = document.getElementById('tangazo-tarehe-tolewa');
       if (issued && !issued.value) issued.value = today;
@@ -2320,6 +2337,7 @@
     }
 
     function jazaFomuHaririTangazo(index) {
+      if(!anaRuhusaYaKuwekaMatangazo()){alert('Ruhusa ya kusimamia matangazo imetolewa kwa Katibu wa Kanisa.');return;}
       var t=tangazoKawaida(matangazoSasa[index]); haririTangazoIndex=index;
       document.getElementById('tangazo-kichwa').value=t.kichwa;
       document.getElementById('tangazo-tarehe').value=t.tarehe;
@@ -2334,12 +2352,14 @@
     }
 
     function futaTangazo(index) {
+      if(!anaRuhusaYaKuwekaMatangazo()){alert('Ruhusa ya kusimamia matangazo imetolewa kwa Katibu wa Kanisa.');return;}
       if (!confirm('Una uhakika unataka kufuta tangazo hili?')) return;
       matangazoSasa.splice(index,1); onyeshaMatangazo();
       if (window.hifadhiMatangazoCloud) window.hifadhiMatangazoCloud(matangazoSasa);
     }
 
     function ongezaTangazo() {
+      if(!anaRuhusaYaKuwekaMatangazo()){alert('Samahani, ni Katibu wa Kanisa pekee anayeruhusiwa kuchapisha matangazo rasmi.');return;}
       var kichwa=document.getElementById('tangazo-kichwa').value.trim();
       if (!kichwa) { alert('Tafadhali weka kichwa cha tangazo.'); return; }
       var data={ kichwa: kichwa, tarehe: document.getElementById('tangazo-tarehe').value, muda: document.getElementById('tangazo-muda').value, mahali: document.getElementById('tangazo-mahali').value.trim(), idara: document.getElementById('tangazo-idara').value, maelezo: document.getElementById('tangazo-maelezo').value.trim(), tareheTolewa: document.getElementById('tangazo-tarehe-tolewa').value || new Date().toISOString().slice(0,10) };
