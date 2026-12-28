@@ -1050,6 +1050,154 @@
  .menyu.tag-menu-cards .kitufe-menyu{min-height:88px}
 }
 
+
+/* TAG ANTIokia PREMIUM DASHBOARD — functional layout refresh */
+#app-kuu{max-width:1240px;width:100%;padding:16px 22px 36px;color:#103b2d}
+#app-kuu .juu-bar{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:12px 18px;margin:0 -2px 14px;border-radius:0 0 18px 18px;
+ color:#fff;background:linear-gradient(110deg,#002b20,#064b35 70%,#003321);
+ border-bottom:4px solid #d9b64d;box-shadow:0 7px 18px rgba(0,35,23,.18)
+}
+#app-kuu #salamu-mtumiaji{font-size:clamp(15px,2vw,22px);font-weight:800;color:#fff}
+#app-kuu #salamu-mtumiaji:before{content:"●";display:inline-flex;align-items:center;justify-content:center;
+ width:42px;height:42px;margin-right:12px;border:2px solid #e4c45c;border-radius:50%;
+ background:linear-gradient(145deg,#fff,#e9f2ec);color:#087448;font-size:24px;vertical-align:middle}
+#app-kuu .vitufe-juu{display:flex;align-items:center;gap:10px}
+#app-kuu .kitufe-arifa,#app-kuu .kitufe-copy,#app-kuu .kitufe-toka{
+ min-height:46px;padding:9px 15px;border-radius:13px;font-weight:800;font-size:14px
+}
+#app-kuu .kitufe-arifa{background:#fff;color:#124632;border:1px solid #d8bd62}
+#app-kuu .kitufe-copy{background:linear-gradient(135deg,#087044,#003d2b);color:#fff;border:2px solid #a8d88a}
+#app-kuu .kitufe-toka{background:linear-gradient(135deg,#b91c1c,#790b0b);color:#fff;border:2px solid #d9ad42}
+#app-kuu>header{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;
+ grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto auto;
+ align-items:center;column-gap:20px;row-gap:0;text-align:left;
+ padding:26px 28px 22px;margin:0 0 14px;border-radius:26px;
+ color:#fff;background:
+ radial-gradient(ellipse at 88% 12%,rgba(79,173,126,.34),transparent 30%),
+ radial-gradient(ellipse at 85% 90%,rgba(224,185,72,.16),transparent 35%),
+ linear-gradient(125deg,#002e22 0%,#07583d 58%,#003b2b 100%);
+ border:1px solid #d9b64d;border-bottom:7px solid #d9b64d;
+ box-shadow:0 13px 28px rgba(0,49,32,.2)
+}
+#app-kuu>header:before{
+ content:"✝";position:absolute;z-index:-1;right:5%;top:0;width:30%;height:58%;
+ display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;
+ font-size:clamp(90px,16vw,180px);font-weight:400;color:rgba(255,255,255,.10);
+ border-radius:0 0 0 100%;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(220,185,79,.08));
+}
+#app-kuu>header:after{
+ content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:-42px;height:78px;
+ border-top:3px solid #e8c34f;border-radius:50%;box-shadow:0 -7px 0 rgba(232,195,79,.12)
+}
+#app-kuu>header .nembo-header{
+ grid-column:1;grid-row:1 / span 2;width:142px;height:142px;object-fit:contain;
+ padding:9px;margin:0;background:#fff;border:3px solid rgba(255,255,255,.9);
+ border-radius:25px;box-shadow:0 7px 18px rgba(0,0,0,.24)
+}
+#app-kuu>header h1{
+ grid-column:2;grid-row:1;margin:0 0 6px;font-family:Arial,sans-serif;
+ font-size:clamp(27px,4vw,46px);line-height:1.04;font-weight:900;letter-spacing:-.7px;
+ color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.22)
+}
+#app-kuu>header p{
+ grid-column:2;grid-row:2;margin:0;font-size:clamp(14px,2vw,20px);
+ color:#f5f4df;font-weight:600
+}
+#app-kuu .tag-dashboard-members{
+ grid-column:1 / -1;grid-row:3;max-width:none;margin:25px 0 0;padding:15px 17px;
+ border:0;border-radius:0;background:transparent;box-shadow:none
+}
+#app-kuu .tag-dashboard-breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:none;margin:0 0 14px}
+#app-kuu .tag-dashboard-breakdown-item{
+ min-height:108px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:13px 8px;border-radius:20px;border:2px solid rgba(255,255,255,.4);
+ background:linear-gradient(145deg,#087d49,#00472e);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 5px 12px rgba(0,0,0,.18)
+}
+#app-kuu .tag-dashboard-breakdown-item:nth-child(2){background:linear-gradient(145deg,#e0a91a,#805000);border-color:#f6d45d}
+#app-kuu .tag-dashboard-breakdown-item:nth-child(3){background:linear-gradient(145deg,#138bc5,#064d85);border-color:#62c9f4}
+#app-kuu .tag-dashboard-breakdown-item:nth-child(4){background:linear-gradient(145deg,#9342c7,#431477);border-color:#d6a2ff}
+#app-kuu .tag-dashboard-breakdown-item strong{font-size:clamp(26px,4vw,42px);color:#fff;line-height:1}
+#app-kuu .tag-dashboard-breakdown-item span{font-size:clamp(11px,1.5vw,15px);font-weight:700;color:#fff;margin-top:8px}
+#app-kuu .tag-dashboard-total{
+ display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 18px;
+ border:2px solid #e8c34f;border-radius:999px;background:rgba(0,36,25,.5);text-align:center
+}
+#app-kuu .tag-dashboard-total strong{font-size:clamp(36px,5vw,54px);color:#ffd75b;line-height:1}
+#app-kuu .tag-dashboard-total span{font-size:clamp(12px,1.8vw,19px);font-weight:900;color:#fff;margin:0}
+#app-kuu>.hali-cloud{
+ width:max-content;max-width:100%;margin:0 auto 17px;padding:9px 20px;
+ border-radius:999px;border:1px solid #8bd7a6;background:#e6f8ec;color:#075b35;
+ font-size:14px;font-weight:800;box-shadow:0 3px 10px rgba(0,80,43,.08)
+}
+#app-kuu .menyu.tag-menu-cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+ margin:0 0 22px;align-items:stretch
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu{
+ display:flex;align-items:center;gap:11px;position:relative;min-width:0;min-height:112px;
+ padding:12px 11px;border:1.5px solid #d7b84f;border-bottom:3px solid #d6b34b;
+ border-radius:21px;background:linear-gradient(145deg,#fff 0%,#fffdf5 100%);
+ color:#103d2c;text-align:left;box-shadow:0 6px 13px rgba(0,45,29,.13);
+ transition:transform .16s ease,box-shadow .16s ease
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(0,45,29,.18)}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu.active{
+ color:#103d2c;background:linear-gradient(145deg,#fff,#fffdf4);border-color:#d9b64d;
+ box-shadow:0 0 0 2px rgba(217,182,77,.17),0 7px 15px rgba(0,45,29,.14)
+}
+#app-kuu .tag-menu-icon{
+ width:82px;height:82px;flex:0 0 82px;display:flex;align-items:center;justify-content:center;
+ border-radius:20px;border:1px solid rgba(225,190,79,.8);
+ background:linear-gradient(145deg,#087748,#003d2b);font-size:42px;line-height:1;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.24),0 4px 9px rgba(0,0,0,.18)
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(3n+2) .tag-menu-icon{background:linear-gradient(145deg,#e5ad20,#805000)}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(3n) .tag-menu-icon{background:linear-gradient(145deg,#158cc4,#064c7e)}
+#app-kuu .tag-menu-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+#app-kuu .tag-menu-copy strong{font-size:clamp(13px,1.45vw,17px);font-weight:900;line-height:1.12;color:#103d2c;overflow-wrap:anywhere}
+#app-kuu .tag-menu-copy small{font-size:clamp(10px,1.1vw,13px);font-weight:600;line-height:1.2;color:#293f35;overflow-wrap:anywhere}
+#app-kuu .tag-menu-arrow{flex:0 0 auto;margin-left:-4px;font-size:34px;font-weight:900;color:#08613b;line-height:1}
+@media(max-width:700px){
+ #app-kuu{padding:10px 12px 28px}
+ #app-kuu .juu-bar{margin:0 0 12px;padding:10px 12px;gap:9px}
+ #app-kuu #salamu-mtumiaji{font-size:14px}
+ #app-kuu #salamu-mtumiaji:before{width:34px;height:34px;font-size:20px;margin-right:7px}
+ #app-kuu .vitufe-juu{gap:6px}
+ #app-kuu .kitufe-arifa,#app-kuu .kitufe-copy,#app-kuu .kitufe-toka{min-height:40px;padding:7px 9px;font-size:12px}
+ #app-kuu>header{grid-template-columns:92px minmax(0,1fr);column-gap:12px;padding:18px 13px 14px;border-radius:20px}
+ #app-kuu>header .nembo-header{width:88px;height:88px;border-radius:18px;padding:6px}
+ #app-kuu>header h1{font-size:clamp(21px,5.4vw,31px)}
+ #app-kuu>header p{font-size:12px;line-height:1.3}
+ #app-kuu .tag-dashboard-members{padding:0;margin-top:19px}
+ #app-kuu .tag-dashboard-breakdown{gap:7px;margin-bottom:10px}
+ #app-kuu .tag-dashboard-breakdown-item{min-height:82px;padding:9px 4px;border-radius:14px}
+ #app-kuu .tag-dashboard-breakdown-item strong{font-size:clamp(22px,6vw,32px)}
+ #app-kuu .tag-dashboard-breakdown-item span{font-size:clamp(9px,2.7vw,12px);margin-top:6px}
+ #app-kuu .tag-dashboard-total{gap:10px;padding:9px 8px}
+ #app-kuu .tag-dashboard-total strong{font-size:36px}
+ #app-kuu .tag-dashboard-total span{font-size:10px;line-height:1.2}
+ #app-kuu>.hali-cloud{font-size:12px;padding:8px 12px;margin-bottom:13px}
+ #app-kuu .menyu.tag-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:120px;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:8px 5px;border-radius:15px}
+ #app-kuu .tag-menu-icon{width:52px;height:52px;flex-basis:52px;border-radius:14px;font-size:29px}
+ #app-kuu .tag-menu-copy{gap:3px;flex:0 1 auto}
+ #app-kuu .tag-menu-copy strong{font-size:11px;line-height:1.12}
+ #app-kuu .tag-menu-copy small{font-size:9px;line-height:1.15}
+ #app-kuu .tag-menu-arrow{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:20px}
+}
+@media(max-width:390px){
+ #app-kuu{padding-left:9px;padding-right:9px}
+ #app-kuu .menyu.tag-menu-cards{gap:6px}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:113px;padding:7px 3px}
+ #app-kuu .tag-menu-icon{width:46px;height:46px;flex-basis:46px;font-size:26px}
+ #app-kuu .tag-menu-copy strong{font-size:10px}
+ #app-kuu .tag-menu-copy small{font-size:8px}
+ #app-kuu .tag-menu-arrow{right:3px;font-size:17px}
+}
+
 </style>
 
 <style id="tag-home-image-full-stable">
