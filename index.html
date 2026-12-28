@@ -1614,12 +1614,12 @@
         <h3 id="kichwa-fomu-tangazo">+ Andaa Tangazo Jipya</h3>
         <div class="tag-form-grid">
           <label>Tukio / Kichwa cha tangazo<input id="tangazo-kichwa" type="text" placeholder="Mfano: Semina ya kiroho"></label>
-          <label>Tarehe ya tukio<input id="tangazo-tarehe" type="date"></label>
-          <label>Muda wa kuanza<input id="tangazo-muda" type="time"></label>
+          <label>Tarehe ya tukio<input id="tangazo-tarehe" type="text" inputmode="numeric" placeholder="Andika: 28/12/2026" autocomplete="off"></label>
+          <label>Muda wa kuanza<input id="tangazo-muda" type="text" inputmode="text" placeholder="Andika: 10:30 asubuhi" autocomplete="off"></label>
           <label>Mahali<input id="tangazo-mahali" type="text" placeholder="Mfano: Kanisani"></label>
           <label>Wahusika<input id="tangazo-wahusika" type="text" placeholder="Mfano: Viongozi wote, washirika"></label>
           <label>Idara husika<select id="tangazo-idara"><option value="Kanisa">Kanisa zima</option><option value="CA's (Vijana)">CA's (Vijana)</option><option value="Wanawake">Wanawake</option><option value="Wanaume">Wanaume</option><option value="Watoto">Watoto</option><option value="Uinjilisti">Uinjilisti</option><option value="Umisheni">Umisheni</option><option value="CASFETA">CASFETA</option><option value="DMS (Music & Sing)">DMS (Music & Sing)</option></select></label>
-          <label>Tarehe ya kutolewa<input id="tangazo-tarehe-tolewa" type="date" readonly></label>
+          <label>Tarehe ya kutolewa<input id="tangazo-tarehe-tolewa" type="text" inputmode="numeric" placeholder="Andika tarehe ya leo" autocomplete="off"></label>
         </div>
         <label class="tag-full-label">Maelezo ya tangazo<textarea id="tangazo-maelezo" rows="3" placeholder="Andika maelezo ya ziada kuhusu tukio..."></textarea></label>
         <div class="tag-ann-actions"><button class="tag-primary" id="kitufe-hifadhi-tangazo" onclick="ongezaTangazo()">Chapisha Tangazo</button><button type="button" class="tag-ann-cancel" onclick="futaFomuTangazo()">Futa / Ghairi</button></div>
@@ -2775,14 +2775,12 @@
       if (!f) return;
       var canPost=anaRuhusaYaKuwekaMatangazo();
       f.style.display = canPost ? 'block' : 'none';
-      var today = new Date().toISOString().slice(0,10);
-      var issued = document.getElementById('tangazo-tarehe-tolewa');
-      if (issued && !issued.value) issued.value = today;
+      // Kiongozi ataandika mwenyewe tarehe ya kutolewa; hakuna tarehe inayojazwa moja kwa moja.
     }
 
     function futaFomuTangazo() {
       ['tangazo-kichwa','tangazo-tarehe','tangazo-muda','tangazo-mahali','tangazo-wahusika','tangazo-maelezo'].forEach(function(id){ var e=document.getElementById(id); if(e)e.value=''; });
-      var issued=document.getElementById('tangazo-tarehe-tolewa'); if(issued) issued.value=new Date().toISOString().slice(0,10);
+      var issued=document.getElementById('tangazo-tarehe-tolewa'); if(issued) issued.value='';
       haririTangazoIndex=-1;
       var h=document.getElementById('kichwa-fomu-tangazo'); if(h)h.textContent='+ Ongeza Tangazo';
       var b=document.getElementById('kitufe-hifadhi-tangazo'); if(b)b.textContent='Hifadhi Tangazo';
@@ -2815,7 +2813,7 @@
       if(!anaRuhusaYaKuwekaMatangazo()){alert('Samahani, ni Katibu wa Kanisa pekee anayeruhusiwa kuchapisha matangazo rasmi.');return;}
       var kichwa=document.getElementById('tangazo-kichwa').value.trim();
       if (!kichwa) { alert('Tafadhali weka kichwa cha tangazo.'); return; }
-      var data={ kichwa: kichwa, tarehe: document.getElementById('tangazo-tarehe').value, muda: document.getElementById('tangazo-muda').value, mahali: document.getElementById('tangazo-mahali').value.trim(), wahusika: document.getElementById('tangazo-wahusika').value.trim(), idara: document.getElementById('tangazo-idara').value, maelezo: document.getElementById('tangazo-maelezo').value.trim(), tareheTolewa: document.getElementById('tangazo-tarehe-tolewa').value || new Date().toISOString().slice(0,10) };
+      var data={ kichwa: kichwa, tarehe: document.getElementById('tangazo-tarehe').value, muda: document.getElementById('tangazo-muda').value, mahali: document.getElementById('tangazo-mahali').value.trim(), wahusika: document.getElementById('tangazo-wahusika').value.trim(), idara: document.getElementById('tangazo-idara').value, maelezo: document.getElementById('tangazo-maelezo').value.trim(), tareheTolewa: document.getElementById('tangazo-tarehe-tolewa').value.trim() };
       if (haririTangazoIndex >= 0) matangazoSasa[haririTangazoIndex]=data; else matangazoSasa.push(data);
       onyeshaMatangazo();
       if (window.hifadhiMatangazoCloud) window.hifadhiMatangazoCloud(matangazoSasa);
