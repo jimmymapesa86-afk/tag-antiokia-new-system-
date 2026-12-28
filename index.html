@@ -1183,8 +1183,17 @@
         <div><h2>📢 Matangazo ya Kanisa</h2><p class="tag-hint">Ratiba ya matukio, taarifa na matangazo rasmi ya kanisa na idara.</p></div>
         <span class="tag-ann-count" id="idadi-matangazo">0 Matangazo</span>
       </div>
-      <div id="eneo-katibu-matangazo" style="display:none;margin:0 0 18px;padding:16px;border:1px solid #c9dfd3;border-radius:14px;background:#f2faf5;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:25px;">📝</span><div><h3 style="margin:0;color:#14513f;">Eneo la Katibu wa Kanisa</h3><p style="margin:3px 0 0;color:#64756b;font-size:13px;">Sehemu maalumu ya kuandika, kuchapisha na kusimamia matangazo rasmi ya kanisa.</p></div></div>
+      <div class="tag-ann-tabs" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px;">
+        <button type="button" class="tag-primary" id="btn-tazama-matangazo" onclick="onyeshaSehemuMatangazo('umma')" style="flex:1;min-width:145px;">📢 Matangazo</button>
+        <button type="button" id="btn-jikoni-matangazo" onclick="onyeshaSehemuMatangazo('jikoni')" style="display:none;flex:1;min-width:145px;border:1px solid #cbd9d1;border-radius:10px;padding:12px;font-weight:800;background:#f2f8f4;color:#174b3b;">🍲 Jikoni la Matangazo</button>
+      </div>
+      <div id="panel-matangazo-umma">
+        <div class="tag-ann-toolbar"><strong>📢 Matangazo yaliyotolewa</strong><span class="tag-hint">Matangazo haya yanaonekana kwa washirika wote, viongozi na Mtaalamu wa Mfumo.</span></div>
+        <div id="orodha-matangazo" class="tag-ann-list"></div>
+      </div>
+      <div id="panel-jikoni-matangazo" style="display:none;">
+        <div id="eneo-katibu-matangazo" style="margin:0 0 18px;padding:16px;border:1px solid #c9dfd3;border-radius:14px;background:#f2faf5;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:25px;">🍲</span><div><h3 style="margin:0;color:#14513f;">Jikoni la Matangazo</h3><p style="margin:3px 0 0;color:#64756b;font-size:13px;">Eneo la faragha la kuandaa, kuchapisha, kuhariri na kusimamia matangazo.</p></div></div>
         <div id="sehemu-ongeza-tangazo" class="tag-ann-form" style="display:none;">
         <h3 id="kichwa-fomu-tangazo">+ Andaa Tangazo Jipya</h3>
         <div class="tag-form-grid">
@@ -1198,10 +1207,11 @@
         <label class="tag-full-label">Maelezo ya tangazo<textarea id="tangazo-maelezo" rows="3" placeholder="Andika maelezo ya ziada kuhusu tukio..."></textarea></label>
         <div class="tag-ann-actions"><button class="tag-primary" id="kitufe-hifadhi-tangazo" onclick="ongezaTangazo()">Chapisha Tangazo</button><button type="button" class="tag-ann-cancel" onclick="futaFomuTangazo()">Futa / Ghairi</button></div>
         </div>
-        <p id="ujumbe-katibu-matangazo" style="margin:8px 0 0;color:#52675d;font-size:12px;">Matangazo utakayochapisha yataonekana pia kwenye orodha hapa chini.</p>
+          <p id="ujumbe-katibu-matangazo" style="margin:8px 0 0;color:#52675d;font-size:12px;">Matangazo utakayochapisha yataonekana kwenye sehemu ya Matangazo kwa washirika wote.</p>
+        </div>
+        <div class="tag-ann-toolbar"><strong>📋 Simamia matangazo</strong><span class="tag-hint">Orodha hii inaonekana kwa wenye ruhusa ya kuingia jikoni pekee.</span></div>
+        <div id="orodha-matangazo-jikoni" class="tag-ann-list"></div>
       </div>
-      <div class="tag-ann-toolbar"><strong>📢 Matangazo yaliyotolewa</strong><span class="tag-hint">Sehemu hii inaonekana kwa viongozi na washirika wote.</span></div>
-      <div id="orodha-matangazo" class="tag-ann-list"></div>
     </section>
 
     <!-- RATIBA -->
@@ -2289,49 +2299,61 @@
       });
     }
 
+    function onyeshaSehemuMatangazo(sehemu) {
+      var canEnter=anaRuhusaYaKuwekaMatangazo();
+      var kitchenButton=document.getElementById('btn-jikoni-matangazo');
+      if(kitchenButton)kitchenButton.style.display=canEnter?'block':'none';
+      if(sehemu==='jikoni'&&!canEnter){alert('Jikoni la Matangazo linapatikana kwa Mtaalamu wa Mfumo, Katibu wa Kanisa na Katibu Msaidizi wa Kanisa pekee.');sehemu='umma';}
+      var pub=document.getElementById('panel-matangazo-umma');
+      var kitchen=document.getElementById('panel-jikoni-matangazo');
+      var pubBtn=document.getElementById('btn-tazama-matangazo');
+      if(pub)pub.style.display=sehemu==='umma'?'block':'none';
+      if(kitchen)kitchen.style.display=sehemu==='jikoni'?'block':'none';
+      if(pubBtn){pubBtn.style.background=sehemu==='umma'?'#174b3b':'#f2f8f4';pubBtn.style.color=sehemu==='umma'?'#fff':'#174b3b';}
+      if(kitchenButton){kitchenButton.style.background=sehemu==='jikoni'?'#174b3b':'#f2f8f4';kitchenButton.style.color=sehemu==='jikoni'?'#fff':'#174b3b';}
+      if(sehemu==='jikoni')funguaFomuTangazo();
+    }
+
     function onyeshaMatangazo() {
-      var box = document.getElementById('orodha-matangazo');
-      if (!box) return;
-      box.innerHTML = '';
-      var orodha = (matangazoSasa || []).map(tangazoKawaida);
-      var count = document.getElementById('idadi-matangazo');
-      if (count) count.textContent = orodha.length + (orodha.length === 1 ? ' Tangazo' : ' Matangazo');
-      if (!orodha.length) {
-        box.appendChild(tengenezaKiini('Hakuna matangazo yaliyowekwa kwa sasa.', 'div'));
-        box.firstChild.className = 'tag-ann-empty';
-        return;
-      }
-      orodha.forEach(function(t, index) {
-        var card = document.createElement('article'); card.className = 'tag-ann-card';
-        var head = document.createElement('div'); head.className = 'tag-ann-card-head';
-        var title = tengenezaKiini(t.kichwa, 'h3');
-        var dept = tengenezaKiini(t.idara, 'span'); dept.className = 'tag-ann-dept';
-        head.appendChild(title); head.appendChild(dept); card.appendChild(head);
-        var meta = document.createElement('div'); meta.className = 'tag-ann-meta';
-        [[ 'Tarehe ya tukio', t.tarehe ], ['Muda', t.muda], ['Mahali', t.mahali], ['Tarehe ya kutolewa', t.tareheTolewa ? t.tareheTolewa.slice(0,10) : '—']].forEach(function(pair) {
-          var item = document.createElement('div'); item.appendChild(tengenezaKiini(pair[0]));
-          var value = tengenezaKiini(pair[1], 'strong'); item.appendChild(value); meta.appendChild(item);
+      var orodha=(matangazoSasa||[]).map(tangazoKawaida);
+      var count=document.getElementById('idadi-matangazo');
+      if(count)count.textContent=orodha.length+(orodha.length===1?' Tangazo':' Matangazo');
+      function jazaOrodha(box,usimamizi){
+        if(!box)return;
+        box.innerHTML='';
+        if(!orodha.length){var empty=tengenezaKiini('Hakuna matangazo yaliyowekwa kwa sasa.','div');empty.className='tag-ann-empty';box.appendChild(empty);return;}
+        orodha.forEach(function(t,index){
+          var card=document.createElement('article');card.className='tag-ann-card';
+          var head=document.createElement('div');head.className='tag-ann-card-head';
+          head.appendChild(tengenezaKiini(t.kichwa,'h3'));
+          var dept=tengenezaKiini(t.idara,'span');dept.className='tag-ann-dept';head.appendChild(dept);card.appendChild(head);
+          var meta=document.createElement('div');meta.className='tag-ann-meta';
+          [['Tarehe ya tukio',t.tarehe],['Muda',t.muda],['Mahali',t.mahali],['Tarehe ya kutolewa',t.tareheTolewa?t.tareheTolewa.slice(0,10):'—']].forEach(function(pair){
+            var item=document.createElement('div');item.appendChild(tengenezaKiini(pair[0]));item.appendChild(tengenezaKiini(pair[1],'strong'));meta.appendChild(item);
+          });
+          card.appendChild(meta);
+          if(t.maelezo){var desc=tengenezaKiini(t.maelezo);desc.className='tag-ann-desc';card.appendChild(desc);}
+          if(usimamizi&&anaRuhusaYaKuwekaMatangazo()){
+            var foot=document.createElement('div');foot.className='tag-ann-foot';
+            var stamp=tengenezaKiini('Usimamizi wa tangazo');stamp.className='tag-ann-date-added';foot.appendChild(stamp);
+            var actions=document.createElement('div');
+            var edit=document.createElement('button');edit.type='button';edit.textContent='✏️ Hariri';edit.onclick=function(){jazaFomuHaririTangazo(index);};
+            var del=document.createElement('button');del.type='button';del.textContent='🗑 Futa';del.onclick=function(){futaTangazo(index);};
+            actions.appendChild(edit);actions.appendChild(del);foot.appendChild(actions);card.appendChild(foot);
+          }
+          box.appendChild(card);
         });
-        card.appendChild(meta);
-        if (t.maelezo) { var desc = tengenezaKiini(t.maelezo); desc.className = 'tag-ann-desc'; card.appendChild(desc); }
-        if (anaRuhusaYaKuwekaMatangazo()) {
-          var foot = document.createElement('div'); foot.className = 'tag-ann-foot';
-          var stamp = tengenezaKiini('Usimamizi wa tangazo'); stamp.className = 'tag-ann-date-added'; foot.appendChild(stamp);
-          var actions = document.createElement('div');
-          var edit = document.createElement('button'); edit.type = 'button'; edit.textContent = '✏️ Hariri'; edit.onclick = function(){ jazaFomuHaririTangazo(index); };
-          var del = document.createElement('button'); del.type = 'button'; del.textContent = '🗑 Futa'; del.onclick = function(){ futaTangazo(index); };
-          actions.appendChild(edit); actions.appendChild(del); foot.appendChild(actions); card.appendChild(foot);
-        }
-        box.appendChild(card);
-      });
+      }
+      jazaOrodha(document.getElementById('orodha-matangazo'),false);
+      jazaOrodha(document.getElementById('orodha-matangazo-jikoni'),true);
+      var kitchenButton=document.getElementById('btn-jikoni-matangazo');
+      if(kitchenButton)kitchenButton.style.display=anaRuhusaYaKuwekaMatangazo()?'block':'none';
     }
 
     function funguaFomuTangazo() {
       var f = document.getElementById('sehemu-ongeza-tangazo');
       if (!f) return;
       var canPost=anaRuhusaYaKuwekaMatangazo();
-      var area=document.getElementById('eneo-katibu-matangazo');
-      if(area)area.style.display=canPost?'block':'none';
       f.style.display = canPost ? 'block' : 'none';
       var today = new Date().toISOString().slice(0,10);
       var issued = document.getElementById('tangazo-tarehe-tolewa');
