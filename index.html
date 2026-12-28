@@ -1020,6 +1020,36 @@
     @media(max-width:430px){#matangazo .tag-ann-hero{min-height:190px;padding:17px 14px;border-radius:20px}#matangazo .tag-ann-hero-copy{max-width:73%}#matangazo .tag-ann-hero-kicker{font-size:8px;letter-spacing:.7px}#matangazo .tag-ann-hero h2{font-size:clamp(23px,7vw,31px)!important}#matangazo .tag-ann-cross{right:24%;top:25px;font-size:70px}#matangazo .tag-ann-dove{right:5%;top:15px;font-size:27px}#matangazo .tag-ann-bible{right:2%;bottom:13px;font-size:40px}#matangazo .tag-ann-megaphone{left:0;top:47%;font-size:32px}#matangazo .tag-ann-hero-pill{right:8px;bottom:55px;font-size:9px;padding:6px 9px}#matangazo .tag-ann-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 
+
+/* TAG_MENU_CARDS_GLOSSY_V1 */
+.menyu.tag-menu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 20px;align-items:stretch}
+.menyu.tag-menu-cards .kitufe-menyu{
+  position:relative;display:flex;align-items:center;gap:10px;min-width:0;min-height:104px;
+  padding:12px 10px;border:1px solid #b9d9c8;border-bottom:3px solid #7db99a;
+  border-radius:19px;background:linear-gradient(145deg,#fff 0%,#f7fbf8 100%);
+  color:#123d2e;text-align:left;box-shadow:0 5px 13px rgba(7,62,39,.10);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.menyu.tag-menu-cards .kitufe-menyu:hover{transform:translateY(-2px);box-shadow:0 9px 18px rgba(7,62,39,.15)}
+.menyu.tag-menu-cards .kitufe-menyu.active{background:linear-gradient(145deg,#fff 0%,#f6fbf7 100%);color:#123d2e;border-color:#d5b653;box-shadow:0 6px 16px rgba(7,62,39,.13)}
+.tag-menu-icon{width:66px;height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:linear-gradient(145deg,#087448,#003c2b);border:1px solid rgba(218,184,81,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 9px rgba(0,0,0,.16);font-size:34px;line-height:1}
+.tag-menu-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.tag-menu-copy strong{font-size:14px;line-height:1.15;font-weight:800;color:#103d2d;overflow-wrap:anywhere}
+.tag-menu-copy small{font-size:11px;line-height:1.2;font-weight:500;color:#445b50;overflow-wrap:anywhere}
+.tag-menu-arrow{flex:0 0 auto;color:#08643e;font-size:31px;font-weight:800;line-height:1;margin-left:-3px}
+@media(max-width:600px){
+ .menyu.tag-menu-cards{gap:8px}
+ .menyu.tag-menu-cards .kitufe-menyu{min-height:94px;padding:9px 7px;gap:7px;border-radius:15px}
+ .tag-menu-icon{width:48px;height:48px;flex-basis:48px;border-radius:13px;font-size:27px}
+ .tag-menu-copy strong{font-size:12px}
+ .tag-menu-copy small{font-size:9px}
+ .tag-menu-arrow{font-size:25px}
+}
+@media(max-width:380px){
+ .menyu.tag-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menyu.tag-menu-cards .kitufe-menyu{min-height:88px}
+}
+
 </style>
 
 <style id="tag-home-image-full-stable">
@@ -1313,17 +1343,17 @@
 
     <div id="hali-cloud" class="hali-cloud">⏳ Inaunganisha na Cloud Database...</div>
 
-    <nav class="menyu">
-      <button class="kitufe-menyu active" onclick="funguaSehemu('matangazo', this)">📢 Matangazo ya Kanisa</button>
-      <button id="btn-jikoni-matangazo" class="kitufe-menyu" style="display:none;" onclick="funguaSehemu('usimamizi-matangazo', this)">🗂️ Usimamizi wa Matangazo</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('ratiba', this)">📅 Ratiba</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('idara', this)">👥 Idara</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('shemasi', this)">🛡️ Shemasi</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('sadaka', this)">💛 Sadaka</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('mawasiliano', this)">📞 Mawasiliano</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('washirika', this)">🧑‍🤝‍🧑 Washirika</button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)">🎯 Mipango ya Mwaka</button>
-      <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)">📋 Ripoti ya Washirika</button>
+    <nav class="menyu tag-menu-cards">
+      <button class="kitufe-menyu active" onclick="funguaSehemu('matangazo', this)"><span class="tag-menu-icon">📢</span><span class="tag-menu-copy"><strong>Matangazo ya Kanisa</strong><small>Tangaza na simamia matangazo muhimu</small></span><span class="tag-menu-arrow">›</span></button>
+      <button id="btn-jikoni-matangazo" class="kitufe-menyu" style="display:none;" onclick="funguaSehemu('usimamizi-matangazo', this)"><span class="tag-menu-icon">🗂️</span><span class="tag-menu-copy"><strong>Usimamizi wa Matangazo</strong><small>Ongeza, hariri na futa matangazo</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('ratiba', this)"><span class="tag-menu-icon">📅</span><span class="tag-menu-copy"><strong>Ratiba</strong><small>Mipango na matukio ya kanisa</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('idara', this)"><span class="tag-menu-icon">👥</span><span class="tag-menu-copy"><strong>Idara</strong><small>Simamia idara zote za kanisa</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('shemasi', this)"><span class="tag-menu-icon">🛡️</span><span class="tag-menu-copy"><strong>Shemasi</strong><small>Usimamizi wa shemasi</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('sadaka', this)"><span class="tag-menu-icon">💛</span><span class="tag-menu-copy"><strong>Sadaka</strong><small>Mapokezi na taarifa za sadaka</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('mawasiliano', this)"><span class="tag-menu-icon">📞</span><span class="tag-menu-copy"><strong>Mawasiliano</strong><small>Orodha na mawasiliano ya washirika</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('washirika', this)"><span class="tag-menu-icon">🧑‍🤝‍🧑</span><span class="tag-menu-copy"><strong>Washirika</strong><small>Orodha ya washirika wa kanisa</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)"><span class="tag-menu-icon">🎯</span><span class="tag-menu-copy"><strong>Mipango ya Mwaka</strong><small>Malengo na mipango ya kanisa</small></span><span class="tag-menu-arrow">›</span></button>
+      <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)"><span class="tag-menu-icon">📋</span><span class="tag-menu-copy"><strong>Ripoti ya Washirika</strong><small>Taarifa na takwimu za washirika</small></span><span class="tag-menu-arrow">›</span></button>
     </nav>
 
     <!-- MATANGAZO -->
