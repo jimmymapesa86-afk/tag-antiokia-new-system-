@@ -1286,7 +1286,8 @@
     <div id="hali-cloud" class="hali-cloud">⏳ Inaunganisha na Cloud Database...</div>
 
     <nav class="menyu">
-      <button class="kitufe-menyu active" onclick="funguaSehemu('matangazo', this)">📢 Matangazo</button>
+      <button class="kitufe-menyu active" onclick="funguaSehemu('matangazo', this)">📢 Matangazo ya Kanisa</button>
+      <button id="btn-jikoni-matangazo" class="kitufe-menyu" style="display:none;" onclick="funguaSehemu('usimamizi-matangazo', this)">🗂️ Usimamizi wa Matangazo</button>
       <button class="kitufe-menyu" onclick="funguaSehemu('ratiba', this)">📅 Ratiba</button>
       <button class="kitufe-menyu" onclick="funguaSehemu('idara', this)">👥 Idara</button>
       <button class="kitufe-menyu" onclick="funguaSehemu('shemasi', this)">🛡️ Shemasi</button>
@@ -1303,15 +1304,19 @@
         <div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>📢 Matangazo ya Kanisa</h2></div>
         <span class="tag-ann-count" id="idadi-matangazo">0 Matangazo</span>
       </div>
-      <div class="tag-ann-tabs" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px;">
-        <button type="button" class="tag-primary" id="btn-tazama-matangazo" onclick="onyeshaSehemuMatangazo('umma')" style="flex:1;min-width:145px;">📢 Matangazo</button>
-        <button type="button" id="btn-jikoni-matangazo" onclick="onyeshaSehemuMatangazo('jikoni')" style="display:none;flex:1;min-width:145px;border:1px solid #cbd9d1;border-radius:10px;padding:12px;font-weight:800;background:#f2f8f4;color:#174b3b;">🗂️ Usimamizi wa Matangazo</button>
-      </div>
       <div id="panel-matangazo-umma">
         <div class="tag-ann-toolbar"><strong>📢 Matangazo yaliyotolewa</strong><span class="tag-hint">Matangazo haya yanaonekana kwa washirika wote, viongozi na Mtaalamu wa Mfumo.</span></div>
         <div id="orodha-matangazo" class="tag-ann-list"></div>
       </div>
-      <div id="panel-jikoni-matangazo" style="display:none;">
+    </section>
+
+    <!-- USIMAMIZI WA MATANGAZO: UKURASA WAKE BINAFSI -->
+    <section id="usimamizi-matangazo" class="kadi sehemu">
+      <div class="tag-ann-header">
+        <div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>🗂️ Usimamizi wa Matangazo</h2></div>
+        <span class="tag-ann-count">Eneo la Katibu</span>
+      </div>
+      <div id="panel-jikoni-matangazo" style="display:block;">
         <div id="eneo-katibu-matangazo" style="margin:0 0 18px;padding:16px;border:1px solid #c9dfd3;border-radius:14px;background:#f2faf5;">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:25px;">🍲</span><div><h3 style="margin:0;color:#14513f;">Usimamizi wa Matangazo</h3><p style="margin:3px 0 0;color:#64756b;font-size:13px;">Eneo la faragha la kuandaa, kuchapisha, kuhariri na kusimamia matangazo.</p></div></div>
         <div id="sehemu-ongeza-tangazo" class="tag-ann-form" style="display:none;">
@@ -1334,6 +1339,8 @@
         <div id="orodha-matangazo-jikoni" class="tag-ann-list"></div>
       </div>
     </section>
+
+
 
     <!-- RATIBA -->
     <section id="ratiba" class="kadi sehemu">
@@ -2379,6 +2386,7 @@
       var appKuu=document.getElementById('app-kuu');
       var target=document.getElementById(sehemuId);
       if(!appKuu||!target)return;
+      if(sehemuId==='usimamizi-matangazo'&&!anaRuhusaYaKuwekaMatangazo()){alert('Sehemu ya Usimamizi wa Matangazo inapatikana kwa Mtaalamu wa Mfumo, Katibu wa Kanisa na Katibu Msaidizi wa Kanisa pekee.');return;}
       appKuu.classList.remove('idara-focus','shemasi-focus');
       appKuu.classList.add('page-focus');
       document.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
