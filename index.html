@@ -2276,7 +2276,10 @@
       (Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[]).forEach(function(r){
         if(String(r.scopeType||'kanisa').toLowerCase()!=='idara' && r.cheo)majukumu.push(tagNormalizeRole(r.cheo));
       });
-      return majukumu.indexOf('katibu wa kanisa')!==-1;
+      // Katibu wa Kanisa na Katibu Msaidizi wa Kanisa wote wana ruhusa sawa za matangazo.
+      return majukumu.some(function(role){
+        return role==='katibu wa kanisa' || role==='katibu msaidizi wa kanisa';
+      });
     }
 
     function onyeshaMatangazo() {
