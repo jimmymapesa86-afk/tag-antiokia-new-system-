@@ -210,6 +210,18 @@
     .sehemu { display: none; }
     .sehemu.active { display: block; }
 
+    /* Kila menyu kuu ifungue ukurasa wake kamili, bila dashboard kuonekana nyuma yake. */
+    #app-kuu.page-focus > :not(.sehemu.active) { display: none !important; }
+    #app-kuu.page-focus > .sehemu.active {
+      display:block !important; width:100%; max-width:none; box-sizing:border-box;
+      margin:0; min-height:calc(100vh - 24px);
+    }
+    .tag-main-page-back {
+      display:block;width:100%;margin:0 0 16px;padding:13px 15px;
+      border:1px solid #d7e2dc;border-radius:12px;background:#f2f8f4;
+      color:#174b3b;font-weight:800;font-size:15px;text-align:left;cursor:pointer;
+    }
+
     /* Mwonekano wa ukurasa kamili wa Idara: ficha kabisa sehemu za ukurasa mkuu wa kanisa. */
     #app-kuu.idara-focus > :not(#idara) { display: none !important; }
     #app-kuu.idara-focus > #idara { display: block !important; }
@@ -2211,24 +2223,35 @@
       document.getElementById('login-password').value = '';
     }
 
+    function rudiDashboardKuu() {
+      var appKuu=document.getElementById('app-kuu');
+      if(!appKuu)return;
+      appKuu.classList.remove('page-focus','idara-focus','shemasi-focus');
+      var back=document.getElementById('tag-main-page-back');
+      if(back)back.remove();
+      document.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
+      document.querySelectorAll('.kitufe-menyu').forEach(function(el){el.classList.remove('active');});
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
     function funguaSehemu(sehemuId, kitufeKilichobofywa) {
-      var appKuu = document.getElementById('app-kuu');
-      if (appKuu) {
-        appKuu.classList.toggle('idara-focus', sehemuId === 'idara');
-        appKuu.classList.toggle('shemasi-focus', sehemuId === 'shemasi');
-      }
-      document.querySelectorAll('.sehemu').forEach(function(s) { s.classList.remove('active'); });
-      document.querySelectorAll('.kitufe-menyu').forEach(function(k) { k.classList.remove('active'); });
-      document.getElementById(sehemuId).classList.add('active');
-      if (kitufeKilichobofywa) kitufeKilichobofywa.classList.add('active');
-      if (sehemuId === 'idara') {
-        fungaIdaraMoja();
-        window.scrollTo({top:0, behavior:'instant'});
-      }
-      if (sehemuId === 'shemasi') {
-        fungaShemasiMoja();
-        window.scrollTo({top:0, behavior:'instant'});
-      }
+      var appKuu=document.getElementById('app-kuu');
+      var target=document.getElementById(sehemuId);
+      if(!appKuu||!target)return;
+      appKuu.classList.remove('idara-focus','shemasi-focus');
+      appKuu.classList.add('page-focus');
+      document.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
+      document.querySelectorAll('.kitufe-menyu').forEach(function(el){el.classList.remove('active');});
+      var oldBack=document.getElementById('tag-main-page-back');if(oldBack)oldBack.remove();
+      target.classList.add('active');
+      if(kitufeKilichobofywa)kitufeKilichobofywa.classList.add('active');
+      var back=document.createElement('button');
+      back.type='button';back.id='tag-main-page-back';back.className='tag-main-page-back';
+      back.textContent='← Rudi Dashboard';back.onclick=rudiDashboardKuu;
+      target.insertBefore(back,target.firstChild);
+      if(sehemuId==='idara')fungaIdaraMoja();
+      if(sehemuId==='shemasi')fungaShemasiMoja();
+      window.scrollTo({top:0,behavior:'instant'});
     }
 
     function tangazoKawaida(t) {
@@ -2404,9 +2427,13 @@
       var nav = document.querySelector('[data-section="matangazo"], [onclick*="matangazo"]');
       var matangazo = document.getElementById('matangazo');
       if (matangazo) {
-        document.querySelectorAll('.sehemu').forEach(function(el){ el.classList.remove('active'); });
+        var appKuu=document.getElementById('app-kuu');
+        if(appKuu){appKuu.classList.remove('idara-focus','shemasi-focus');appKuu.classList.add('page-focus');}
+        document.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
+        var oldBack=document.getElementById('tag-main-page-back');if(oldBack)oldBack.remove();
         matangazo.classList.add('active');
-        matangazo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var back=document.createElement('button');back.type='button';back.id='tag-main-page-back';back.className='tag-main-page-back';back.textContent='← Rudi Dashboard';back.onclick=rudiDashboardKuu;matangazo.insertBefore(back,matangazo.firstChild);
+        window.scrollTo({top:0,behavior:'smooth'});
       }
     }
 
