@@ -1090,6 +1090,16 @@
       #matangazo .tag-ann-tabs button{font-size:11px!important;min-height:52px!important}
     }
 
+
+    /* Kadi za matangazo: taarifa tano na maelezo ya ziada */
+    #matangazo .tag-ann-card-head{background:#174b3b!important;color:#fff!important}
+    #matangazo .tag-ann-card-head h3{color:#fff!important}
+    #matangazo .tag-ann-meta{background:#f0f6f2!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #matangazo .tag-ann-meta div{background:#fff;border:1px solid #e1ebe4;border-radius:10px;padding:9px 10px;min-width:0}
+    #matangazo .tag-ann-meta strong{overflow-wrap:anywhere}
+    #matangazo .tag-ann-desc{background:#e5efe8!important;margin:0!important;padding:12px 14px!important;border-top:1px solid #d5e3d9;font-size:13px!important;line-height:1.6!important}
+    #matangazo .tag-ann-desc:before{content:"Maelezo ya Ziada";display:block;font-weight:800;color:#174b3b;margin-bottom:5px}
+
 </style>
 
 </head>
@@ -1262,10 +1272,11 @@
         <div id="sehemu-ongeza-tangazo" class="tag-ann-form" style="display:none;">
         <h3 id="kichwa-fomu-tangazo">+ Andaa Tangazo Jipya</h3>
         <div class="tag-form-grid">
-          <label>Kichwa cha tukio / tangazo<input id="tangazo-kichwa" type="text" placeholder="Mfano: Semina ya kiroho"></label>
+          <label>Tukio / Kichwa cha tangazo<input id="tangazo-kichwa" type="text" placeholder="Mfano: Semina ya kiroho"></label>
           <label>Tarehe ya tukio<input id="tangazo-tarehe" type="date"></label>
-          <label>Muda<input id="tangazo-muda" type="time"></label>
+          <label>Muda wa kuanza<input id="tangazo-muda" type="time"></label>
           <label>Mahali<input id="tangazo-mahali" type="text" placeholder="Mfano: Kanisani"></label>
+          <label>Wahusika<input id="tangazo-wahusika" type="text" placeholder="Mfano: Viongozi wote, washirika"></label>
           <label>Idara husika<select id="tangazo-idara"><option value="Kanisa">Kanisa zima</option><option value="CA's (Vijana)">CA's (Vijana)</option><option value="Wanawake">Wanawake</option><option value="Wanaume">Wanaume</option><option value="Watoto">Watoto</option><option value="Uinjilisti">Uinjilisti</option><option value="Umisheni">Umisheni</option><option value="CASFETA">CASFETA</option><option value="DMS (Music & Sing)">DMS (Music & Sing)</option></select></label>
           <label>Tarehe ya kutolewa<input id="tangazo-tarehe-tolewa" type="date" readonly></label>
         </div>
@@ -2341,7 +2352,7 @@
 
     function tangazoKawaida(t) {
       if (typeof t === 'string') return { kichwa: t, tarehe: '', muda: '', mahali: '', idara: 'Kanisa', maelezo: '', tareheTolewa: '' };
-      return { kichwa: t.kichwa || t.tukio || t.maandishi || 'Tangazo', tarehe: t.tarehe || '', muda: t.muda || '', mahali: t.mahali || '', idara: t.idara || 'Kanisa', maelezo: t.maelezo || '', tareheTolewa: t.tareheTolewa || t.createdAt || '' };
+      return { kichwa: t.kichwa || t.tukio || t.maandishi || 'Tangazo', tarehe: t.tarehe || '', muda: t.muda || '', mahali: t.mahali || '', wahusika: t.wahusika || '', idara: t.idara || 'Kanisa', maelezo: t.maelezo || '', tareheTolewa: t.tareheTolewa || t.createdAt || '' };
     }
 
     function tengenezaKiini(text, tag) {
@@ -2393,7 +2404,7 @@
           head.appendChild(tengenezaKiini(t.kichwa,'h3'));
           var dept=tengenezaKiini(t.idara,'span');dept.className='tag-ann-dept';head.appendChild(dept);card.appendChild(head);
           var meta=document.createElement('div');meta.className='tag-ann-meta';
-          [['Tarehe ya tukio',t.tarehe],['Muda',t.muda],['Mahali',t.mahali],['Tarehe ya kutolewa',t.tareheTolewa?t.tareheTolewa.slice(0,10):'—']].forEach(function(pair){
+          [['Tarehe',t.tarehe],['Muda wa kuanza',t.muda],['Mahali',t.mahali],['Wahusika',t.wahusika]].forEach(function(pair){
             var item=document.createElement('div');item.appendChild(tengenezaKiini(pair[0]));item.appendChild(tengenezaKiini(pair[1],'strong'));meta.appendChild(item);
           });
           card.appendChild(meta);
@@ -2426,7 +2437,7 @@
     }
 
     function futaFomuTangazo() {
-      ['tangazo-kichwa','tangazo-tarehe','tangazo-muda','tangazo-mahali','tangazo-maelezo'].forEach(function(id){ var e=document.getElementById(id); if(e)e.value=''; });
+      ['tangazo-kichwa','tangazo-tarehe','tangazo-muda','tangazo-mahali','tangazo-wahusika','tangazo-maelezo'].forEach(function(id){ var e=document.getElementById(id); if(e)e.value=''; });
       var issued=document.getElementById('tangazo-tarehe-tolewa'); if(issued) issued.value=new Date().toISOString().slice(0,10);
       haririTangazoIndex=-1;
       var h=document.getElementById('kichwa-fomu-tangazo'); if(h)h.textContent='+ Ongeza Tangazo';
@@ -2440,6 +2451,7 @@
       document.getElementById('tangazo-tarehe').value=t.tarehe;
       document.getElementById('tangazo-muda').value=t.muda;
       document.getElementById('tangazo-mahali').value=t.mahali;
+      document.getElementById('tangazo-wahusika').value=t.wahusika || '';
       document.getElementById('tangazo-idara').value=t.idara;
       document.getElementById('tangazo-maelezo').value=t.maelezo;
       document.getElementById('tangazo-tarehe-tolewa').value=(t.tareheTolewa || new Date().toISOString()).slice(0,10);
@@ -2459,7 +2471,7 @@
       if(!anaRuhusaYaKuwekaMatangazo()){alert('Samahani, ni Katibu wa Kanisa pekee anayeruhusiwa kuchapisha matangazo rasmi.');return;}
       var kichwa=document.getElementById('tangazo-kichwa').value.trim();
       if (!kichwa) { alert('Tafadhali weka kichwa cha tangazo.'); return; }
-      var data={ kichwa: kichwa, tarehe: document.getElementById('tangazo-tarehe').value, muda: document.getElementById('tangazo-muda').value, mahali: document.getElementById('tangazo-mahali').value.trim(), idara: document.getElementById('tangazo-idara').value, maelezo: document.getElementById('tangazo-maelezo').value.trim(), tareheTolewa: document.getElementById('tangazo-tarehe-tolewa').value || new Date().toISOString().slice(0,10) };
+      var data={ kichwa: kichwa, tarehe: document.getElementById('tangazo-tarehe').value, muda: document.getElementById('tangazo-muda').value, mahali: document.getElementById('tangazo-mahali').value.trim(), wahusika: document.getElementById('tangazo-wahusika').value.trim(), idara: document.getElementById('tangazo-idara').value, maelezo: document.getElementById('tangazo-maelezo').value.trim(), tareheTolewa: document.getElementById('tangazo-tarehe-tolewa').value || new Date().toISOString().slice(0,10) };
       if (haririTangazoIndex >= 0) matangazoSasa[haririTangazoIndex]=data; else matangazoSasa.push(data);
       onyeshaMatangazo();
       if (window.hifadhiMatangazoCloud) window.hifadhiMatangazoCloud(matangazoSasa);
