@@ -1482,6 +1482,41 @@
 }
 
 </style>
+<style id="tag-coastal-area-decoration">
+
+/* Coastal Area decoration for the dashboard menu */
+#app-kuu .menyu.tag-menu-cards{
+  background-color:#f8f5ec!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.91) 42%,rgba(255,255,255,.42) 73%,rgba(255,255,255,.10) 100%),
+    url("coastal-decoration.webp")!important;
+  background-repeat:no-repeat!important;
+  background-position:center,center bottom!important;
+  background-size:100% 100%,100% auto!important;
+  border:1px solid rgba(203,166,79,.8)!important;
+  box-shadow:0 8px 24px rgba(40,75,91,.13)!important;
+}
+#app-kuu .menyu.tag-menu-cards:before{content:none!important;display:none!important}
+#app-kuu .menyu.tag-menu-cards:after{
+  content:""!important;
+  display:block!important;
+  left:-5%!important;right:-5%!important;bottom:-42px!important;
+  height:70px!important;border-top:2px solid rgba(206,164,67,.75)!important;
+  border-radius:50%!important;box-shadow:0 -6px 0 rgba(255,255,255,.35)!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,252,244,.96))!important;
+  border-color:#d9b85d!important;
+  box-shadow:0 5px 14px rgba(23,56,63,.13),inset 0 1px 0 #fff!important;
+}
+@media(max-width:700px){
+  #app-kuu .menyu.tag-menu-cards{
+    background-size:100% 100%,100% auto!important;
+    background-position:center,center bottom!important;
+  }
+}
+
+</style>
 </head>
 <body>
 
