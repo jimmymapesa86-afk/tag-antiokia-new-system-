@@ -1452,6 +1452,41 @@
 }
 
 </style>
+<style id="tag-maximize-mobile-layout">
+
+/* Correct mobile sizing: maximize layout, do not zoom out */
+@media screen and (max-width:700px){
+  body{zoom:1!important}
+  #app-kuu{zoom:1!important}
+  #app-kuu .menyu.tag-menu-cards{
+    min-height:calc(100svh - 410px)!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(4,minmax(92px,1fr))!important;
+    align-content:stretch!important;
+    gap:9px!important;
+    margin-bottom:0!important;
+  }
+  #app-kuu .menyu.tag-menu-cards .kitufe-menyu{
+    height:auto!important;
+    min-height:92px!important;
+    padding:7px 4px!important;
+    justify-content:center!important;
+  }
+  #app-kuu .tag-menu-icon{
+    width:43px!important;height:43px!important;min-width:43px!important;
+    flex-basis:43px!important;font-size:25px!important;
+  }
+  #app-kuu .tag-menu-copy strong{font-size:10px!important}
+  #app-kuu .tag-menu-copy small{font-size:8px!important}
+  #app-kuu .tag-menu-arrow{font-size:17px!important}
+}
+@media screen and (max-width:380px){
+  #app-kuu .menyu.tag-menu-cards{grid-template-rows:repeat(4,minmax(86px,1fr))!important}
+  #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:86px!important}
+  #app-kuu .tag-menu-icon{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important;font-size:22px!important}
+}
+
+</style>
 </head>
 <body>
 
