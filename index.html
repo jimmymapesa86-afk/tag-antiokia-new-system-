@@ -1434,6 +1434,24 @@
 }
 
 </style>
+<style id="tag-last-tile-bottom">
+
+/* Keep the final dashboard tile down at the bottom of the phone screen */
+@media screen and (max-width:700px){
+  #app-kuu .menyu.tag-menu-cards{
+    min-height:calc(100svh - 410px)!important;
+    align-content:space-between!important;
+    grid-auto-rows:auto!important;
+    padding-bottom:2px!important;
+    box-sizing:border-box!important;
+  }
+  #app-kuu .menyu.tag-menu-cards .kitufe-menyu:last-child{
+    margin-bottom:0!important;
+    align-self:end!important;
+  }
+}
+
+</style>
 </head>
 <body>
 
