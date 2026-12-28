@@ -1975,7 +1975,11 @@
           // Akaunti moja inaweza kuwa na nyadhifa nyingi; hifadhi zote kwenye session.
           jukumuMtumiaji=mtumiaji.idara||'';window.mtumiajiCheoSasa=mtumiaji.cheo||'';
           var maelezoCheo=mtumiajiRolesSasa.map(function(r){return String(r.cheo||'')+' • '+String(r.idara||'');}).filter(Boolean).join(' | ')||((mtumiaji.cheo||'')+' • '+(mtumiaji.idara||''));
-          mtumiajiSasaLabel=mtumiaji.jina+' ('+maelezoCheo+')';mtumiajiUsername=mtumiaji.username||'';tagHifadhiKikao();funguaApp(mtumiaji.jina+' ('+maelezoCheo+')');return;
+          mtumiajiUsername=String(mtumiaji.username||username||'').trim().toLowerCase();
+          // Akaunti ya mtaalamu wa mfumo huonyesha jukumu la kiufundi; nyadhifa zake za kanisa hubaki salama kwa ruhusa za ndani.
+          var niMtaalamuMfumo=mtumiajiUsername==='james_kijangwa';
+          mtumiajiSasaLabel=niMtaalamuMfumo?(mtumiaji.jina+' (Mtaalamu wa Mfumo)'):(mtumiaji.jina+' ('+maelezoCheo+')');
+          tagHifadhiKikao();funguaApp(mtumiajiSasaLabel);return;
         }
         if(window.tagLoginMember){
           var member=await window.tagLoginMember(username,password);
@@ -2180,7 +2184,9 @@
       if (ukurasaNje) ukurasaNje.style.display = 'none';
       if (ukurasaLogin) ukurasaLogin.style.display = 'none';
       if (appKuu) appKuu.style.display = 'block';
-      document.getElementById('salamu-mtumiaji').innerHTML = "<strong>Karibu, " + jina + "!</strong>";
+      var jinaLaKuonyesha=(String(mtumiajiUsername||'').trim().toLowerCase()==='james_kijangwa' && mtumiajiSasaLabel) ? mtumiajiSasaLabel : jina;
+      document.getElementById('salamu-mtumiaji').textContent = "Karibu, " + jinaLaKuonyesha + "!";
+      document.getElementById('salamu-mtumiaji').innerHTML = "<strong>" + jinaLaKuonyesha + "!</strong>";
       funguaFomuTangazo();
       onyeshaMatangazo();
       onyeshaGridIdara();
