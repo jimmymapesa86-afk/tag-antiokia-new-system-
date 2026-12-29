@@ -3750,10 +3750,17 @@
     var tagMembers = [], tagPlans = [];
     function tagCanViewChurchMemberRoster(){
       if (niMtaalamuWaMfumo()) return true;
+      var allowed = ['mchungaji kiongozi', 'katibu wa kanisa', 'katibu msaidizi wa kanisa', 'katibu msaidizi', 'mtaalamu wa mfumo', 'mtaalamu'];
       var role = tagNormalizeRole(window.mtumiajiCheoSasa);
       var dept = tagNormalizeRole(jukumuMtumiaji);
-      var allowed = ['mchungaji kiongozi', 'katibu wa kanisa', 'katibu msaidizi wa kanisa', 'katibu msaidizi', 'mtaalamu wa mfumo', 'mtaalamu'];
-      return allowed.indexOf(role) !== -1 || allowed.indexOf(dept) !== -1;
+      if (allowed.indexOf(role)!==-1 || allowed.indexOf(dept)!==-1) return true;
+      // Akaunti zenye nyadhifa nyingi huhifadhi cheo ndani ya roles[].
+      var roles = Array.isArray(mtumiajiRolesSasa) ? mtumiajiRolesSasa : [];
+      return roles.some(function(r){
+        var title=tagNormalizeRole(r && r.cheo);
+        var scope=tagNormalizeRole(r && r.scopeType);
+        return allowed.indexOf(title)!==-1 && (!scope || scope==='kanisa' || scope==='church');
+      });
     }
 
     var tagMemberApplications=[];
