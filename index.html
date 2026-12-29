@@ -1829,8 +1829,8 @@
           <div style="text-align:center;border-top:1px solid #ffffff55;margin-top:12px;padding-top:10px;"><strong id="dash-idara-jumla" style="font-size:30px;display:block;">0</strong><span style="font-size:12px;">JUMLA YA WANACHAMA</span></div>
         </div>
 
-        <div id="tag-idara-public-wall" class="sehemu-ndogo" style="display:block;margin:16px 0;padding:16px;border:1px solid #d7e5dc;border-radius:16px;background:#fff;"><h3 style="color:#174b3b;">Taarifa za Idara</h3><div id="tag-idara-public-content"></div></div>
-        <div class="tag-idara-menu-wrap" style="display:none!important;"><h3>USIMAMIZI WA IDARA</h3>
+        <div class="tag-idara-menu-wrap">
+          <h3>USIMAMIZI WA IDARA</h3>
           <div class="tag-idara-menu-grid">
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-usajili-wanachama')"><span>♧</span><strong>Wanachama</strong><small>Orodha na usajili</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-uongozi-idara')"><span>♙</span><strong>Uongozi</strong><small>Viongozi wa Idara</small></button>
@@ -2406,6 +2406,7 @@
     var haririTangazoIndex = -1;
     var idaraData = {};
     var idaraIliyofunguliwa = null;
+    var idaraJikoMode = false;
 
     function hakikishaMuundoIdara() {
       IDARA_LIST.forEach(function(item) {
@@ -3114,6 +3115,7 @@
       var view=document.getElementById('idara-ndani-view');
       var hero=view ? view.querySelector('.sehemu-ndogo[style*="linear-gradient"]') : null;
       var menu=view ? view.querySelector('.tag-idara-menu-wrap') : null;
+      idaraJikoMode = true;
       if(hero) hero.style.display='none';
       if(menu) menu.style.display='none';
       view.querySelectorAll('.sehemu-ndogo').forEach(function(el){el.style.display='none';});
@@ -3129,10 +3131,11 @@
       var hero = view.querySelector('.sehemu-ndogo[style*="linear-gradient"]');
       var menu = view.querySelector('.tag-idara-menu-wrap');
       if (hero) hero.style.display = '';
-      if (menu) menu.style.display = 'none';
+      if (menu) menu.style.display = '';
       var leaderHub=document.getElementById('tag-dashboard-kiongozi'); if(leaderHub) leaderHub.style.display='none';
-      var publicWall=document.getElementById('tag-idara-public-wall'); if(publicWall) publicWall.style.display='block';
+      var publicWall=document.getElementById('tag-idara-public-wall'); if(publicWall) publicWall.style.display='none';
       view.querySelectorAll('.sehemu-ndogo').forEach(function(el) { if (el !== hero && el !== leaderHub && el !== publicWall) el.style.display = 'none'; });
+      idaraJikoMode = false;
       var back = document.getElementById('tag-idara-subpage-back');
       if (back) back.remove();
       window.scrollTo({top:0,behavior:'smooth'});
@@ -3142,11 +3145,12 @@
       var view = document.getElementById('idara-ndani-view');
       var target = document.getElementById(targetId);
       if (!view || !target) return;
-      var leaderMode = !!(idaraIliyofunguliwa && anaRuhusaYaIdara(idaraIliyofunguliwa));
+      var leaderMode = !!(idaraJikoMode && idaraIliyofunguliwa && anaRuhusaYaIdara(idaraIliyofunguliwa));
       // Fomu za kuandaa taarifa zionekane ndani ya Jiko la Kiongozi pekee.
       var formIds = ['fomu-usajili-mwanachama','fomu-mahudhurio-idara','fomu-malengo-idara','fomu-matukio-idara','fomu-vikao-idara','fomu-fedha-idara','fomu-miradi-idara','fomu-viongozi-idara'];
       formIds.forEach(function(id){ var form=document.getElementById(id); if(form) form.style.display=leaderMode?'block':'none'; });
       view.querySelectorAll('.tag-hint').forEach(function(hint){ hint.style.display=leaderMode?'':'none'; });
+      var intro=view.querySelector('#sehemu-usajili-wanachama > p'); if(intro) intro.style.display=leaderMode?'':'none';
       var hero = view.querySelector('.sehemu-ndogo[style*="linear-gradient"]');
       var menu = view.querySelector('.tag-idara-menu-wrap');
       if (hero) hero.style.display = 'none';
@@ -3209,8 +3213,9 @@
       rudishaDashboardIdara();
 
       var ruhusa = anaRuhusaYaIdara(idaraId);
-      var publicWall=document.getElementById('tag-idara-public-wall'); if(publicWall) publicWall.style.display='block';
-      var publicMenu=document.querySelector('#idara-ndani-view .tag-idara-menu-wrap'); if(publicMenu) publicMenu.style.display='none';
+      var publicWall=document.getElementById('tag-idara-public-wall'); if(publicWall) publicWall.style.display='none';
+      var publicMenu=document.querySelector('#idara-ndani-view .tag-idara-menu-wrap'); if(publicMenu) publicMenu.style.display='';
+      idaraJikoMode = false;
       var jikoButton = document.getElementById('tag-fungua-dashboard-kiongozi');
       if (jikoButton) jikoButton.style.display = ruhusa ? 'block' : 'none';
       if (window.somaIdaraWanachamaCountCloud) window.somaIdaraWanachamaCountCloud(idaraId);
@@ -3281,28 +3286,11 @@
       event.target.value = '';
     }
 
-    function onyeshaUkutaWaIdara(d) {
-      var wall=document.getElementById('tag-idara-public-content'); if(!wall||!d)return;
-      var parts=[];
-      function add(title,body){if(body)parts.push('<section style="padding:12px 0;border-bottom:1px solid #e6eee9;"><h4 style="margin:0 0 8px;color:#174b3b;">'+title+'</h4>'+body+'</section>');}
-      var members=(d.wanachama||[]).concat((window.idaraWanachamaCloud&&window.idaraWanachamaCloud[idaraIliyofunguliwa])||[]),seen={};
-      members=members.filter(function(m){var k=String(m._docId||m.id||m.simu||m.jina);if(seen[k])return false;seen[k]=1;return true;}).sort(function(a,b){return String(a.jina||'').localeCompare(String(b.jina||''),'sw',{sensitivity:'base'});});
-      add('👥 Wanachama',members.length?'<ol style="margin:0;padding-left:22px;">'+members.map(function(m){return '<li style="padding:3px 0;">'+escapeMaandishiIdara(m.jina||'')+'</li>';}).join('')+'</ol>':'');
-      add('👤 Viongozi',(d.viongozi||[]).length?(d.viongozi||[]).map(function(v){return '<p><b>'+tagEsc(v.jina||'')+'</b> — '+tagEsc(v.cheo||'')+'</p>';}).join(''):'');
-      add('🎯 Malengo na maendeleo',(d.malengo||[]).length?(d.malengo||[]).map(function(x){var p=Math.max(0,Math.min(100,Number(x.asilimia)||0));return '<p><b>'+tagEsc(x.maelezo||'')+'</b><br><small>Utekelezaji: '+p+'%</small></p>';}).join(''):'');
-      add('📁 Miradi',(d.miradi||[]).length?(d.miradi||[]).map(function(x){return '<p><b>'+tagEsc(x.jina||'')+'</b><br><small>Msimamizi: '+tagEsc(x.msimamizi||'')+' · Utekelezaji: '+(Number(x.asilimia)||0)+'%</small></p>';}).join(''):'');
-      add('🗒️ Vikao',(d.vikao||[]).length?(d.vikao||[]).map(function(x){return '<p><b>'+tagEsc(x.kichwa||'Kikao')+'</b><br><small>'+tagEsc(x.tarehe||'')+'</small><br>'+tagEsc(x.maazimio||'')+'</p>';}).join(''):'');
-      var ev=(matukioIdaraList||[]).filter(function(x){return x.idaraId===idaraIliyofunguliwa;});
-      add('📸 Picha na matukio',ev.length?ev.map(function(x){return '<article style="margin:8px 0;"><b>'+tagEsc(x.kichwa||'Tukio')+'</b><p>'+tagEsc(x.tarehe||'')+'</p>'+(x.picha?'<img src="'+x.picha+'" alt="Picha ya tukio" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;">':'')+'<p>'+tagEsc(x.maelezo||'')+'</p></article>';}).join(''):'');
-      wall.innerHTML=parts.length?parts.join(''):'<p style="color:#68766f;text-align:center;padding:24px 8px;">Kwa sasa hakuna taarifa zilizochapishwa.</p>';
-    }
-
     function jazaMaelezoYaIdara() {
       onyeshaMatukioYaIdara();
       if (!idaraIliyofunguliwa) return;
       hakikishaMuundoIdara();
       var d = idaraData[idaraIliyofunguliwa];
-      onyeshaUkutaWaIdara(d);
 
       // 1. Viongozi
       var ulV = document.getElementById('orodha-viongozi-idara');
@@ -3719,7 +3707,7 @@
 
 
     function idaraHuruhusiwaKuhariri() {
-      return !!idaraIliyofunguliwa && anaRuhusaYaIdara(idaraIliyofunguliwa);
+      return !!idaraJikoMode && !!idaraIliyofunguliwa && anaRuhusaYaIdara(idaraIliyofunguliwa);
     }
     function hifadhiKikaoIdara() {
       if(!idaraHuruhusiwaKuhariri()){alert('Huna ruhusa ya kurekodi kikao.');return;}
