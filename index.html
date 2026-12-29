@@ -6455,5 +6455,34 @@ html,body{min-height:100%;background-color:#0b6173!important}
 .tag-application-detail-row span{color:#202820}
 </style>
 
+
+<script id="tag-report-delegated-click-v2">
+(function(){
+  function bindReportButtons(){
+    var dashboard=document.getElementById('tag-report-dashboard-button');
+    var bottom=document.querySelector('.tag-bottom-nav button[onclick*="tagOpenMemberReport"]');
+    [dashboard,bottom].forEach(function(btn){
+      if(!btn)return;
+      btn.style.setProperty('position','relative','important');
+      btn.style.setProperty('z-index','9999','important');
+      btn.style.setProperty('pointer-events','auto','important');
+      btn.style.setProperty('touch-action','manipulation','important');
+      btn.addEventListener('click',function(ev){
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if(typeof window.tagOpenMemberReport==='function'){
+          window.tagOpenMemberReport(btn);
+        }else{
+          alert('Kitufe kimefikiwa lakini mfumo wa ripoti haujapakia. Tafadhali funga ukurasa na uufungue upya.');
+        }
+      },true);
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',bindReportButtons,{once:true});
+  }else{bindReportButtons();}
+})();
+</script>
+
 </body>
 </html>
