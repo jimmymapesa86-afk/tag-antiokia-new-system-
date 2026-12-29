@@ -3774,12 +3774,22 @@
     }
 
     function ainaTakwimuIdara(id) {
+      // Takwimu za ndoa ziwekwe tu kwenye idara zinazohusika; majina yawe sahihi kwa jinsia.
       if (id === 'cas') return [
-        ['wanaume','Wanaume'],['wanawake','Wanawake'],['wanaumeOa','Wanaume waliooa'],['wanaumeSingle','Wanaume ambao hawajaoa'],['wanawakeOlewa','Wanawake walioolewa'],['wanawakeSingle','Wanawake ambao hawajaolewa']
+        ['wanaume','Wanaume'],['wanawake','Wanawake'],
+        ['wanaumeOa','Wanaume waliooa'],['wanaumeSingle','Wanaume ambao hawajaoa'],
+        ['wanawakeOlewa','Wanawake walioolewa'],['wanawakeSingle','Mabinti (hawajaolewa)']
       ];
-      if (id === 'wanawake') return [['wanawake','Wanawake'],['wanawakeOlewa','Wanawake walioolewa'],['wanawakeSingle','Wanawake ambao hawajaolewa']];
-      if (id === 'wanaume') return [['wanaume','Wanaume'],['wanaumeOa','Wanaume waliooa'],['wanaumeSingle','Wanaume ambao hawajaoa']];
-      if (id === 'watoto') return [['watoto05','Watoto miaka 0–5'],['watoto510','Watoto miaka 5–10'],['watoto1015','Watoto miaka 10–15'],['watoto15plus','Watoto miaka 15 na kuendelea']];
+      if (id === 'wanawake') return [
+        ['wanawake','Wanawake'],['wanawakeOlewa','Wanawake walioolewa'],['wanawakeSingle','Mabinti (hawajaolewa)']
+      ];
+      if (id === 'wanaume') return [
+        ['wanaume','Wanaume'],['wanaumeOa','Wanaume waliooa'],['wanaumeSingle','Wanaume ambao hawajaoa']
+      ];
+      if (id === 'watoto') return [
+        ['watoto05','Watoto miaka 0–5'],['watoto510','Watoto miaka 5–10'],['watoto1015','Watoto miaka 10–15'],['watoto15plus','Watoto miaka 15 na kuendelea']
+      ];
+      // Idara nyingine zionyeshe idadi ya wanaume na wanawake pekee.
       return [['wanaume','Wanaume'],['wanawake','Wanawake']];
     }
 
