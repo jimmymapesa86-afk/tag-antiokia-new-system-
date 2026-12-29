@@ -1838,6 +1838,9 @@
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-matukio-idara')"><span>▦</span><strong>Matukio</strong><small>Ratiba na shughuli</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-picha-idara')"><span>▧</span><strong>Picha</strong><small>Kumbukumbu za picha</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaMatangazoIdara()"><span>⚑</span><strong>Matangazo</strong><small>Taarifa za kanisa</small></button>
+            <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-vikao-idara')"><span>🗒</span><strong>Vikao</strong><small>Ajenda na maazimio</small></button>
+            <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-fedha-idara')"><span>💰</span><strong>Fedha</strong><small>Mapato na matumizi</small></button>
+            <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-miradi-idara')"><span>🎯</span><strong>Miradi</strong><small>Bajeti na utekelezaji</small></button>
           </div>
         </div>
 
@@ -1977,6 +1980,47 @@
             <input type="file" id="tukio-picha" accept="image/*" style="padding:6px; background:#fff;">
             <button id="btn-hifadhi-tukio" class="kitufe-ongeza" onclick="ongezaTukioIdara()">💾 Hifadhi Tukio &amp; Picha kwenye Database</button>
           </div>
+
+        <!-- VIKAO VYA IDARA -->
+        <div class="sehemu-ndogo" id="sehemu-vikao-idara">
+          <h3>🗒 Vikao na Kumbukumbu za Idara</h3>
+          <div id="orodha-vikao-idara"></div>
+          <div id="fomu-vikao-idara" class="fomu-ndogo">
+            <label>Tarehe ya kikao</label><input type="date" id="kikao-tarehe">
+            <label>Kichwa / Aina ya kikao</label><input type="text" id="kikao-kichwa" placeholder="Mfano: Kikao cha kamati ya vijana">
+            <label>Ajenda</label><textarea id="kikao-ajenda" rows="3" placeholder="Andika mambo yatakayojadiliwa"></textarea>
+            <label>Maazimio na kumbukumbu</label><textarea id="kikao-maazimio" rows="3" placeholder="Andika maamuzi yaliyofikiwa"></textarea>
+            <button type="button" class="kitufe-ongeza" onclick="hifadhiKikaoIdara()">💾 Hifadhi kumbukumbu za kikao</button>
+          </div>
+        </div>
+
+        <!-- FEDHA ZA IDARA -->
+        <div class="sehemu-ndogo" id="sehemu-fedha-idara">
+          <h3>💰 Fedha za Idara</h3>
+          <div id="muhtasari-fedha-idara" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0;"></div>
+          <div id="orodha-fedha-idara"></div>
+          <div id="fomu-fedha-idara" class="fomu-ndogo">
+            <label>Aina ya muamala</label><select id="fedha-aina"><option value="Mapato">Mapato</option><option value="Matumizi">Matumizi</option></select>
+            <label>Tarehe</label><input type="date" id="fedha-tarehe">
+            <label>Kiasi (TZS)</label><input type="number" min="1" step="1" id="fedha-kiasi" placeholder="Mfano: 50000">
+            <label>Maelezo</label><input type="text" id="fedha-maelezo" placeholder="Chanzo cha mapato au matumizi">
+            <button type="button" class="kitufe-ongeza" onclick="hifadhiMuamalaIdara()">💾 Hifadhi muamala</button>
+          </div>
+        </div>
+
+        <!-- MIRADI YA IDARA -->
+        <div class="sehemu-ndogo" id="sehemu-miradi-idara">
+          <h3>🎯 Miradi ya Idara</h3>
+          <div id="orodha-miradi-idara"></div>
+          <div id="fomu-miradi-idara" class="fomu-ndogo">
+            <label>Jina la mradi</label><input type="text" id="mradi-jina" placeholder="Mfano: Safari ya vijana">
+            <label>Bajeti (TZS)</label><input type="number" min="0" id="mradi-bajeti" placeholder="Bajeti ya mradi">
+            <label>Msimamizi</label><input type="text" id="mradi-msimamizi" placeholder="Jina la msimamizi">
+            <label>Hatua ya utekelezaji (%)</label><input type="number" min="0" max="100" value="0" id="mradi-asilimia">
+            <label>Maelezo</label><textarea id="mradi-maelezo" rows="2" placeholder="Maelezo ya mradi"></textarea>
+            <button type="button" class="kitufe-ongeza" onclick="hifadhiMradiIdara()">💾 Hifadhi mradi</button>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -2340,12 +2384,15 @@
     function hakikishaMuundoIdara() {
       IDARA_LIST.forEach(function(item) {
         if (!idaraData[item.id]) {
-          idaraData[item.id] = { wanaume: 0, wanawake: 0, wanaumeOa: 0, wanawakeOlewa: 0, wanaumeSingle: 0, wanawakeSingle: 0, watoto05: 0, watoto510: 0, watoto1015: 0, watoto15plus: 0, viongozi: [], wanachama: [], malengo: [], mahudhurio: [] };
+          idaraData[item.id] = { wanaume: 0, wanawake: 0, wanaumeOa: 0, wanawakeOlewa: 0, wanaumeSingle: 0, wanawakeSingle: 0, watoto05: 0, watoto510: 0, watoto1015: 0, watoto15plus: 0, viongozi: [], wanachama: [], malengo: [], mahudhurio: [], vikao: [], fedha: [], miradi: [] };
         } else {
           if (!idaraData[item.id].viongozi) idaraData[item.id].viongozi = [];
           if (!idaraData[item.id].wanachama) idaraData[item.id].wanachama = [];
           if (!idaraData[item.id].malengo) idaraData[item.id].malengo = [];
           if (!idaraData[item.id].mahudhurio) idaraData[item.id].mahudhurio = [];
+          if (!idaraData[item.id].vikao) idaraData[item.id].vikao = [];
+          if (!idaraData[item.id].fedha) idaraData[item.id].fedha = [];
+          if (!idaraData[item.id].miradi) idaraData[item.id].miradi = [];
         }
       });
     }
@@ -3249,6 +3296,11 @@
       document.getElementById('jumla-mahudhurio').textContent = jumlaWatu.toLocaleString();
       document.getElementById('jumla-sadaka-idara').textContent = jumlaSadaka.toLocaleString() + " TZS";
 
+      // Moduli za vikao, fedha na miradi za idara husika.
+      onyeshaVikaoIdara(d);
+      onyeshaFedhaIdara(d);
+      onyeshaMiradiIdara(d);
+
       // 4. Malengo 2027 + Asilimia + Ripoti za Kila Mwezi
       var divM = document.getElementById('orodha-malengo-idara');
       divM.innerHTML = "";
@@ -3578,6 +3630,63 @@
       alert('Cheo cha uongozi kimehifadhiwa. Mwanachama hajaandikishwa upya.');
     }
 
+
+
+    function idaraHuruhusiwaKuhariri() {
+      return !!idaraIliyofunguliwa && anaRuhusaYaIdara(idaraIliyofunguliwa);
+    }
+    function hifadhiKikaoIdara() {
+      if(!idaraHuruhusiwaKuhariri()){alert('Huna ruhusa ya kurekodi kikao.');return;}
+      var tarehe=document.getElementById('kikao-tarehe').value;
+      var kichwa=document.getElementById('kikao-kichwa').value.trim();
+      var ajenda=document.getElementById('kikao-ajenda').value.trim();
+      var maazimio=document.getElementById('kikao-maazimio').value.trim();
+      if(!tarehe||!kichwa){alert('Weka tarehe na kichwa cha kikao.');return;}
+      var d=idaraData[idaraIliyofunguliwa];d.vikao=d.vikao||[];
+      d.vikao.unshift({id:'vk_'+Date.now(),tarehe:tarehe,kichwa:kichwa,ajenda:ajenda,maazimio:maazimio,aliyehifadhi:mtumiajiSasaLabel||'Kiongozi'});
+      hifadhiDataYoteIdara(idaraIliyofunguliwa).then(function(ok){if(ok===false){alert('Kikao hakijahifadhiwa Cloud.');return;}['kikao-tarehe','kikao-kichwa','kikao-ajenda','kikao-maazimio'].forEach(function(id){document.getElementById(id).value='';});jazaMaelezoYaIdara();});
+    }
+    function onyeshaVikaoIdara(d) {
+      var box=document.getElementById('orodha-vikao-idara');if(!box)return;
+      var rows=Array.isArray(d.vikao)?d.vikao:[];
+      box.innerHTML=rows.length?rows.map(function(v,i){return '<article style="border:1px solid #d7e2dc;border-radius:12px;padding:12px;margin:8px 0;background:#fff;"><strong>'+tagEsc(v.kichwa||'Kikao')+'</strong><div style="font-size:12px;color:#64756b;margin:4px 0;">'+tagEsc(v.tarehe||'')+'</div><p><b>Ajenda:</b> '+tagEsc(v.ajenda||'—')+'</p><p><b>Maazimio:</b> '+tagEsc(v.maazimio||'—')+'</p>'+(idaraHuruhusiwaKuhariri()?'<button type="button" class="futa-btn" onclick="futaKumbukumbuIdara(\'vikao\','+i+')">Futa</button>':'')+'</article>';}).join(''):'<p style="color:#64756b;">Bado hakuna kumbukumbu za vikao.</p>';
+      var form=document.getElementById('fomu-vikao-idara');if(form)form.style.display=idaraHuruhusiwaKuhariri()?'block':'none';
+    }
+    function hifadhiMuamalaIdara() {
+      if(!idaraHuruhusiwaKuhariri()){alert('Huna ruhusa ya kurekodi fedha.');return;}
+      var aina=document.getElementById('fedha-aina').value,tarehe=document.getElementById('fedha-tarehe').value,kiasi=Number(document.getElementById('fedha-kiasi').value),maelezo=document.getElementById('fedha-maelezo').value.trim();
+      if(!tarehe||!Number.isFinite(kiasi)||kiasi<=0||!maelezo){alert('Jaza tarehe, kiasi sahihi na maelezo.');return;}
+      var d=idaraData[idaraIliyofunguliwa];d.fedha=d.fedha||[];d.fedha.unshift({id:'fd_'+Date.now(),aina:aina,tarehe:tarehe,kiasi:kiasi,maelezo:maelezo});
+      hifadhiDataYoteIdara(idaraIliyofunguliwa).then(function(ok){if(ok===false){alert('Muamala haujahifadhiwa Cloud.');return;}['fedha-tarehe','fedha-kiasi','fedha-maelezo'].forEach(function(id){document.getElementById(id).value='';});jazaMaelezoYaIdara();});
+    }
+    function onyeshaFedhaIdara(d) {
+      var box=document.getElementById('orodha-fedha-idara'),summary=document.getElementById('muhtasari-fedha-idara');if(!box||!summary)return;
+      var rows=Array.isArray(d.fedha)?d.fedha:[],income=0,expense=0;
+      rows.forEach(function(x){if(x.aina==='Mapato')income+=Number(x.kiasi)||0;else expense+=Number(x.kiasi)||0;});
+      summary.innerHTML='<div style="background:#e8f6ee;padding:10px;border-radius:10px;"><small>Mapato</small><strong style="display:block;">'+income.toLocaleString('sw-TZ')+' TZS</strong></div><div style="background:#fff0ef;padding:10px;border-radius:10px;"><small>Matumizi</small><strong style="display:block;">'+expense.toLocaleString('sw-TZ')+' TZS</strong></div><div style="grid-column:1/-1;background:#eaf1f8;padding:10px;border-radius:10px;"><small>Salio</small><strong style="display:block;">'+(income-expense).toLocaleString('sw-TZ')+' TZS</strong></div>';
+      box.innerHTML=rows.length?rows.map(function(x,i){return '<div style="border-bottom:1px solid #e1e8e3;padding:10px 2px;"><strong>'+tagEsc(x.aina)+'</strong> · '+tagEsc(x.tarehe)+'<div>'+tagEsc(x.maelezo)+' — <b>'+Number(x.kiasi).toLocaleString('sw-TZ')+' TZS</b></div>'+(idaraHuruhusiwaKuhariri()?'<button type="button" class="futa-btn" onclick="futaKumbukumbuIdara(\'fedha\','+i+')">Futa</button>':'')+'</div>';}).join(''):'<p style="color:#64756b;">Bado hakuna miamala ya fedha.</p>';
+      var form=document.getElementById('fomu-fedha-idara');if(form)form.style.display=idaraHuruhusiwaKuhariri()?'block':'none';
+    }
+    function hifadhiMradiIdara() {
+      if(!idaraHuruhusiwaKuhariri()){alert('Huna ruhusa ya kuongeza mradi.');return;}
+      var jina=document.getElementById('mradi-jina').value.trim(),bajeti=Number(document.getElementById('mradi-bajeti').value)||0,msimamizi=document.getElementById('mradi-msimamizi').value.trim(),asilimia=Number(document.getElementById('mradi-asilimia').value),maelezo=document.getElementById('mradi-maelezo').value.trim();
+      if(!jina||!msimamizi||!Number.isFinite(asilimia)||asilimia<0||asilimia>100){alert('Weka jina la mradi, msimamizi na asilimia kati ya 0 hadi 100.');return;}
+      var d=idaraData[idaraIliyofunguliwa];d.miradi=d.miradi||[];d.miradi.unshift({id:'mr_'+Date.now(),jina:jina,bajeti:bajeti,msimamizi:msimamizi,asilimia:asilimia,maelezo:maelezo});
+      hifadhiDataYoteIdara(idaraIliyofunguliwa).then(function(ok){if(ok===false){alert('Mradi haujahifadhiwa Cloud.');return;}['mradi-jina','mradi-bajeti','mradi-msimamizi','mradi-maelezo'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('mradi-asilimia').value='0';jazaMaelezoYaIdara();});
+    }
+    function onyeshaMiradiIdara(d) {
+      var box=document.getElementById('orodha-miradi-idara');if(!box)return;
+      var rows=Array.isArray(d.miradi)?d.miradi:[];
+      box.innerHTML=rows.length?rows.map(function(x,i){return '<article style="border:1px solid #d7e2dc;border-radius:12px;padding:12px;margin:8px 0;background:#fff;"><strong>'+tagEsc(x.jina)+'</strong><p style="margin:5px 0;">Msimamizi: '+tagEsc(x.msimamizi)+' · Bajeti: '+Number(x.bajeti||0).toLocaleString('sw-TZ')+' TZS</p><div style="height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden;"><div style="height:100%;width:'+Math.max(0,Math.min(100,Number(x.asilimia)||0))+'%;background:#0f766e;"></div></div><small>Utekelezaji: '+Math.max(0,Math.min(100,Number(x.asilimia)||0))+'%</small><p>'+tagEsc(x.maelezo||'')+'</p>'+(idaraHuruhusiwaKuhariri()?'<button type="button" class="futa-btn" onclick="futaKumbukumbuIdara(\'miradi\','+i+')">Futa</button>':'')+'</article>';}).join(''):'<p style="color:#64756b;">Bado hakuna miradi iliyosajiliwa.</p>';
+      var form=document.getElementById('fomu-miradi-idara');if(form)form.style.display=idaraHuruhusiwaKuhariri()?'block':'none';
+    }
+    function futaKumbukumbuIdara(field,index) {
+      if(!idaraHuruhusiwaKuhariri())return;
+      var d=idaraData[idaraIliyofunguliwa];if(!d||!Array.isArray(d[field])||!d[field][index])return;
+      if(!confirm('Una uhakika unataka kufuta rekodi hii?'))return;
+      d[field].splice(index,1);
+      hifadhiDataYoteIdara(idaraIliyofunguliwa).then(function(ok){if(ok===false){alert('Mabadiliko hayajahifadhiwa Cloud.');return;}jazaMaelezoYaIdara();});
+    }
 
     var _toastTimer = null;
     function onyeshaToastDb(ujumbe, niKosa) {
