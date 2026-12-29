@@ -1444,6 +1444,29 @@
   <!-- Dashboard restored to its built-in reference styling -->
   <link rel="stylesheet" href="theme.css?v=12">
 
+<style id="tag-compact-public-home">
+/* Front page compact: logo, title, both action cards and pastor photo fit with minimal scrolling on phones */
+@media (max-width: 600px) {
+  #ukurasa-nje { min-height:100svh!important; padding:12px 12px 14px!important; }
+  #ukurasa-nje .nje-kontena { width:100%!important; max-width:520px!important; }
+  #ukurasa-nje .juu-nembo { gap:9px!important; margin-bottom:10px!important; }
+  #ukurasa-nje .nembo-duara { width:36px!important; height:36px!important; padding:3px!important; }
+  #ukurasa-nje .juu-nembo span { font-size:12px!important; }
+  #ukurasa-nje .karibu-lebo { font-size:10px!important; padding:3px 9px!important; margin-bottom:6px!important; }
+  #ukurasa-nje .kichwa-kikuu { font-size:clamp(25px,7vw,31px)!important; line-height:1.02!important; margin:0 0 8px!important; }
+  #ukurasa-nje .tag-home-actions { grid-template-columns:1fr 1fr!important; gap:8px!important; margin:0 0 10px!important; }
+  #ukurasa-nje .tag-home-action { min-width:0!important; padding:9px 9px 8px!important; border-radius:13px!important; }
+  #ukurasa-nje .tag-home-action-kicker { font-size:9px!important; letter-spacing:.02em!important; line-height:1.2!important; margin-bottom:4px!important; }
+  #ukurasa-nje .tag-home-action p { font-size:10px!important; line-height:1.25!important; margin:0 0 7px!important; }
+  #ukurasa-nje .tag-home-action .kitufe-mfumo { min-height:38px!important; padding:7px 5px!important; font-size:11px!important; line-height:1.15!important; gap:3px!important; border-radius:20px!important; }
+  #ukurasa-nje .fremu-picha { border-width:2px!important; border-radius:14px!important; }
+  #ukurasa-nje .fremu-picha img { height:clamp(118px,25vh,175px)!important; object-position:center 24%!important; }
+  #ukurasa-nje .fremu-maelezo { padding:20px 9px 7px!important; }
+  #ukurasa-nje .fremu-maelezo strong { font-size:11px!important; line-height:1.2!important; margin-bottom:1px!important; }
+  #ukurasa-nje .fremu-maelezo span { font-size:9px!important; }
+}
+</style>
+
 <style id="tag-report-click-fix">
 /* Hakikisha vitufe vya ripoti vinapokea mguso kwenye simu */
 #tag-report-dashboard-button,.tag-bottom-nav button[onclick*="tagOpenMemberReport"]{position:relative!important;z-index:30!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;}
