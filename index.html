@@ -2671,7 +2671,11 @@
       if (appKuu) appKuu.style.display = 'block';
       var jinaLaKuonyesha=(String(mtumiajiUsername||'').trim().toLowerCase()==='james_kijangwa' && mtumiajiSasaLabel) ? mtumiajiSasaLabel : jina;
       document.getElementById('salamu-mtumiaji').textContent = "Karibu, " + jinaLaKuonyesha + "!";
-      document.getElementById('salamu-mtumiaji').innerHTML = "<strong>" + jinaLaKuonyesha + "!</strong>";
+      if(String(mtumiajiUsername||'').trim().toLowerCase()==='james_kijangwa'){
+        document.getElementById('salamu-mtumiaji').innerHTML = '<strong>James kijangwa</strong><small class="tag-majukumu-mtaalamu">(Mtaalamu wa mfumo)</small>';
+      } else {
+        document.getElementById('salamu-mtumiaji').innerHTML = "<strong>" + jinaLaKuonyesha + "!</strong>";
+      }
       funguaFomuTangazo();
       onyeshaMatangazo();
       onyeshaGridIdara();
@@ -6328,6 +6332,21 @@ html,body{background:#f3f6f3!important;color:#18352d!important}
  #app-kuu>header .tag-dashboard-breakdown-item{min-height:68px!important;height:68px!important;padding:6px 2px!important}
  #app-kuu>header .tag-dashboard-total{padding:9px 5px 4px!important}
  #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:64px!important;padding:7px 4px!important}
+}
+
+
+/* Mtaalamu wa mfumo: jina na cheo vionekane vizuri */
+#app-kuu #salamu-mtumiaji{
+ display:block!important;color:#172f2b!important;text-shadow:none!important;
+ white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+ line-height:1.25!important;font-size:clamp(15px,3.8vw,20px)!important;
+}
+#app-kuu #salamu-mtumiaji strong{
+ display:block!important;color:#172f2b!important;font-weight:850!important;
+}
+#app-kuu #salamu-mtumiaji .tag-majukumu-mtaalamu{
+ display:block!important;margin-top:2px!important;color:#172f2b!important;
+ font-size:.88em!important;font-weight:650!important;line-height:1.2!important;
 }
 
 </style>
