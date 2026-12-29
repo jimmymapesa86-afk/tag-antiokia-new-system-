@@ -10,6 +10,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
+    /* Hakikisha ukurasa wa mbele hauonekani pamoja na mfumo baada ya login. */
+    body.tag-authenticated #ukurasa-nje,
+    body.tag-authenticated #ukurasa-login { display:none !important; }
+    body.tag-authenticated #app-kuu { display:block !important; }
     * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
@@ -2761,6 +2765,7 @@
       var ukurasaNje = document.getElementById('ukurasa-nje');
       var ukurasaLogin = document.getElementById('ukurasa-login');
       var appKuu = document.getElementById('app-kuu');
+      document.body.classList.add('tag-authenticated');
       if (ukurasaNje) ukurasaNje.style.display = 'none';
       if (ukurasaLogin) ukurasaLogin.style.display = 'none';
       if (appKuu) appKuu.style.display = 'block';
@@ -2789,6 +2794,7 @@
       window.mtumiajiCheoSasa = '';
       mtumiajiSasaLabel = '';
       mtumiajiUsername = '';
+      document.body.classList.remove('tag-authenticated');
       document.getElementById('app-kuu').style.display = 'none';
       document.getElementById('ukurasa-login').style.display = 'none';
       document.getElementById('ukurasa-nje').style.display = 'block';
