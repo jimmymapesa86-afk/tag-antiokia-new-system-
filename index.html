@@ -1973,7 +1973,7 @@
           <label>Namba ya simu (Si lazima)<input id="tag-member-phone" type="tel" placeholder="07XX XXX XXX" inputmode="tel"></label>
           <input id="tag-member-date" type="hidden">
         </div>
-        <button class="tag-primary" onclick="tagSaveMember()">Kamilisha Usajili</button>
+        <button type="button" id="tag-member-submit" class="tag-primary" onclick="window.tagSaveMember && window.tagSaveMember()" style="position:relative!important;z-index:50!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;">Kamilisha Usajili</button>
         <p id="tag-member-status" class="tag-hint" aria-live="polite"></p>
       </div>
       <div class="tag-panel"><h3>📁 Ripoti za Washirika</h3><div id="tag-member-roster-access" style="margin-top:12px;display:none;">
@@ -4076,6 +4076,21 @@
         if(btn){btn.disabled=false;btn.textContent='Kamilisha Usajili';}
       }
     }
+    window.tagSaveMember=tagSaveMember;
+    (function(){
+      function bindMemberSubmit(){
+        var button=document.getElementById('tag-member-submit');
+        if(!button || button.dataset.bound==='yes')return;
+        button.dataset.bound='yes';
+        button.addEventListener('click',function(event){
+          event.preventDefault();
+          event.stopPropagation();
+          window.tagSaveMember();
+        },true);
+      }
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindMemberSubmit,{once:true});
+      else bindMemberSubmit();
+    })();
     async function tagSavePlan(type){
       if(!niKiongozi){alert('Unahitaji kuingia kama kiongozi.');return;}
       var plan;
