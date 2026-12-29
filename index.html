@@ -14,6 +14,7 @@
     body.tag-authenticated #ukurasa-nje,
     body.tag-authenticated #ukurasa-login { display:none !important; }
     body.tag-authenticated #app-kuu { display:block !important; }
+    #ukurasa-nje[hidden], #ukurasa-login[hidden], #app-kuu[hidden] { display:none !important; }
     * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
@@ -1625,7 +1626,7 @@
   </div>
 
   <!-- 3. APP KUU -->
-  <div id="app-kuu">
+  <div id="app-kuu" hidden>
     <div class="juu-bar tag-admin-top">
       <span class="tag-admin-avatar" aria-hidden="true"><span></span></span>
       <div class="tag-admin-identity">
@@ -2331,8 +2332,15 @@
       document.getElementById('ukurasa-login').style.display = 'block';
     }
     function rudiNje() {
-      document.getElementById('ukurasa-login').style.display = 'none';
-      document.getElementById('ukurasa-nje').style.display = 'block';
+      // Rudi kwenye ukurasa wa mbele pekee; dashboard ionekane baada ya login tu.
+      document.body.classList.remove('tag-authenticated');
+      var loginPage=document.getElementById('ukurasa-login');
+      var publicPage=document.getElementById('ukurasa-nje');
+      var app=document.getElementById('app-kuu');
+      if(loginPage){loginPage.hidden=true;loginPage.style.setProperty('display','none','important');loginPage.setAttribute('aria-hidden','true');}
+      if(app){app.hidden=true;app.style.setProperty('display','none','important');}
+      if(publicPage){publicPage.hidden=false;publicPage.style.setProperty('display','flex','important');publicPage.removeAttribute('aria-hidden');}
+      window.scrollTo({top:0,behavior:'auto'});
     }
 
     function badiliTabLogin(tab) {
