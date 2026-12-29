@@ -1576,16 +1576,16 @@
     <div id="hali-cloud" class="hali-cloud">⏳ Inaunganisha na Cloud Database...</div>
 
     <nav class="menyu tag-menu-cards">
-      <button class="kitufe-menyu" onclick="funguaSehemu('matangazo', this)"><span class="tag-menu-icon">📢</span><span class="tag-menu-copy"><strong>Matangazo ya Kanisa</strong><small>Tangaza na simamia matangazo muhimu</small></span><span class="tag-menu-arrow">›</span></button>
-      <button id="btn-jikoni-matangazo" class="kitufe-menyu" style="display:none;" onclick="funguaSehemu('usimamizi-matangazo', this)"><span class="tag-menu-icon">🗂️</span><span class="tag-menu-copy"><strong>Usimamizi wa Matangazo</strong><small>Ongeza, hariri na futa matangazo</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('ratiba', this)"><span class="tag-menu-icon">📅</span><span class="tag-menu-copy"><strong>Ratiba</strong><small>Mipango na matukio ya kanisa</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('idara', this)"><span class="tag-menu-icon">👥</span><span class="tag-menu-copy"><strong>Idara</strong><small>Simamia idara zote za kanisa</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('shemasi', this)"><span class="tag-menu-icon">🛡️</span><span class="tag-menu-copy"><strong>Shemasi</strong><small>Usimamizi wa shemasi</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('sadaka', this)"><span class="tag-menu-icon">💛</span><span class="tag-menu-copy"><strong>Sadaka</strong><small>Mapokezi na taarifa za sadaka</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('mawasiliano', this)"><span class="tag-menu-icon">📞</span><span class="tag-menu-copy"><strong>Mawasiliano</strong><small>Orodha na mawasiliano ya washirika</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('washirika', this)"><span class="tag-menu-icon">🧑‍🤝‍🧑</span><span class="tag-menu-copy"><strong>Washirika</strong><small>Orodha ya washirika wa kanisa</small></span><span class="tag-menu-arrow">›</span></button>
-      <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)"><span class="tag-menu-icon">🎯</span><span class="tag-menu-copy"><strong>Mipango ya Mwaka</strong><small>Malengo na mipango ya kanisa</small></span><span class="tag-menu-arrow">›</span></button>
-      <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)"><span class="tag-menu-icon">📋</span><span class="tag-menu-copy"><strong>Ripoti ya Washirika</strong><small>Taarifa na takwimu za washirika</small></span><span class="tag-menu-arrow">›</span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('matangazo', this)"><span class="tag-menu-copy"><strong>MATANGAZO YA KANISA</strong></span></button>
+      <button id="btn-jikoni-matangazo" class="kitufe-menyu" style="display:none;" onclick="funguaSehemu('usimamizi-matangazo', this)"><span class="tag-menu-copy"><strong>USIMAMIZI WA MATANGAZO</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('ratiba', this)"><span class="tag-menu-copy"><strong>RATIBA</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('idara', this)"><span class="tag-menu-copy"><strong>IDARA</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('shemasi', this)"><span class="tag-menu-copy"><strong>SHEMASI</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('sadaka', this)"><span class="tag-menu-copy"><strong>SADAKA</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('mawasiliano', this)"><span class="tag-menu-copy"><strong>MAWASILIANO</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('washirika', this)"><span class="tag-menu-copy"><strong>WASHIRIKA</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)"><span class="tag-menu-copy"><strong>MIPANGO YA MWAKA</strong></span></button>
+      <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)"><span class="tag-menu-copy"><strong>RIPOTI YA WASHIRIKA</strong></span></button>
     </nav>
 
     <!-- MATANGAZO -->
@@ -5108,6 +5108,50 @@
  #app-kuu .menyu.tag-menu-cards .tag-menu-copy strong{font-size:12px!important}
  #app-kuu .menyu.tag-menu-cards .tag-menu-copy small{font-size:9px!important}
  #app-kuu .menyu.tag-menu-cards .tag-menu-arrow{right:5px!important;width:20px!important;height:20px!important;font-size:17px!important}
+}
+@media(max-width:360px){
+ #app-kuu .menyu.tag-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
+
+<style id="tag-menu-solid-green-uppercase">
+/* Menu cards: green solid background, bold white uppercase labels only */
+#app-kuu .menyu.tag-menu-cards{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;margin:18px 0 22px!important;padding:0!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu{
+ min-height:104px!important;padding:16px 10px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid #087b55!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#087a50 0%,#04583e 100%)!important;
+ color:#fff!important;text-align:center!important;
+ box-shadow:0 5px 13px rgba(3,76,52,.18),inset 0 1px rgba(255,255,255,.14)!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu::before,
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu::after{display:none!important;content:none!important}
+#app-kuu .menyu.tag-menu-cards .tag-menu-copy{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;
+}
+#app-kuu .menyu.tag-menu-cards .tag-menu-copy strong{
+ display:block!important;color:#fff!important;font-size:15px!important;
+ line-height:1.3!important;font-weight:900!important;letter-spacing:.35px!important;
+ text-transform:uppercase!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu.active{
+ background:linear-gradient(145deg,#119968 0%,#08734e 100%)!important;
+ border:2px solid #f2d36d!important;
+ box-shadow:0 0 0 2px rgba(242,211,109,.18),0 7px 16px rgba(3,76,52,.22)!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:focus-visible{
+ outline:3px solid #e8c75e!important;outline-offset:3px!important;
+}
+@media(max-width:600px){
+ #app-kuu .menyu.tag-menu-cards{gap:9px!important;margin:14px 0 18px!important}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:88px!important;padding:12px 7px!important;border-radius:14px!important}
+ #app-kuu .menyu.tag-menu-cards .tag-menu-copy strong{font-size:12px!important;letter-spacing:.2px!important}
 }
 @media(max-width:360px){
  #app-kuu .menyu.tag-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
