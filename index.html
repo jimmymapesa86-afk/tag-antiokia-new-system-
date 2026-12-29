@@ -1587,6 +1587,13 @@
       <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)"><span class="tag-menu-copy"><strong>MIPANGO YA MWAKA</strong></span></button>
       <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)"><span class="tag-menu-copy"><strong>RIPOTI YA WASHIRIKA</strong></span></button>
     </nav>
+    <nav class="tag-bottom-nav" aria-label="Menyu ya chini">
+      <button type="button" class="active" onclick="rudiDashboardKuu()"><span>⌂</span>Dashboard</button>
+      <button type="button" onclick="funguaSehemu('washirika', this)"><span>♟</span>Washirika</button>
+      <button type="button" onclick="funguaSehemu('sadaka', this)"><span>♧</span>Sadaka</button>
+      <button type="button" onclick="tagOpenMemberReport(this)"><span>▤</span>Ripoti</button>
+      <button type="button" onclick="funguaSehemu('mipango', this)"><span>•••</span>Zaidi</button>
+    </nav>
 
     <!-- MATANGAZO -->
     <section id="matangazo" class="kadi sehemu">
@@ -5160,108 +5167,192 @@
 
 
 <style id="tag-dashboard-premium-emerald-gold">
-/* Dashboard mpya: emerald + gold, compact and readable */
-#app-kuu > header{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  margin:10px 0 14px!important;padding:17px 14px 15px!important;
-  border:1px solid #d9b64e!important;border-bottom:5px solid #d9b64e!important;
-  border-radius:23px!important;text-align:center!important;color:#fff!important;
+/* TAG dashboard visual skin only — existing data and handlers remain untouched */
+:root{--tag-emerald:#063d2e;--tag-emerald2:#07553d;--tag-gold:#d8b65b;--tag-gold-light:#f4df9b}
+html,body{background:#032d23!important}
+#app-kuu{
+  box-sizing:border-box!important;max-width:100%!important;
+  padding:0 10px 76px!important;color:#f7f2dc!important;
   background:
-    radial-gradient(ellipse at 90% 0%,rgba(218,178,65,.28),transparent 34%),
-    radial-gradient(ellipse at 0% 100%,rgba(20,145,91,.34),transparent 38%),
-    linear-gradient(135deg,#033d2e 0%,#07583e 52%,#063b2d 100%)!important;
-  box-shadow:0 12px 26px rgba(5,65,46,.17)!important;
+    repeating-linear-gradient(45deg,rgba(216,182,91,.035) 0 2px,transparent 2px 18px),
+    repeating-linear-gradient(-45deg,rgba(216,182,91,.025) 0 2px,transparent 2px 18px),
+    radial-gradient(ellipse at 50% 30%,#07513a 0%,#043b2d 60%,#02291f 100%)!important;
 }
-#app-kuu > header::before{
-  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.045) 62% 63%,transparent 63%);
+/* Admin strip */
+#app-kuu .juu-bar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;margin:0 -10px 12px!important;padding:12px 14px!important;
+  color:#fff!important;background:linear-gradient(110deg,#022d22,#07523b,#022d22)!important;
+  border:0!important;border-bottom:3px solid var(--tag-gold)!important;border-radius:0!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.28)!important;
 }
-#app-kuu > header .nembo-header{
-  display:block!important;width:66px!important;height:66px!important;object-fit:contain!important;
-  padding:5px!important;margin:0 auto 9px!important;background:#fff!important;
-  border:2px solid #e3c45f!important;border-radius:17px!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.15)!important;
+#app-kuu #salamu-mtumiaji{color:#fff!important;font-weight:800!important}
+#app-kuu .vitufe-juu{display:flex!important;align-items:center!important;gap:7px!important}
+#app-kuu .kitufe-arifa,#app-kuu .kitufe-copy,#app-kuu .kitufe-toka{
+  min-height:38px!important;border:1px solid var(--tag-gold)!important;
+  border-radius:22px!important;font-weight:800!important;box-shadow:0 2px 8px #0004!important;
 }
-#app-kuu > header h1{
-  color:#fff!important;font-size:clamp(19px,5vw,25px)!important;
-  line-height:1.18!important;font-weight:800!important;margin:0 0 5px!important;
-  letter-spacing:.1px!important;text-shadow:0 2px 4px rgba(0,0,0,.2)!important;
+#app-kuu .kitufe-arifa{background:linear-gradient(145deg,#07583e,#022d22)!important;color:#f7df91!important}
+#app-kuu .kitufe-copy{background:linear-gradient(145deg,#9c2030,#5e101b)!important;color:#fff!important}
+#app-kuu .kitufe-toka{background:linear-gradient(145deg,#174e3c,#032d22)!important;color:#f5df9b!important}
+/* Main church identity panel */
+#app-kuu>header{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  margin:12px 0 12px!important;padding:22px 13px 14px!important;
+  text-align:center!important;color:#fff!important;
+  border:2px solid var(--tag-gold)!important;border-radius:20px!important;
+  background:
+    radial-gradient(circle at 50% 18%,rgba(218,184,91,.13),transparent 26%),
+    linear-gradient(135deg,rgba(0,42,30,.96),rgba(5,79,54,.97),rgba(0,43,31,.98))!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.3),inset 0 0 0 5px rgba(216,182,91,.12)!important;
 }
-#app-kuu > header p{
-  color:#e8f5ee!important;font-size:13px!important;margin:0!important;
+#app-kuu>header:before{
+  content:"";position:absolute;inset:9px;z-index:-1;pointer-events:none;
+  border:1px solid rgba(239,211,133,.75);border-radius:13px;
+  background:
+   radial-gradient(circle at 0 0,rgba(236,203,121,.2),transparent 22%),
+   radial-gradient(circle at 100% 100%,rgba(236,203,121,.14),transparent 22%);
 }
-#app-kuu > header .tag-dashboard-members{
-  margin:13px auto 0!important;padding:10px!important;max-width:100%!important;
-  border-radius:17px!important;background:rgba(255,255,255,.105)!important;
-  border:1px solid rgba(235,204,112,.55)!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.12)!important;
+#app-kuu>header:after{
+  content:"✦  ❧  ✦";position:absolute;top:8px;left:0;right:0;
+  color:rgba(237,207,126,.65);font-size:14px;letter-spacing:10px;pointer-events:none
 }
-#app-kuu > header .tag-dashboard-breakdown{
+#app-kuu>header .nembo-header{
+  display:block!important;width:76px!important;height:76px!important;object-fit:contain!important;
+  padding:6px!important;margin:0 auto 10px!important;background:#fff!important;
+  border:3px solid var(--tag-gold)!important;border-radius:50%!important;
+  box-shadow:0 0 0 5px rgba(216,182,91,.17),0 4px 14px #0006!important;
+}
+#app-kuu>header h1{
+  color:#e9ca79!important;font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(21px,5.5vw,30px)!important;line-height:1.15!important;
+  font-weight:800!important;margin:0 0 5px!important;text-shadow:0 2px 4px #0008!important;
+}
+#app-kuu>header p{
+  color:#f4e9c8!important;font-family:Georgia,'Times New Roman',serif!important;
+  font-style:italic!important;font-size:clamp(12px,3.4vw,16px)!important;margin:0!important;
+}
+/* Membership figures */
+#app-kuu>header .tag-dashboard-members{
+  margin:17px auto 0!important;padding:10px!important;max-width:100%!important;
+  border:1px solid rgba(235,203,120,.8)!important;border-radius:16px!important;
+  background:rgba(0,25,18,.48)!important;box-shadow:inset 0 0 14px #0005!important;
+}
+#app-kuu>header .tag-dashboard-breakdown{
   display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:7px!important;margin:0 auto 9px!important;
+  gap:6px!important;margin:0 auto 9px!important;
 }
-#app-kuu > header .tag-dashboard-breakdown-item{
-  min-width:0!important;padding:8px 3px!important;border-radius:12px!important;
-  background:rgba(255,255,255,.13)!important;
-  border:1px solid rgba(239,207,117,.65)!important;text-align:center!important;
+#app-kuu>header .tag-dashboard-breakdown-item{
+  min-width:0!important;padding:8px 2px!important;border:1px solid #cba84f!important;
+  border-radius:11px!important;background:linear-gradient(145deg,rgba(14,91,62,.95),rgba(2,48,35,.98))!important;
+  box-shadow:inset 0 0 0 2px rgba(235,208,137,.12)!important;text-align:center!important;
 }
-#app-kuu > header .tag-dashboard-breakdown-item strong{
-  display:block!important;color:#fff!important;font-size:clamp(19px,5vw,25px)!important;
-  line-height:1.05!important;font-weight:900!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;
+#app-kuu>header .tag-dashboard-breakdown-item strong{
+  display:block!important;color:#f4d982!important;font-size:clamp(20px,5.4vw,29px)!important;
+  line-height:1.05!important;font-weight:950!important;text-shadow:0 2px 3px #0008!important;
 }
-#app-kuu > header .tag-dashboard-breakdown-item span{
+#app-kuu>header .tag-dashboard-breakdown-item span{
   display:block!important;margin-top:5px!important;color:#fff!important;
-  font-size:clamp(8px,2.5vw,11px)!important;line-height:1.15!important;
-  font-weight:750!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important;
+  font-size:clamp(8px,2.5vw,11px)!important;line-height:1.15!important;font-weight:800!important;
 }
-#app-kuu > header .tag-dashboard-total{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  gap:10px!important;padding:8px 10px!important;border:0!important;border-radius:12px!important;
-  background:linear-gradient(100deg,#d6a832,#f5dc83,#d6a832)!important;
+#app-kuu>header .tag-dashboard-total{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;padding:7px 8px!important;
+  border:2px solid #b18a36!important;border-radius:12px!important;
+  background:linear-gradient(110deg,#b88c37,#f3d98e 48%,#c69a42)!important;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.32),0 3px 9px #0004!important;
 }
-#app-kuu > header .tag-dashboard-total strong{
-  color:#064630!important;font-size:30px!important;line-height:1!important;font-weight:950!important;
+#app-kuu>header .tag-dashboard-total strong{
+  color:#075039!important;font-size:clamp(30px,8vw,40px)!important;line-height:1!important;
+  font-weight:950!important;text-shadow:0 1px #fff8!important;
 }
-#app-kuu > header .tag-dashboard-total span{
-  color:#063d2c!important;font-size:clamp(9px,2.6vw,12px)!important;
-  line-height:1.2!important;font-weight:900!important;text-align:left!important;
+#app-kuu>header .tag-dashboard-total span{
+  color:#39290c!important;font-size:clamp(9px,2.7vw,13px)!important;
+  line-height:1.2!important;font-weight:950!important;text-align:center!important;
 }
+/* Cloud connection label */
+#app-kuu>.hali-cloud{
+  display:block!important;width:max-content!important;max-width:100%!important;
+  margin:10px auto 13px!important;padding:7px 14px!important;
+  color:#f3df9f!important;font-weight:800!important;font-size:12px!important;
+  background:linear-gradient(100deg,#063c2c,#07563c,#063c2c)!important;
+  border:1px solid #c7a44e!important;border-radius:22px!important;
+  box-shadow:0 2px 9px #0004!important;text-align:center!important;
+}
+/* Menu tiles — retain every original onclick and destination */
 #app-kuu .menyu.tag-menu-cards{
-  gap:9px!important;margin:14px 0 18px!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;margin:12px 0 18px!important;padding:0!important;
 }
 #app-kuu .menyu.tag-menu-cards .kitufe-menyu{
-  min-height:82px!important;height:auto!important;padding:11px 7px!important;
-  border:2px solid #d9b64e!important;border-radius:17px!important;
-  background:linear-gradient(145deg,#087b50 0%,#034a35 100%)!important;
-  box-shadow:0 5px 12px rgba(4,67,47,.13),inset 0 1px rgba(255,255,255,.15)!important;
-  transition:transform .16s ease,box-shadow .16s ease!important;
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  min-width:0!important;min-height:94px!important;padding:10px 5px!important;
+  border:2px solid #c7a34d!important;border-radius:13px!important;
+  color:#fff!important;background:
+    linear-gradient(145deg,rgba(8,99,66,.98),rgba(1,48,34,.99))!important;
+  box-shadow:inset 0 0 0 3px rgba(235,204,120,.12),0 4px 10px #0005!important;
 }
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:before{
+  display:block!important;color:#f0d17a!important;font-size:26px!important;
+  line-height:1!important;text-shadow:0 2px 4px #0008!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(1):before{content:"📣"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(2):before{content:"⚙"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(3):before{content:"▦"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(4):before{content:"✝"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(5):before{content:"♜"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(6):before{content:"♧"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(7):before{content:"✉"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(8):before{content:"♟"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(9):before{content:"✧"}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:nth-child(10):before{content:"▤"}
+#app-kuu .menyu.tag-menu-cards .tag-menu-copy{display:block!important}
 #app-kuu .menyu.tag-menu-cards .tag-menu-copy strong{
-  color:#fff!important;font-size:clamp(11px,3vw,14px)!important;
-  font-weight:900!important;line-height:1.22!important;letter-spacing:.25px!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+  display:block!important;color:#fff!important;font-size:clamp(10px,2.8vw,13px)!important;
+  line-height:1.17!important;font-weight:950!important;letter-spacing:.2px!important;
+  text-shadow:0 1px 3px #0008!important;
 }
 #app-kuu .menyu.tag-menu-cards .kitufe-menyu.active{
-  background:linear-gradient(145deg,#c99b28 0%,#f0d477 100%)!important;
-  border-color:#07553b!important;box-shadow:0 0 0 2px #e7c75f,0 6px 14px rgba(4,67,47,.18)!important;
+  background:linear-gradient(145deg,#c89a3d,#f0d786)!important;border-color:#fff0b0!important;
 }
-#app-kuu .menyu.tag-menu-cards .kitufe-menyu.active .tag-menu-copy strong{
-  color:#073f2e!important;text-shadow:none!important;
-}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu.active:before,
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu.active .tag-menu-copy strong{color:#073d2c!important;text-shadow:none!important}
 #app-kuu .menyu.tag-menu-cards .kitufe-menyu:active{transform:scale(.98)!important}
-#app-kuu .hali-cloud{
-  color:#176b48!important;font-weight:800!important;margin:10px auto 13px!important;
+/* Fixed bottom shortcuts, linked to existing sections/actions */
+#app-kuu .tag-bottom-nav{
+  position:fixed!important;z-index:9999!important;left:0!important;right:0!important;bottom:0!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:2px!important;padding:7px 5px max(8px,env(safe-area-inset-bottom))!important;
+  background:linear-gradient(100deg,#022c21,#07533b,#022c21)!important;
+  border-top:2px solid #cba84f!important;box-shadow:0 -5px 18px #0005!important;
 }
-@media(max-width:600px){
- #app-kuu > header{padding:14px 10px 12px!important;border-radius:19px!important}
- #app-kuu > header .nembo-header{width:58px!important;height:58px!important;margin-bottom:7px!important}
- #app-kuu > header .tag-dashboard-members{padding:8px!important;margin-top:10px!important}
- #app-kuu > header .tag-dashboard-breakdown{gap:5px!important;margin-bottom:7px!important}
- #app-kuu > header .tag-dashboard-breakdown-item{padding:7px 2px!important;border-radius:10px!important}
- #app-kuu > header .tag-dashboard-breakdown-item span{font-size:8.5px!important}
- #app-kuu > header .tag-dashboard-total{padding:7px!important}
- #app-kuu > header .tag-dashboard-total strong{font-size:27px!important}
- #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:76px!important;padding:9px 5px!important}
+#app-kuu .tag-bottom-nav button{
+  min-width:0!important;border:0!important;background:transparent!important;
+  color:#d8e7dd!important;padding:2px 1px!important;font-size:10px!important;
+  font-weight:750!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+}
+#app-kuu .tag-bottom-nav button span{font-size:22px!important;line-height:1!important;color:#e8cf83!important}
+#app-kuu .tag-bottom-nav button.active{color:#f5d982!important}
+#app-kuu .tag-bottom-nav button.active span{color:#f5d982!important}
+@media(max-width:700px){
+ #app-kuu{padding:0 8px 78px!important}
+ #app-kuu .juu-bar{margin:0 -8px 10px!important;padding:9px 10px!important}
+ #app-kuu>header{padding:20px 9px 12px!important;margin:9px 0!important}
+ #app-kuu>header .nembo-header{width:68px!important;height:68px!important}
+ #app-kuu>header .tag-dashboard-members{margin-top:13px!important;padding:8px!important}
+ #app-kuu>header .tag-dashboard-breakdown{gap:5px!important}
+ #app-kuu>header .tag-dashboard-breakdown-item{padding:8px 1px!important}
+ #app-kuu .menyu.tag-menu-cards{gap:7px!important}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:88px!important;padding:8px 3px!important}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu:before{font-size:23px!important}
+}
+@media(max-width:360px){
+ #app-kuu>header .tag-dashboard-breakdown-item span{font-size:8px!important}
+ #app-kuu .menyu.tag-menu-cards{gap:5px!important}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:82px!important}
+ #app-kuu .tag-bottom-nav button{font-size:9px!important}
 }
 </style>
 
