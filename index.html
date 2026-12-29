@@ -2778,7 +2778,9 @@
       var ukurasaLogin = document.getElementById('ukurasa-login');
       var appKuu = document.getElementById('app-kuu');
       document.body.classList.add('tag-authenticated');
-      if (ukurasaNje) { ukurasaNje.hidden = true; ukurasaNje.style.setProperty('display','none','important'); ukurasaNje.setAttribute('aria-hidden','true'); }
+      // Ondoa kabisa front page kwenye DOM wakati dashboard imefunguliwa.
+      // Itarudi baada ya logout kwa reload ya ukurasa.
+      if (ukurasaNje) ukurasaNje.remove();
       if (ukurasaLogin) { ukurasaLogin.hidden = true; ukurasaLogin.style.setProperty('display','none','important'); ukurasaLogin.setAttribute('aria-hidden','true'); }
       if (appKuu) { appKuu.hidden = false; appKuu.style.setProperty('display','block','important'); }
       var jinaLaKuonyesha=(String(mtumiajiUsername||'').trim().toLowerCase()==='james_kijangwa' && mtumiajiSasaLabel) ? mtumiajiSasaLabel : jina;
@@ -2816,6 +2818,8 @@
       document.getElementById('ukurasa-login').style.display = 'none';
       document.getElementById('ukurasa-nje').style.display = 'block';
       document.getElementById('login-password').value = '';
+      // Pakia upya ukurasa bila session ili kuonyesha front page pekee.
+      window.location.reload();
     }
 
     function rudiDashboardKuu() {
