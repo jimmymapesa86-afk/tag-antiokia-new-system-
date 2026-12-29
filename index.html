@@ -1978,6 +1978,17 @@
       </div>
       <div class="tag-panel"><h3>📁 Ripoti za Washirika</h3><div id="tag-member-roster-access" style="margin-top:12px;display:none;">
         <p class="tag-hint">Taarifa hizi ni za Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee.</p>
+        <section class="tag-panel" id="tag-central-leader-assignment">
+          <h3>👑 Teua kiongozi kwenye idara</h3>
+          <p class="tag-hint">Chagua mshirika aliyesajiliwa mara moja, kisha mpe nafasi katika idara husika. Unaweza kumteua mtu mmoja kwenye idara nyingi bila kumsajili upya.</p>
+          <div class="tag-form-grid">
+            <label>Mshirika<select id="tag-leader-member-select"><option value="">-- Pakia washirika kwanza --</option></select></label>
+            <label>Idara<select id="tag-leader-department-select"><option value="">-- Chagua idara --</option></select></label>
+            <label>Nafasi / Cheo<input id="tag-leader-role-input" type="text" placeholder="Mfano: Mwenyekiti, Katibu, Mchungaji"></label>
+          </div>
+          <button type="button" class="tag-primary" id="tag-save-leader-assignment" onclick="tagAssignChurchMemberToDepartment()">➕ Hifadhi nafasi ya uongozi</button>
+          <p id="tag-leader-assignment-status" class="tag-hint" aria-live="polite"></p>
+        </section>
         <section class="tag-panel">
           <h3>🔎 Tafuta mshirika au mwombaji</h3>
           <input id="tag-pastor-registry-search" type="search" placeholder="Andika jina au namba ya simu..." oninput="tagRenderPastorRegistry()" style="width:100%;padding:12px;border:1px solid #c9d8d2;border-radius:10px">
@@ -3866,8 +3877,60 @@
         if(appsBox)appsBox.innerHTML='<p class="tag-hint">Hitilafu ya kupakia maombi: '+tagEsc(message)+'</p>';
       }
     }
+    async function tagAssignChurchMemberToDepartment(){
+      var memberSelect=document.getElementById('tag-leader-member-select');
+      var deptSelect=document.getElementById('tag-leader-department-select');
+      var roleInput=document.getElementById('tag-leader-role-input');
+      var status=document.getElementById('tag-leader-assignment-status');
+      var button=document.getElementById('tag-save-leader-assignment');
+      var memberId=String(memberSelect&&memberSelect.value||'');
+      var deptId=String(deptSelect&&deptSelect.value||'');
+      var role=String(roleInput&&roleInput.value||'').trim();
+      var member=(tagMembers||[]).find(function(m){return String(m.id||'')===memberId;});
+      var dept=IDARA_LIST.find(function(d){return d.id===deptId;});
+      if(!member||!dept||!role){if(status)status.textContent='Chagua mshirika, idara na andika nafasi yake.';return;}
+      if(!anaRuhusaYaIdara(deptId)){if(status)status.textContent='Huna ruhusa ya kuteua viongozi katika idara hii.';return;}
+      if(button){button.disabled=true;button.textContent='Inahifadhi...';}
+      if(status)status.textContent='Inahifadhi uteuzi kwenye dashboard ya '+dept.jina+'...';
+      try{
+        if(window.somaIdaraMojaCloud){
+          var cloudData=await window.somaIdaraMojaCloud(deptId);
+          if(cloudData)idaraData[deptId]=cloudData;
+        }
+        hakikishaMuundoIdara();
+        var data=idaraData[deptId];
+        data.viongozi=Array.isArray(data.viongozi)?data.viongozi:[];
+        var duplicate=data.viongozi.some(function(v){
+          return String(v.churchMemberId||v.memberId||'')==='church:'+memberId && tagNormalizeRole(v.cheo)===tagNormalizeRole(role);
+        });
+        if(duplicate){if(status)status.textContent='Mshirika huyu tayari ana nafasi hii kwenye idara hiyo.';return;}
+        data.viongozi.push({jina:member.name,cheo:role,memberId:'church:'+memberId,churchMemberId:'church:'+memberId,simu:member.phone||'',tareheKuteuliwa:new Date().toISOString(),source:'church-member-registry'});
+        var saved=await hifadhiDataYoteIdara(deptId);
+        if(saved===false)throw new Error('Hifadhi ya Cloud haikuthibitisha mabadiliko.');
+        if(status)status.textContent='Imefanikiwa! '+member.name+' ameongezwa kama '+role+' wa '+dept.jina+'.';
+        if(roleInput)roleInput.value='';
+        if(idaraIliyofunguliwa===deptId)jazaMaelezoYaIdara();
+      }catch(error){
+        console.error('Uteuzi wa kiongozi wa idara:',error);
+        if(status)status.textContent='Imeshindikana kuhifadhi: '+(error&&error.message?error.message:'Hitilafu ya mtandao.');
+      }finally{
+        if(button){button.disabled=false;button.textContent='➕ Hifadhi nafasi ya uongozi';}
+      }
+    }
+    window.tagAssignChurchMemberToDepartment=tagAssignChurchMemberToDepartment;
+
     function tagRenderPastorRegistry(){
       if(!tagCanViewChurchMemberRoster())return;
+      var leaderMemberSelect=document.getElementById('tag-leader-member-select');
+      if(leaderMemberSelect){
+        var previousMember=leaderMemberSelect.value;
+        leaderMemberSelect.innerHTML='<option value="">-- Chagua mshirika --</option>'+(tagMembers||[]).slice().sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),'sw',{sensitivity:'base'});}).map(function(m){return '<option value="'+tagEsc(m.id||'')+'">'+tagEsc(m.name||'Mshirika')+(m.phone?' · '+tagEsc(m.phone):'')+'</option>';}).join('');
+        if(previousMember)leaderMemberSelect.value=previousMember;
+      }
+      var leaderDepartmentSelect=document.getElementById('tag-leader-department-select');
+      if(leaderDepartmentSelect && leaderDepartmentSelect.options.length<=1){
+        leaderDepartmentSelect.innerHTML='<option value="">-- Chagua idara --</option>'+IDARA_LIST.map(function(d){return '<option value="'+tagEsc(d.id)+'">'+tagEsc(d.jina)+'</option>';}).join('');
+      }
       var search=(document.getElementById('tag-pastor-registry-search')?.value||'').trim().toLowerCase();
       var searchDigits=search.replace(/[^0-9]/g,'');
       var selfBox=document.getElementById('tag-pastor-self-list');
