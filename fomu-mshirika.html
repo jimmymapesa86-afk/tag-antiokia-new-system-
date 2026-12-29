@@ -21,7 +21,7 @@
 <section class="panel"><h3>1. Taarifa Binafsi</h3><div class="grid">
 <div class="field"><label>Jina kamili <span class="req">*</span></label><input required placeholder="Andika jina lako kamili"></div>
 <div class="field"><label>Jinsia <span class="req">*</span></label><select required><option value="">Chagua jinsia</option><option>Mwanaume</option><option>Mwanamke</option></select></div>
-<div class="field"><label>Tarehe ya kuzaliwa <span class="req">*</span></label><input type="date" required></div>
+<div class="field"><label>Tarehe ya kuzaliwa <span class="req">*</span></label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995" required></div>
 <div class="field"><label>Namba ya simu <span class="req">*</span></label><input type="tel" required placeholder="Mfano: 07XXXXXXXX"></div>
 <div class="field"><label>Mkoa <span class="req">*</span></label><input required placeholder="Andika mkoa"></div>
 <div class="field"><label>Wilaya <span class="req">*</span></label><input required placeholder="Andika wilaya"></div>
@@ -34,7 +34,7 @@
 <div class="field"><label>Jina la kanisa ulilotoka (kama lipo)</label><input placeholder="Andika jina la kanisa"></div>
 <div class="field"><label>Je, umeokoka? <span class="req">*</span></label><div class="choices"><label><input required type="radio" name="saved" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="saved" value="Hapana"> Hapana</label></div></div>
 <div class="field"><label>Je, umebatizwa kwa maji?</label><div class="choices"><label><input type="radio" name="baptized" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="baptized" value="Hapana"> Hapana</label></div></div>
-<div class="field"><label>Tarehe ya ubatizo (kama ipo)</label><input type="date"></div>
+<div class="field"><label>Tarehe ya ubatizo (kama ipo)</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995"></div>
 <div class="field"><label>Unaendelea kuhudhuria ibada?</label><div class="choices"><label><input type="radio" name="attend" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="attend" value="Hapana"> Hapana</label></div></div>
 </div></section>
 <section class="panel"><h3>3. Taarifa za Familia</h3><div class="grid">
@@ -52,7 +52,7 @@
 <div class="field"><label>Jina la mchungaji / kiongozi</label><input placeholder="Jina la kiongozi"></div>
 <div class="field"><label>Maoni ya kiongozi</label><textarea placeholder="Maoni kuhusu mwombaji"></textarea></div>
 <div class="field"><label>Hali ya maombi</label><select><option>Yanasubiri</option><option>Yamekubaliwa</option><option>Yamekataliwa</option></select></div>
-<div class="field"><label>Tarehe ya kukubaliwa</label><input type="date"></div>
+<div class="field"><label>Tarehe ya kukubaliwa</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995"></div>
 <div class="field span2"><label>Saini / Uthibitisho wa kiongozi</label><input placeholder="Jina au uthibitisho wa kiongozi"></div>
 </div><p class="hint">Sehemu hii imekusudiwa kujazwa na uongozi baada ya kupitia maombi.</p></section>
 <div class="notice" id="notice" role="status">Muonekano wa majaribio: taarifa hazijatumwa wala kuhifadhiwa kwenye mfumo.</div>
