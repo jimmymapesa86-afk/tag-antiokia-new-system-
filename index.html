@@ -4019,9 +4019,9 @@
         if(!window.tagAddMemberCloud){if(status)status.textContent='Huduma ya kuhifadhi haijaanza. Refresh ukurasa kisha jaribu tena.';return;}
         if(btn){btn.disabled=true;btn.textContent='Inahifadhi...';}
         if(status)status.textContent='Tunatuma taarifa zako kwenye Cloud...';
-        var ok=await window.tagAddMemberCloud(m);
-        if(!ok)throw new Error('Firebase imekataa kuhifadhi taarifa. Inawezekana ni ruhusa za database au mtandao.');
-        if(status)status.textContent='Usajili umefanikiwa! Taarifa yako imehifadhiwa. Subiri dashboard ijisasishe.';
+        var result=await window.tagAddMemberCloud(m);
+        if(!result || result.ok!==true)throw new Error(result&&result.message?result.message:'Firebase haijathibitisha kuhifadhi taarifa.');
+        if(status)status.textContent='Usajili umefanikiwa! Namba ya kumbukumbu: '+result.id+'. Dashboard inasasisha taarifa...';
         ['tag-member-name','tag-member-phone','tag-member-date','tag-member-birth-year'].forEach(function(id){document.getElementById(id).value='';});
       }catch(error){
         console.error('Usajili wa mshirika umeshindikana:',error);
@@ -4823,10 +4823,27 @@
     onSnapshot(collection(db, "washirika"), (snap) => {
       const list=[]; snap.forEach(d=>{const x=d.data();x.id=d.id;list.push(x);});
       if(window.tagReceiveMembers) window.tagReceiveMembers(list);
-    }, (err)=>{ console.error('Washirika listener:',err); });
+      var status=document.getElementById('tag-member-status');
+      if(status && status.textContent.indexOf('Dashboard inasasisha')!==-1){
+        status.textContent='Usajili umefanikiwa. Dashboard sasa inaonyesha washirika '+list.length+'.';
+      }
+      console.info('Washirika Cloud sync: '+list.length+' records');
+    }, (err)=>{
+      console.error('Washirika listener:',err);
+      var msg='Imeshindikana kusoma washirika kutoka Cloud ('+(err.code||'error')+'): '+(err.message||'Kagua ruhusa za Firestore.');
+      var status=document.getElementById('tag-member-status');
+      if(status)status.textContent=msg;
+      var cloud=document.getElementById('hali-cloud');
+      if(cloud){cloud.textContent='🔴 '+msg;cloud.style.color='#b91c1c';}
+    });
     window.tagAddMemberCloud = async function(member){
-      try { await addDoc(collection(db,"washirika"), JSON.parse(JSON.stringify(member))); return true; }
-      catch(e){ console.error('Member save:',e); return false; }
+      try {
+        const docRef=await addDoc(collection(db,"washirika"), JSON.parse(JSON.stringify(member)));
+        return {ok:true,id:docRef.id};
+      } catch(e){
+        console.error('Member save:',e);
+        return {ok:false,message:'Imeshindikana kuhifadhi kwenye Cloud ('+(e.code||'error')+'): '+(e.message||'Kagua ruhusa za Firestore na mtandao.')};
+      }
     };
 
     window.tagLoadApplicationsCloud = async function(){
