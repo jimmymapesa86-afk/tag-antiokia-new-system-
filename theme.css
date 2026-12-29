@@ -720,3 +720,27 @@ body{
  #app-kuu nav.menyu.tag-menu-cards{flex:none!important;min-height:0!important;grid-template-rows:none!important;grid-auto-rows:minmax(92px,auto)!important;margin-bottom:18px!important}
  #app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu{height:auto!important;min-height:92px!important}
 }
+
+
+/* TROPICAL COAST BACKGROUND — real Pexels beach photo behind the dashboard */
+body{
+  background-image:
+    linear-gradient(rgba(3,28,22,.18),rgba(3,28,22,.24)),
+    url("https://images.pexels.com/photos/27223818/pexels-photo-27223818.jpeg?auto=compress&cs=tinysrgb&w=1800")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  background-color:#0b5a6c!important;
+}
+#app-kuu{
+  background:transparent!important;
+}
+#app-kuu .juu-bar.tag-admin-top{
+  box-shadow:0 5px 16px rgba(0,0,0,.22)!important;
+}
+#app-kuu #hali-cloud{
+  background:rgba(255,255,255,.86)!important;
+  color:#14543a!important;
+  border-color:rgba(255,255,255,.75)!important;
+}
