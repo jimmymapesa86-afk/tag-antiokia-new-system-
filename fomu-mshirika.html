@@ -110,31 +110,31 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
 </svg></div><div><h1>TAG Antiokia Christian Centre</h1><p>Tanzania Assemblies of God • Bomba 2</p></div></div><div class="hero-title"><h2>♟ Fomu ya Kujiunga kuwa Mshirika</h2><p>Jaza taarifa zako kwa usahihi. Maombi yatapitiwa na uongozi wa kanisa.</p></div></header>
 <main class="wrap">
 <nav class="steps" aria-label="Sehemu za fomu"><div class="step active"><b>♙</b>1. Taarifa Binafsi</div><div class="step"><b>▤</b>2. Historia ya Kiroho</div><div class="step"><b>♧</b>3. Familia</div><div class="step"><b>♡</b>4. Ushiriki Kanisani</div><div class="step"><b>▣</b>5. Uthibitisho</div></nav>
-<form id="memberForm">
+<form id="memberForm" novalidate>
 <section class="panel"><h3>1. Taarifa Binafsi</h3><div class="grid">
-<div class="field"><label>Jina kamili <span class="req">*</span></label><input required placeholder="Andika jina lako kamili"></div>
-<div class="field"><label>Jinsia <span class="req">*</span></label><select required><option value="">Chagua jinsia</option><option>Mwanaume</option><option>Mwanamke</option></select></div>
-<div class="field"><label>Tarehe ya kuzaliwa <span class="req">*</span></label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995" required></div>
-<div class="field"><label>Namba ya simu <span class="req">*</span></label><input type="tel" required placeholder="Mfano: 07XXXXXXXX"></div>
-<div class="field"><label>Mkoa <span class="req">*</span></label><input required placeholder="Andika mkoa"></div>
-<div class="field"><label>Wilaya <span class="req">*</span></label><input required placeholder="Andika wilaya"></div>
-<div class="field"><label>Eneo / Kijiji <span class="req">*</span></label><input required placeholder="Unapoishi"></div>
-<div class="field"><label>Hali ya ndoa <span class="req">*</span></label><select required><option value="">Chagua hali ya ndoa</option><option>Sijaolewa / Sijaoa</option><option>Nimeolewa / Nimeoa</option><option>Mjane</option><option>Nimetengana</option></select></div>
+<div class="field"><label>Jina kamili </label><input placeholder="Andika jina lako kamili"></div>
+<div class="field"><label>Jinsia </label><select><option value="">Chagua jinsia</option><option>Mwanaume</option><option>Mwanamke</option></select></div>
+<div class="field"><label>Tarehe ya kuzaliwa </label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995"></div>
+<div class="field"><label>Namba ya simu </label><input type="tel" placeholder="Mfano: 07XXXXXXXX"></div>
+<div class="field"><label>Mkoa </label><input placeholder="Andika mkoa"></div>
+<div class="field"><label>Wilaya </label><input placeholder="Andika wilaya"></div>
+<div class="field"><label>Eneo / Kijiji </label><input placeholder="Unapoishi"></div>
+<div class="field"><label>Hali ya ndoa </label><select><option value="">Chagua hali ya ndoa</option><option>Sijaolewa / Sijaoa</option><option>Nimeolewa / Nimeoa</option><option>Mjane</option><option>Nimetengana</option></select></div>
 <div class="field span2"><label>Kazi / Shughuli unayofanya</label><input placeholder="Andika kazi au shughuli yako"></div>
 </div></section>
 <section class="panel"><h3>2. Historia ya Kiroho</h3><div class="grid">
 <div class="field"><label>Umewahi kuwa mshirika wa kanisa lingine?</label><div class="choices"><label><input type="radio" name="otherchurch" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="otherchurch" value="Hapana"> Hapana</label></div></div>
 <div class="field"><label>Jina la kanisa ulilotoka (kama lipo)</label><input placeholder="Andika jina la kanisa"></div>
-<div class="field"><label>Je, umeokoka? <span class="req">*</span></label><div class="choices"><label><input required type="radio" name="saved" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="saved" value="Hapana"> Hapana</label></div></div>
+<div class="field"><label>Je, umeokoka? </label><div class="choices"><label><input type="radio" name="saved" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="saved" value="Hapana"> Hapana</label></div></div>
 <div class="field"><label>Je, umebatizwa kwa maji?</label><div class="choices"><label><input type="radio" name="baptized" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="baptized" value="Hapana"> Hapana</label></div></div>
-<div class="field"><label>Tarehe ya ubatizo (kama ipo)</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995"></div>
+<div class="field"><label>Tarehe ya ubatizo (kama ipo)</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995"></div>
 <div class="field"><label>Unaendelea kuhudhuria ibada?</label><div class="choices"><label><input type="radio" name="attend" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="attend" value="Hapana"> Hapana</label></div></div>
 </div></section>
 <section class="panel"><h3>3. Taarifa za Familia</h3><div class="grid">
 <div class="field"><label>Jina la mwenzi (kama umeoa/umeolewa)</label><input placeholder="Jina la mwenzi"></div>
 <div class="field"><label>Idadi ya watoto</label><input type="number" min="0" placeholder="Mfano: 2"></div>
-<div class="field"><label>Jina la mtu wa karibu wa kuwasiliana naye <span class="req">*</span></label><input required placeholder="Jina kamili"></div>
-<div class="field"><label>Namba ya simu ya mtu huyo <span class="req">*</span></label><input type="tel" required placeholder="Mfano: 07XXXXXXXX"></div>
+<div class="field"><label>Jina la mtu wa karibu wa kuwasiliana naye </label><input placeholder="Jina kamili"></div>
+<div class="field"><label>Namba ya simu ya mtu huyo </label><input type="tel" placeholder="Mfano: 07XXXXXXXX"></div>
 </div></section>
 <section class="panel"><h3>4. Ushiriki wa Kanisani</h3><div class="grid">
 <div class="field"><label>Idara unayopenda kushiriki</label><input type="text" placeholder="Andika idara unayopenda kushiriki"></div>
@@ -145,10 +145,10 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
 <div class="field"><label>Jina la mchungaji / kiongozi</label><input placeholder="Jina la kiongozi"></div>
 <div class="field"><label>Maoni ya kiongozi</label><textarea placeholder="Maoni kuhusu mwombaji"></textarea></div>
 <div class="field"><label>Hali ya maombi</label><select><option>Yanasubiri</option><option>Yamekubaliwa</option><option>Yamekataliwa</option></select></div>
-<div class="field"><label>Tarehe ya kukubaliwa</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995"></div>
+<div class="field"><label>Tarehe ya kukubaliwa</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995"></div>
 <div class="field span2"><label>Saini / Uthibitisho wa kiongozi</label><input placeholder="Jina au uthibitisho wa kiongozi"></div>
 </div></section>
-<div class="field span2" style="margin-top:8px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700"><input id="memberConsent" type="checkbox" required style="width:18px;min-height:18px;margin-top:3px;accent-color:#07899a"> Nakubali taarifa nilizojaza zitumike na uongozi wa TAG Antiokia Christian Centre kwa ajili ya kupitia ombi langu la kujiunga na kanisa.</label></div>
+<div class="field span2" style="margin-top:8px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700"><input id="memberConsent" type="checkbox" style="width:18px;min-height:18px;margin-top:3px;accent-color:#07899a"> (Hiari) Nakubali taarifa nilizojaza zitumike na uongozi wa TAG Antiokia Christian Centre kwa ajili ya kupitia ombi langu la kujiunga na kanisa.</label></div>
 <div class="notice" id="notice" role="status" aria-live="polite"></div>
 <div class="actions"><button class="btn clear" type="reset">✕ Futa Fomu</button><button class="btn submit" id="submitMemberApplication" type="submit">➤ Tuma Maombi</button></div>
 </form><p class="foot">TAG Antiokia Christian Centre • Taarifa zako zitatumika kwa ajili ya ombi la uanachama na kupitia na uongozi wa kanisa.</p>
@@ -180,11 +180,6 @@ function fieldValue(field){
 }
 formEl.addEventListener('submit',async e=>{
  e.preventDefault();
- if(!formEl.reportValidity())return;
- if(!document.getElementById('memberConsent').checked){
-  notice.textContent='Tafadhali kubali matumizi ya taarifa zako ili kuendelea.';
-  notice.style.display='block';return;
- }
  submitBtn.disabled=true;submitBtn.textContent='Inatuma maombi...';
  notice.style.display='none';
  try{
@@ -210,7 +205,7 @@ formEl.addEventListener('submit',async e=>{
    simu:phone,
    taarifa:data,
    hali:'Yanasubiri',
-   consent:true,
+   consent:document.getElementById("memberConsent")?.checked===true,
    createdAt:serverTimestamp(),
    createdAtClient:new Date().toISOString()
   });
