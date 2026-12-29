@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fomu ya Kujiunga kuwa Mshirika | TAG Antiokia</title>
+<style>
+:root{--green:#075438;--deep:#063c2c;--gold:#d6ad45;--ink:#20352e;--muted:#64736d;--paper:#fffdf7;--line:#e7dfc9}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{background:linear-gradient(105deg,#063c2c 0%,#08734b 58%,#d5b45b 100%);color:#fff;padding:25px 18px 35px;position:relative;overflow:hidden;border-bottom:5px solid var(--gold)}
+.hero:after{content:"";position:absolute;right:-50px;top:-95px;width:290px;height:290px;border:2px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 22px #ffffff12,0 0 0 48px #ffffff0c}
+.brand{max-width:1050px;margin:auto;display:flex;align-items:center;gap:15px;position:relative;z-index:1}.logo{width:68px;height:68px;background:white;border-radius:18px;display:grid;place-items:center;color:var(--green);font-size:31px;border:3px solid #f2d77f}.brand h1{font-size:clamp(19px,3vw,27px);margin:0}.brand p{margin:3px 0 0;color:#f6f1df}.hero-title{max-width:1050px;margin:24px auto 0;text-align:center;position:relative;z-index:1}.hero-title h2{display:inline-block;margin:0;padding:10px 25px;border-radius:30px;background:#03452f;border:1px solid #e8c75f;font-size:clamp(21px,4vw,30px)}.hero-title p{margin:9px 0 0;color:#fff9e9}
+.wrap{max-width:1050px;margin:22px auto;padding:0 14px 36px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}.step{border:1px solid #d9dfda;background:white;border-radius:13px;padding:11px 7px;text-align:center;font-weight:700;color:#53645c;font-size:13px;box-shadow:0 2px 5px #183d2910}.step b{display:block;font-size:21px;color:var(--green)}.step.active{background:var(--green);color:white;border-color:var(--gold)}.step.active b{color:#f6d875}
+.panel{background:var(--paper);border:1px solid var(--gold);border-radius:18px;margin:14px 0;padding:19px 20px 20px;box-shadow:0 5px 16px #173b2910}.panel h3{margin:-3px 0 16px;color:white;background:linear-gradient(90deg,var(--green),#0a7650);border-radius:12px;padding:9px 14px;font-size:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}.field label,.field legend{display:block;font-weight:700;margin:0 0 5px}.req{color:#c53b31}.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid #cbd3ce;border-radius:10px;background:#fff;padding:10px 12px;font:inherit;color:#24362f;outline:none}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#0a8054;box-shadow:0 0 0 3px #0a80541a}.hint{font-size:12px;color:var(--muted);margin-top:4px}.choices{display:flex;gap:16px;flex-wrap:wrap;padding:8px 2px}.choices label{font-weight:500;display:flex;align-items:center;gap:6px}.choices input{width:17px;min-height:17px;accent-color:var(--green)}.span2{grid-column:1/-1}.approval{background:#f1f8ef;border-color:#9bbd79}.approval h3{background:linear-gradient(90deg,#145a39,#7b9a3e)}.actions{display:flex;justify-content:center;gap:14px;margin:22px 0}.btn{border:1px solid var(--green);border-radius:12px;padding:12px 26px;font-weight:800;font-size:16px;cursor:pointer}.btn.clear{background:white;color:var(--green)}.btn.submit{background:linear-gradient(100deg,#075438,#08774c);color:white;min-width:230px}.notice{display:none;margin:12px 0;padding:13px;border-radius:10px;background:#eaf7ed;border:1px solid #9bcaa5;color:#185b34}.foot{text-align:center;color:#748078;font-size:12px;margin-top:18px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.span2{grid-column:auto}.panel{padding:14px}.brand{align-items:flex-start}.logo{width:55px;height:55px;flex:0 0 55px}.actions{flex-direction:column}.btn{width:100%}}
+</style></head>
+<body>
+<header class="hero"><div class="brand"><div class="logo" aria-label="Alama ya kanisa">✝</div><div><h1>TAG Antiokia Christian Centre</h1><p>Tanzania Assemblies of God • Bomba 2</p></div></div><div class="hero-title"><h2>♟ Fomu ya Kujiunga kuwa Mshirika</h2><p>Jaza taarifa zako kwa usahihi. Maombi yatapitiwa na uongozi wa kanisa.</p></div></header>
+<main class="wrap">
+<nav class="steps" aria-label="Sehemu za fomu"><div class="step active"><b>♙</b>1. Taarifa Binafsi</div><div class="step"><b>▤</b>2. Historia ya Kiroho</div><div class="step"><b>♧</b>3. Familia</div><div class="step"><b>♡</b>4. Ushiriki Kanisani</div><div class="step"><b>▣</b>5. Uthibitisho</div></nav>
+<form id="memberForm">
+<section class="panel"><h3>1. Taarifa Binafsi</h3><div class="grid">
+<div class="field"><label>Jina kamili <span class="req">*</span></label><input required placeholder="Andika jina lako kamili"></div>
+<div class="field"><label>Jinsia <span class="req">*</span></label><select required><option value="">Chagua jinsia</option><option>Mwanaume</option><option>Mwanamke</option></select></div>
+<div class="field"><label>Tarehe ya kuzaliwa <span class="req">*</span></label><input type="date" required></div>
+<div class="field"><label>Namba ya simu <span class="req">*</span></label><input type="tel" required placeholder="Mfano: 07XXXXXXXX"></div>
+<div class="field"><label>Mkoa <span class="req">*</span></label><input required placeholder="Andika mkoa"></div>
+<div class="field"><label>Wilaya <span class="req">*</span></label><input required placeholder="Andika wilaya"></div>
+<div class="field"><label>Eneo / Kijiji <span class="req">*</span></label><input required placeholder="Unapoishi"></div>
+<div class="field"><label>Hali ya ndoa <span class="req">*</span></label><select required><option value="">Chagua hali ya ndoa</option><option>Sijaolewa / Sijaoa</option><option>Nimeolewa / Nimeoa</option><option>Mjane</option><option>Nimetengana</option></select></div>
+<div class="field span2"><label>Kazi / Shughuli unayofanya</label><input placeholder="Andika kazi au shughuli yako"></div>
+</div></section>
+<section class="panel"><h3>2. Historia ya Kiroho</h3><div class="grid">
+<div class="field"><label>Umewahi kuwa mshirika wa kanisa lingine?</label><div class="choices"><label><input type="radio" name="otherchurch" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="otherchurch" value="Hapana"> Hapana</label></div></div>
+<div class="field"><label>Jina la kanisa ulilotoka (kama lipo)</label><input placeholder="Andika jina la kanisa"></div>
+<div class="field"><label>Je, umeokoka? <span class="req">*</span></label><div class="choices"><label><input required type="radio" name="saved" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="saved" value="Hapana"> Hapana</label></div></div>
+<div class="field"><label>Je, umebatizwa kwa maji?</label><div class="choices"><label><input type="radio" name="baptized" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="baptized" value="Hapana"> Hapana</label></div></div>
+<div class="field"><label>Tarehe ya ubatizo (kama ipo)</label><input type="date"></div>
+<div class="field"><label>Unaendelea kuhudhuria ibada?</label><div class="choices"><label><input type="radio" name="attend" value="Ndiyo"> Ndiyo</label><label><input type="radio" name="attend" value="Hapana"> Hapana</label></div></div>
+</div></section>
+<section class="panel"><h3>3. Taarifa za Familia</h3><div class="grid">
+<div class="field"><label>Jina la mwenzi (kama umeoa/umeolewa)</label><input placeholder="Jina la mwenzi"></div>
+<div class="field"><label>Idadi ya watoto</label><input type="number" min="0" placeholder="Mfano: 2"></div>
+<div class="field"><label>Jina la mtu wa karibu wa kuwasiliana naye <span class="req">*</span></label><input required placeholder="Jina kamili"></div>
+<div class="field"><label>Namba ya simu ya mtu huyo <span class="req">*</span></label><input type="tel" required placeholder="Mfano: 07XXXXXXXX"></div>
+</div></section>
+<section class="panel"><h3>4. Ushiriki wa Kanisani</h3><div class="grid">
+<div class="field"><label>Idara unayopenda kushiriki</label><select><option value="">Chagua idara</option><option>Uimbaji</option><option>Maombi</option><option>Uinjilisti</option><option>Vijana</option><option>Watoto</option><option>Ukaribishaji</option><option>Huduma nyingine</option><option>Bado sijachagua</option></select></div>
+<div class="field"><label>Vipawa / Uwezo ulionao</label><input placeholder="Mfano: Uimbaji, ualimu, uongozi"></div>
+<div class="field span2"><label>Huduma unayopenda kufanya kanisani</label><textarea placeholder="Eleza huduma unayopenda kushiriki..."></textarea></div>
+</div></section>
+<section class="panel approval"><h3>5. Uthibitisho wa Uongozi (itajazwa na kiongozi)</h3><div class="grid">
+<div class="field"><label>Jina la mchungaji / kiongozi</label><input placeholder="Jina la kiongozi"></div>
+<div class="field"><label>Maoni ya kiongozi</label><textarea placeholder="Maoni kuhusu mwombaji"></textarea></div>
+<div class="field"><label>Hali ya maombi</label><select><option>Yanasubiri</option><option>Yamekubaliwa</option><option>Yamekataliwa</option></select></div>
+<div class="field"><label>Tarehe ya kukubaliwa</label><input type="date"></div>
+<div class="field span2"><label>Saini / Uthibitisho wa kiongozi</label><input placeholder="Jina au uthibitisho wa kiongozi"></div>
+</div><p class="hint">Sehemu hii imekusudiwa kujazwa na uongozi baada ya kupitia maombi.</p></section>
+<div class="notice" id="notice" role="status">Muonekano wa majaribio: taarifa hazijatumwa wala kuhifadhiwa kwenye mfumo.</div>
+<div class="actions"><button class="btn clear" type="reset">✕ Futa Fomu</button><button class="btn submit" type="submit">➤ Tuma Maombi (Jaribio)</button></div>
+</form><p class="foot">TAG Antiokia Christian Centre • Fomu ya majaribio ya mwonekano. Haijaunganishwa na hifadhidata.</p>
+</main><script>document.getElementById('memberForm').addEventListener('submit',function(e){e.preventDefault();if(this.reportValidity()){document.getElementById('notice').style.display='block';document.getElementById('notice').scrollIntoView({behavior:'smooth',block:'center'});}});</script>
+</body></html>
