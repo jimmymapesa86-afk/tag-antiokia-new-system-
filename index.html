@@ -3758,7 +3758,16 @@
         var spiritual=app.taarifa&&app.taarifa['2. Historia ya Kiroho']||{};
         var family=app.taarifa&&app.taarifa['3. Taarifa za Familia']||{};
         var church=app.taarifa&&app.taarifa['4. Ushiriki wa Kanisani']||{};
-        return '<article class="tag-application-card"><strong>'+tagEsc(app.jina||personal['Jina kamili']||'Mwombaji')+'</strong><p>Simu: '+tagEsc(app.simu||personal['Namba ya simu']||'—')+'<br>Jinsia: '+tagEsc(personal['Jinsia']||'—')+'<br>Mahali: '+tagEsc([personal['Mkoa'],personal['Wilaya'],personal['Eneo / Kijiji']].filter(Boolean).join(', ')||'—')+'<br>Historia ya kiroho: '+tagEsc(spiritual['Je, umeokoka?']||'—')+'<br>Idara anayopenda: '+tagEsc(church['Idara unayopenda kushiriki']||'—')+'</p><div class="tag-application-actions"><button class="tag-application-approve" onclick="tagApproveMemberApplication(\''+tagEsc(app.id)+'\')">Kubali na Sajili</button><button class="tag-application-remove" onclick="tagRemoveMemberApplication(\''+tagEsc(app.id)+'\')">Ondoa Ombi</button></div></article>';
+        var fullForm=Object.keys(app.taarifa||{}).map(function(sectionName){
+          var fields=app.taarifa[sectionName]||{};
+          var rows=Object.keys(fields).map(function(fieldName){
+            var raw=fields[fieldName];
+            var value=(raw===null||raw===undefined||raw==='')?'—':(typeof raw==='object'?JSON.stringify(raw):String(raw));
+            return '<div class="tag-application-detail-row"><strong>'+tagEsc(fieldName)+'</strong><span>'+tagEsc(value)+'</span></div>';
+          }).join('');
+          return '<section class="tag-application-detail-section"><h4>'+tagEsc(sectionName)+'</h4>'+(rows||'<p class="tag-hint">Hakuna taarifa zilizojazwa kwenye sehemu hii.</p>')+'</section>';
+        }).join('');
+        return '<article class="tag-application-card"><strong>'+tagEsc(app.jina||personal['Jina kamili']||'Mwombaji')+'</strong><p>Simu: '+tagEsc(app.simu||personal['Namba ya simu']||'—')+'<br>Jinsia: '+tagEsc(personal['Jinsia']||'—')+'<br>Mahali: '+tagEsc([personal['Mkoa'],personal['Wilaya'],personal['Eneo / Kijiji']].filter(Boolean).join(', ')||'—')+'<br>Historia ya kiroho: '+tagEsc(spiritual['Je, umeokoka?']||'—')+'<br>Idara anayopenda: '+tagEsc(church['Idara unayopenda kushiriki']||'—')+'</p><details class="tag-application-full-form"><summary>📄 Fungua Fomu Kamili — Taarifa Zote</summary><div class="tag-application-full-form-content">'+(fullForm||'<p class="tag-hint">Hakuna taarifa za fomu zilizohifadhiwa.</p>')+'</div></details><div class="tag-application-actions"><button class="tag-application-approve" onclick="tagApproveMemberApplication(\\''+tagEsc(app.id)+'\\')">Kubali na Sajili</button><button class="tag-application-remove" onclick="tagRemoveMemberApplication(\\''+tagEsc(app.id)+'\\')">Ondoa Ombi</button></div></article>';
       }).join('');
     }
     async function tagApproveMemberApplication(id){
@@ -6364,6 +6373,17 @@ body:has(#app-kuu:not([style*="display: none"])){
 }
 html,body{min-height:100%;background-color:#0b6173!important}
 #app-kuu{background:transparent!important}
+
+/* Full submitted membership application details for church leaders */
+.tag-application-full-form{margin:12px 0;padding:10px;border:1px solid #d8c88b;border-radius:10px;background:#fffdf5;color:#24382f}
+.tag-application-full-form summary{cursor:pointer;font-weight:800;color:#14543a;padding:5px}
+.tag-application-full-form-content{margin-top:10px}
+.tag-application-detail-section{margin:10px 0;padding:10px;border:1px solid #e6e0cc;border-radius:8px;background:#fff}
+.tag-application-detail-section h4{margin:0 0 8px;color:#14543a}
+.tag-application-detail-row{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:8px;padding:7px 2px;border-bottom:1px solid #eee;font-size:13px;overflow-wrap:anywhere}
+.tag-application-detail-row:last-child{border-bottom:0}
+.tag-application-detail-row strong{color:#34483d}
+.tag-application-detail-row span{color:#202820}
 </style>
 
 </body>
