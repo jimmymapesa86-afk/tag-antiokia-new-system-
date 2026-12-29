@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#fff"/>
+<g stroke="#050505" stroke-width="10" stroke-linejoin="round">
+<path fill="#f00" d="M287 20h68v155h155v68H355v155h-68V243H132v-68h155z" transform="rotate(18 300 210)"/>
+<path fill="#fff" d="M55 350L170 190Q235 160 300 220Q365 160 430 190L545 350Q425 320 300 390Q175 320 55 350Z"/>
+<path fill="#ed1c24" d="M55 350L170 190l-28 142-87 18M545 350L430 190l28 142 87 18"/>
+<path fill="#ffdf00" d="M165 205H435V395Q420 510 300 575Q180 510 165 395Z"/>
+<path fill="#050505" d="M165 205H435V282H165Z" stroke="none"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-weight="900" fill="#000">
+<text x="300" y="242" font-size="28" fill="#ffdf00">TANZANIA</text>
+<text x="300" y="273" font-size="25" fill="#ffdf00">ASSEMBLIES OF GOD</text>
+<text x="300" y="390" font-family="Georgia,serif" font-size="130">TAG</text>
+</g>
+<path d="M300 405C270 442 275 470 300 478C325 470 330 442 300 405Z" fill="#ed1c24" stroke="#fff" stroke-width="7"/>
+<path d="M245 500Q275 480 300 500Q325 480 355 500L365 525Q330 510 300 530Q270 510 235 525Z" fill="#fff" stroke="#000" stroke-width="7"/>
+<path d="M300 500V530" stroke="#000" stroke-width="5"/>
+</svg>
