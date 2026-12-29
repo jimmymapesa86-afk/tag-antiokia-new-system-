@@ -2766,7 +2766,8 @@
       var ukurasaLogin = document.getElementById('ukurasa-login');
       var appKuu = document.getElementById('app-kuu');
       document.body.classList.add('tag-authenticated');
-      if (ukurasaNje) ukurasaNje.style.display = 'none';
+      if (ukurasaNje) { ukurasaNje.style.setProperty('display','none','important'); ukurasaNje.setAttribute('aria-hidden','true'); }
+      if (ukurasaLogin) { ukurasaLogin.style.setProperty('display','none','important'); ukurasaLogin.setAttribute('aria-hidden','true'); }
       if (ukurasaLogin) ukurasaLogin.style.display = 'none';
       if (appKuu) appKuu.style.display = 'block';
       var jinaLaKuonyesha=(String(mtumiajiUsername||'').trim().toLowerCase()==='james_kijangwa' && mtumiajiSasaLabel) ? mtumiajiSasaLabel : jina;
@@ -2795,6 +2796,10 @@
       mtumiajiSasaLabel = '';
       mtumiajiUsername = '';
       document.body.classList.remove('tag-authenticated');
+      var publicPage=document.getElementById('ukurasa-nje');
+      var loginPage=document.getElementById('ukurasa-login');
+      if(publicPage){publicPage.style.removeProperty('display');publicPage.removeAttribute('aria-hidden');}
+      if(loginPage){loginPage.style.removeProperty('display');loginPage.removeAttribute('aria-hidden');}
       document.getElementById('app-kuu').style.display = 'none';
       document.getElementById('ukurasa-login').style.display = 'none';
       document.getElementById('ukurasa-nje').style.display = 'block';
