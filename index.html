@@ -1415,6 +1415,10 @@
 #tag-member-applications-list button{border:0;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}
 #tag-member-applications-list .tag-application-approve{background:#087b75;color:#fff}
 #tag-member-applications-list .tag-application-remove{background:#f2e9df;color:#854333}
+#tag-pastor-self-list .tag-application-card,#tag-member-applications-list .tag-application-card{display:block}
+#tag-pastor-self-list summary,#tag-member-applications-list summary{cursor:pointer;padding:4px}
+#tag-pastor-self-list .tag-application-full-form-content,#tag-member-applications-list .tag-application-full-form-content{padding:12px 4px}
+
 </style>
 
 <style id="tag-home-action-clarity">
@@ -1888,12 +1892,7 @@
         <div class="tag-stat"><span>Watoto wa kiume</span><strong id="tag-count-boys">0</strong></div>
         <div class="tag-stat"><span>Watoto wa kike</span><strong id="tag-count-girls">0</strong></div>
       </div>
-      <div id="tag-member-applications-panel" class="tag-panel">
-        <h3>📨 Maombi ya Kujiunga na Kanisa</h3>
-        <p class="tag-hint">Maombi mapya yatapokelewa hapa. Yatakubaliwa na kuhamishiwa kwenye orodha rasmi ya washirika baada ya kupitia taarifa zake.</p>
-        <button type="button" class="tag-primary" onclick="tagLoadMemberApplications()">Angalia Maombi Mapya</button>
-        <div id="tag-member-applications-list" aria-live="polite"><p class="tag-hint">Bonyeza “Angalia Maombi Mapya” kuona maombi yaliyowasilishwa.</p></div>
-      </div>
+      <div id="tag-member-applications-panel" class="tag-panel" style="display:none" aria-hidden="true"></div>
       <div id="tag-member-form-wrap" class="tag-panel">
         <h3>➕ Jisajili kama Mshirika</h3>
         <p class="tag-hint">Weka mwaka wa kuzaliwa. Mfumo utahesabu umri na kukuweka moja kwa moja kwenye kundi la watu wazima au watoto.</p>
@@ -1908,7 +1907,21 @@
         <p id="tag-member-status" class="tag-hint" aria-live="polite"></p>
       </div>
       <div class="tag-panel"><h3>📁 Ripoti za Washirika</h3><div id="tag-member-roster-access" style="margin-top:12px;display:none;">
-        <p class="tag-hint">Ripoti hizi zinaruhusiwa kufunguliwa na Mchungaji Kiongozi, Katibu wa Kanisa na Mzee Kiongozi pekee.</p>
+        <p class="tag-hint">Taarifa hizi ni za Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee.</p>
+        <section class="tag-panel">
+          <h3>🔎 Tafuta mshirika au mwombaji</h3>
+          <input id="tag-pastor-registry-search" type="search" placeholder="Andika jina au namba ya simu..." oninput="tagRenderPastorRegistry()" style="width:100%;padding:12px;border:1px solid #c9d8d2;border-radius:10px">
+          <p class="tag-hint">Taarifa za usajili wa kawaida na maombi ya kujiunga zimegawanywa hapa chini.</p>
+          <button type="button" class="tag-primary" onclick="tagLoadPastorRegistry()">🔄 Sasisha taarifa zote</button>
+        </section>
+        <section class="tag-panel">
+          <h3>📝 Waliojisajili moja kwa moja</h3>
+          <div id="tag-pastor-self-list"><p class="tag-hint">Taarifa zitaonekana hapa.</p></div>
+        </section>
+        <section class="tag-panel">
+          <h3>📨 Waliojaza fomu ya kujiunga</h3>
+          <div id="tag-member-applications-list" aria-live="polite"><p class="tag-hint">Bonyeza “Sasisha taarifa zote” kuona maombi.</p></div>
+        </section>
         <section class="tag-panel" aria-labelledby="tag-adult-report-title">
           <h3 id="tag-adult-report-title">👥 Ripoti ya Watu Wazima</h3>
           <button type="button" class="tag-primary" onclick="tagDownloadMemberRoster('adult')">Pakua ripoti ya watu wazima (CSV)</button>
@@ -1920,7 +1933,7 @@
           <div id="tag-member-list-children" class="tag-table-wrap"><p class="tag-hint">Ripoti ya watoto itaonekana hapa.</p></div>
         </section>
       </div>
-      <div id="tag-member-roster-locked" class="tag-hint" style="margin-top:12px;">Huna ruhusa ya kufungua ripoti hizi. Ni Mchungaji Kiongozi, Katibu wa Kanisa na Mzee Kiongozi pekee wanaoruhusiwa kuona majina na taarifa za washirika.</div></div>
+      <div id="tag-member-roster-locked" class="tag-hint" style="margin-top:12px;">Huna ruhusa ya kufungua taarifa hizi. Ni Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee wanaoruhusiwa.</div></div>
     </section>
 
     <!-- MIPANGO YA MWAKA KANISA NA IDARA -->
@@ -3740,13 +3753,43 @@
       if (!niKiongozi) return false;
       var role = tagNormalizeRole(window.mtumiajiCheoSasa);
       var dept = tagNormalizeRole(jukumuMtumiaji);
-      var allowed = ['mchungaji kiongozi', 'katibu wa kanisa', 'mzee kiongozi'];
+      var allowed = ['mchungaji kiongozi', 'katibu wa kanisa', 'katibu msaidizi wa kanisa'];
       return allowed.indexOf(role) !== -1 || allowed.indexOf(dept) !== -1;
     }
 
     var tagMemberApplications=[];
+    async function tagLoadPastorRegistry(){
+      if(!tagCanViewChurchMemberRoster()){alert('Huna ruhusa ya kuona taarifa hizi.');return;}
+      var box=document.getElementById('tag-member-applications-list');
+      if(box)box.innerHTML='<p class="tag-hint">Inapakia maombi...</p>';
+      var items=window.tagLoadApplicationsCloud?await window.tagLoadApplicationsCloud():null;
+      if(!Array.isArray(items)){if(box)box.innerHTML='<p class="tag-hint">Imeshindikana kupakia maombi. Kagua mtandao na ruhusa za Firebase.</p>';return;}
+      tagMemberApplications=items;
+      tagRenderPastorRegistry();
+    }
+    function tagRenderPastorRegistry(){
+      if(!tagCanViewChurchMemberRoster())return;
+      var search=(document.getElementById('tag-pastor-registry-search')?.value||'').trim().toLowerCase();
+      var selfBox=document.getElementById('tag-pastor-self-list');
+      var appsBox=document.getElementById('tag-member-applications-list');
+      var members=(tagMembers||[]).filter(function(m){return String(m.name||'').toLowerCase().includes(search)||String(m.phone||'').toLowerCase().includes(search);});
+      if(selfBox)selfBox.innerHTML=members.length?members.map(function(m){
+        var fields=[['Jina kamili',m.name],['Namba ya simu',m.phone],['Jinsia',m.genderCode||m.group],['Mwaka wa kuzaliwa',m.birthYear],['Kundi',m.memberType==='child'?'Mtoto':'Mtu mzima'],['Tarehe ya usajili',m.joined],['Aina ya usajili',m.registrationType||'Usajili wa kawaida']];
+        return '<details class="tag-application-card"><summary><strong>'+tagEsc(m.name||'Mshirika')+'</strong> — '+tagEsc(m.phone||'Hakuna simu')+'</summary><div class="tag-application-full-form-content">'+fields.map(function(f){return '<div class="tag-application-detail-row"><strong>'+tagEsc(f[0])+'</strong><span>'+tagEsc(f[1]===undefined||f[1]===null||f[1]===''?'—':f[1])+'</span></div>';}).join('')+'</div></details>';
+      }).join(''):'<p class="tag-hint">Hakuna waliosajiliwa wanaolingana na utafutaji.</p>';
+      var apps=(tagMemberApplications||[]).filter(function(app){var p=app.taarifa&&app.taarifa['1. Taarifa Binafsi']||{};return String(app.jina||p['Jina kamili']||'').toLowerCase().includes(search)||String(app.simu||p['Namba ya simu']||'').toLowerCase().includes(search);});
+      if(appsBox)appsBox.innerHTML=apps.length?apps.map(function(app){
+        var personal=app.taarifa&&app.taarifa['1. Taarifa Binafsi']||{};
+        var fullForm=Object.keys(app.taarifa||{}).map(function(sectionName){
+          var fields=app.taarifa[sectionName]||{};
+          var rows=Object.keys(fields).map(function(fieldName){var raw=fields[fieldName];var value=raw===null||raw===undefined||raw===''?'—':(typeof raw==='object'?JSON.stringify(raw):String(raw));return '<div class="tag-application-detail-row"><strong>'+tagEsc(fieldName)+'</strong><span>'+tagEsc(value)+'</span></div>';}).join('');
+          return '<section class="tag-application-detail-section"><h4>'+tagEsc(sectionName)+'</h4>'+rows+'</section>';
+        }).join('');
+        return '<details class="tag-application-card"><summary><strong>'+tagEsc(app.jina||personal['Jina kamili']||'Mwombaji')+'</strong> — '+tagEsc(app.simu||personal['Namba ya simu']||'Hakuna simu')+' · '+tagEsc(app.hali||'Hali haijaainishwa')+'</summary><div class="tag-application-full-form-content">'+(fullForm||'<p class="tag-hint">Hakuna taarifa zilizohifadhiwa.</p>')+'</div><div class="tag-application-actions"><button class="tag-application-approve" onclick="tagApproveMemberApplication(\''+tagEsc(app.id)+'\')">Kubali na Sajili</button><button class="tag-application-remove" onclick="tagRemoveMemberApplication(\''+tagEsc(app.id)+'\')">Ondoa Ombi</button></div></details>';
+      }).join(''):'<p class="tag-hint">Hakuna maombi yanayolingana na utafutaji.</p>';
+    }
     async function tagLoadMemberApplications(){
-      if(!tagCanViewChurchMemberRoster()){alert('Maombi haya yanaonekana kwa Mchungaji Kiongozi, Katibu wa Kanisa na Mzee Kiongozi pekee.');return;}
+      if(!tagCanViewChurchMemberRoster()){alert('Maombi haya yanaonekana kwa Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee.');return;}
       var box=document.getElementById('tag-member-applications-list');
       box.innerHTML='<p class="tag-hint">Inatafuta maombi...</p>';
       var items=window.tagLoadApplicationsCloud?await window.tagLoadApplicationsCloud():null;
@@ -3791,13 +3834,14 @@
 
     function tagOpenMemberReport(button){
       if (!tagCanViewChurchMemberRoster()){
-        alert('Ripoti hii inaruhusiwa kwa Mchungaji Kiongozi, Katibu wa Kanisa na Mzee Kiongozi pekee.');
+        alert('Ripoti hii inaruhusiwa kwa Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee.');
         return;
       }
       funguaSehemu('washirika', button);
       var report = document.getElementById('tag-member-roster-access');
       if (report){ report.style.display='block'; report.scrollIntoView({behavior:'smooth', block:'start'}); }
       tagRenderMembers();
+      tagLoadPastorRegistry();
     }
     function tagAgeFromBirthYear(year){
       var y=Number(year); var current=new Date().getFullYear();
