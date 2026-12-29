@@ -641,3 +641,73 @@ body{
 #app-kuu #tag-bottom-nav{
   display:none!important;
 }
+
+
+/* FUPISHA KADI KUU YA KIJANI ILI MENU ZOTE ZIONEKANE */
+@media(max-width:700px){
+ #app-kuu>header{
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:42px auto auto auto!important;
+  align-content:center!important;
+  justify-items:center!important;
+  row-gap:2px!important;
+  min-height:0!important;height:auto!important;
+  padding:7px 9px 8px!important;
+  margin:0 0 6px!important;
+  border-radius:15px!important;
+ }
+ #app-kuu>header .nembo-header{
+  display:block!important;grid-column:1!important;grid-row:1!important;
+  width:40px!important;min-width:40px!important;max-width:40px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  object-fit:contain!important;aspect-ratio:1/1!important;
+  padding:2px!important;margin:0 auto!important;border:1px solid #fff!important;
+  border-radius:9px!important;
+ }
+ #app-kuu>header h1{
+  grid-column:1!important;grid-row:2!important;
+  margin:0!important;padding:0!important;
+  font-size:17px!important;line-height:1.05!important;
+  text-align:center!important;
+ }
+ #app-kuu>header>p{
+  grid-column:1!important;grid-row:3!important;
+  margin:0!important;padding:0!important;
+  font-size:8px!important;line-height:1.05!important;
+ }
+ #app-kuu>header .tag-dashboard-members{
+  grid-column:1!important;grid-row:4!important;
+  box-sizing:border-box!important;width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:4px 0 0!important;padding:5px!important;
+  border-radius:9px!important;
+ }
+ #app-kuu>header .tag-dashboard-breakdown{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;width:100%!important;
+  margin:0 0 4px!important;padding:0!important;
+ }
+ #app-kuu>header .tag-dashboard-breakdown-item{
+  box-sizing:border-box!important;display:flex!important;
+  flex-direction:column!important;justify-content:center!important;align-items:center!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  margin:0!important;padding:3px 1px!important;border-radius:7px!important;
+ }
+ #app-kuu>header .tag-dashboard-breakdown-item strong{
+  font-size:16px!important;line-height:1!important;margin:0!important
+ }
+ #app-kuu>header .tag-dashboard-breakdown-item span{
+  font-size:6.5px!important;line-height:1!important;margin:2px 0 0!important
+ }
+ #app-kuu>header .tag-dashboard-total{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;height:34px!important;min-height:34px!important;
+  margin:0!important;padding:2px!important;border-radius:6px!important;
+ }
+ #app-kuu>header .tag-dashboard-total strong{
+  display:block!important;font-size:22px!important;line-height:1!important;margin:0!important
+ }
+ #app-kuu>header .tag-dashboard-total span{display:none!important}
+}
