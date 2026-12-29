@@ -4058,8 +4058,17 @@
         if(status)status.textContent='Tunatuma taarifa zako kwenye Cloud...';
         var result=await window.tagAddMemberCloud(m);
         if(!result || result.ok!==true)throw new Error(result&&result.message?result.message:'Firebase haijathibitisha kuhifadhi taarifa.');
-        if(status)status.textContent='Usajili umefanikiwa! Namba ya kumbukumbu: '+result.id+'. Dashboard inasasisha taarifa...';
-        ['tag-member-name','tag-member-phone','tag-member-date','tag-member-birth-year'].forEach(function(id){document.getElementById(id).value='';});
+        // Onyesha rekodi mara moja baada ya Firestore kuthibitisha addDoc,
+        // hata kama live snapshot imechelewa kufika kwenye simu.
+        m.id=result.id;
+        if(!Array.isArray(tagMembers))tagMembers=[];
+        if(!tagMembers.some(function(existing){return existing.id===result.id;})){
+          tagMembers.push(m);
+        }
+        tagRenderMembers();
+        if(typeof tagRenderPastorRegistry==='function')tagRenderPastorRegistry();
+        if(status)status.textContent='Usajili umefanikiwa na kuhifadhiwa kwenye Cloud. Jumla ya washirika: '+tagMembers.length+'.';
+        ['tag-member-name','tag-member-phone','tag-member-date','tag-member-birth-year'].forEach(function(id){var field=document.getElementById(id);if(field)field.value='';});
       }catch(error){
         console.error('Usajili wa mshirika umeshindikana:',error);
         if(status)status.textContent='Usajili haujakamilika: '+(error&&error.message?error.message:'Hitilafu isiyojulikana')+'. Taarifa zako hazijathibitishwa kuhifadhiwa.';
