@@ -141,18 +141,91 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
 <div class="field"><label>Vipawa / Uwezo ulionao</label><input placeholder="Mfano: Uimbaji, ualimu, uongozi"></div>
 <div class="field span2"><label>Huduma unayopenda kufanya kanisani</label><textarea placeholder="Eleza huduma unayopenda kushiriki..."></textarea></div>
 </div></section>
-<section class="panel approval"><h3>5. Uthibitisho wa Uongozi (itajazwa na kiongozi)</h3><div class="grid">
+<section class="panel approval"><h3>5. UTHIBITISHO WA UONGOZI</h3><p class="hint">Sehemu hii itajazwa na uongozi wa kanisa baada ya kupokea na kupitia ombi lako. Mwombaji hahitaji kujaza sehemu hii.</p><div class="grid" style="display:none">
 <div class="field"><label>Jina la mchungaji / kiongozi</label><input placeholder="Jina la kiongozi"></div>
 <div class="field"><label>Maoni ya kiongozi</label><textarea placeholder="Maoni kuhusu mwombaji"></textarea></div>
 <div class="field"><label>Hali ya maombi</label><select><option>Yanasubiri</option><option>Yamekubaliwa</option><option>Yamekataliwa</option></select></div>
 <div class="field"><label>Tarehe ya kukubaliwa</label><input type="text" inputmode="numeric" placeholder="Mfano: 12/2/1995" pattern="\d{1,2}/\d{1,2}/\d{4}" title="Andika tarehe kwa mfumo wa siku/mwezi/mwaka, mfano 12/2/1995"></div>
 <div class="field span2"><label>Saini / Uthibitisho wa kiongozi</label><input placeholder="Jina au uthibitisho wa kiongozi"></div>
-</div><p class="hint">Sehemu hii imekusudiwa kujazwa na uongozi baada ya kupitia maombi.</p></section>
-<div class="notice" id="notice" role="status">Muonekano wa majaribio: taarifa hazijatumwa wala kuhifadhiwa kwenye mfumo.</div>
-<div class="actions"><button class="btn clear" type="reset">✕ Futa Fomu</button><button class="btn submit" type="submit">➤ Tuma Maombi (Jaribio)</button></div>
-</form><p class="foot">TAG Antiokia Christian Centre • Fomu ya majaribio ya mwonekano. Haijaunganishwa na hifadhidata.</p>
-</main><script>document.getElementById('memberForm').addEventListener('submit',function(e){e.preventDefault();if(this.reportValidity()){document.getElementById('notice').style.display='block';document.getElementById('notice').scrollIntoView({behavior:'smooth',block:'center'});}});</script>
+</div></section>
+<div class="field span2" style="margin-top:8px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:700"><input id="memberConsent" type="checkbox" required style="width:18px;min-height:18px;margin-top:3px;accent-color:#07899a"> Nakubali taarifa nilizojaza zitumike na uongozi wa TAG Antiokia Christian Centre kwa ajili ya kupitia ombi langu la kujiunga na kanisa.</label></div>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+<div class="actions"><button class="btn clear" type="reset">✕ Futa Fomu</button><button class="btn submit" id="submitMemberApplication" type="submit">➤ Tuma Maombi</button></div>
+</form><p class="foot">TAG Antiokia Christian Centre • Taarifa zako zitatumika kwa ajili ya ombi la uanachama na kupitia na uongozi wa kanisa.</p>
+</main>
 
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = initializeApp({
+  apiKey:"AIzaSyCtRMlPnxXiSNPL6A9NGU3HgsP1YkQv_hY",
+  authDomain:"tag-antiokia-bomba2.firebaseapp.com",
+  projectId:"tag-antiokia-bomba2",
+  storageBucket:"tag-antiokia-bomba2.firebasestorage.app",
+  messagingSenderId:"106135298691",
+  appId:"1:106135298691:web:af5698e427b8c9b57671b6"
+});
+const db=getFirestore(app);
+const formEl=document.getElementById('memberForm');
+const notice=document.getElementById('notice');
+const submitBtn=document.getElementById('submitMemberApplication');
+function fieldValue(field){
+ const label=field.querySelector(':scope > label');
+ const title=label?label.textContent.replace('*','').trim():'Taarifa';
+ const checked=field.querySelector('input[type="radio"]:checked');
+ if(checked)return checked.value;
+ const control=field.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');
+ return control ? control.value.trim() : '';
+}
+formEl.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!formEl.reportValidity())return;
+ if(!document.getElementById('memberConsent').checked){
+  notice.textContent='Tafadhali kubali matumizi ya taarifa zako ili kuendelea.';
+  notice.style.display='block';return;
+ }
+ submitBtn.disabled=true;submitBtn.textContent='Inatuma maombi...';
+ notice.style.display='none';
+ try{
+  const sections=[...formEl.querySelectorAll('section.panel')].slice(0,4);
+  const data={};
+  sections.forEach((section,index)=>{
+   const heading=section.querySelector('h3')?.textContent.trim()||('Sehemu '+(index+1));
+   const fields={};
+   section.querySelectorAll('.field').forEach(field=>{
+    const label=field.querySelector(':scope > label');
+    if(!label)return;
+    const key=label.textContent.replace('*','').trim();
+    fields[key]=fieldValue(field);
+   });
+   data[heading]=fields;
+  });
+  const personal=Object.values(data)[0]||{};
+  const applicantName=personal['Jina kamili']||'';
+  const phone=personal['Namba ya simu']||'';
+  await addDoc(collection(db,'maombi_ushirika'),{
+   aina:'ombi_la_kujiunga',
+   jina:applicantName,
+   simu:phone,
+   taarifa:data,
+   hali:'Yanasubiri',
+   consent:true,
+   createdAt:serverTimestamp(),
+   createdAtClient:new Date().toISOString()
+  });
+  notice.textContent='Ombi lako limetumwa kwa mafanikio. Uongozi wa kanisa utalipitia na kuwasiliana nawe.';
+  notice.style.display='block';notice.scrollIntoView({behavior:'smooth',block:'center'});
+  formEl.reset();
+ }catch(err){
+  console.error('Member application submit:',err);
+  notice.textContent=(err&&err.code==='permission-denied')
+   ?'Ombi halijatumwa: ruhusa za hifadhidata haziruhusu kupokea maombi ya wageni. Msimamizi wa Firebase anahitaji kuruhusu uwasilishaji salama wa maombi.'
+   :'Imeshindikana kutuma ombi. Hakikisha intaneti ipo kisha jaribu tena.';
+  notice.style.display='block';notice.scrollIntoView({behavior:'smooth',block:'center'});
+ }finally{submitBtn.disabled=false;submitBtn.textContent='➤ Tuma Maombi';}
+});
+</script>
 <script>
 (function(){
  const icons=[['jina','👤'],['jinsia','⚥'],['tarehe','▦'],['simu','☎'],['mkoa','📍'],['wilaya','⌖'],['eneo','⌖'],['hali ya ndoa','♡'],['kazi','▣'],['kanisa','▤'],['ubatizo','♧'],['ibada','⌂'],['mwenzi','♡'],['watoto','♧'],['mtu wa karibu','☏'],['namba ya simu','☎'],['idara','✧'],['vipawa','✦'],['huduma','✧'],['mchungaji','♙'],['maoni','✎'],['hali ya maombi','✓'],['saini','✍']];
