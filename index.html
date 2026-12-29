@@ -3922,21 +3922,31 @@
     }
     function tagEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     async function tagSaveMember(){
-      var birthYear=document.getElementById('tag-member-birth-year').value.trim();
-      var currentYear=new Date().getFullYear();
-      if(!/^\d{4}$/.test(birthYear) || Number(birthYear)<1900 || Number(birthYear)>currentYear){alert('Weka mwaka sahihi wa kuzaliwa ili mfumo utambue kama ni mtu mzima au mtoto.');return;}
-      var gender=document.getElementById('tag-member-group').value;
-      var age=currentYear-Number(birthYear);
-      var category=age>=18?'adult':'child';
-      var group=category==='adult'?(gender==='Mwanaume'?'Mwanaume':'Mwanamke'):(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike');
-      var m={name:document.getElementById('tag-member-name').value.trim(),phone:document.getElementById('tag-member-phone').value.trim(),group:group,genderCode:gender==='Mwanaume'?'ME':'KE',memberType:category,birthYear:Number(birthYear),joined:document.getElementById('tag-member-date').value,createdAt:Date.now(),registrationType:'self'};
-      if(!m.name){alert('Tafadhali jaza jina kamili.');return;}
+      var status=document.getElementById('tag-member-status');
       var btn=document.querySelector('#tag-member-form-wrap .tag-primary');
-      if(btn){btn.disabled=true;btn.textContent='Inahifadhi...';}
-      var ok=window.tagAddMemberCloud?await window.tagAddMemberCloud(m):false;
-      document.getElementById('tag-member-status').textContent=ok?'Usajili umefanikiwa! Mfumo umetambua kundi lako kwa kutumia umri.':'Usajili haujakamilika. Hakikisha intaneti ipo na ruhusa za database zinaruhusu usajili wa washirika.';
-      if(ok){['tag-member-name','tag-member-phone','tag-member-date','tag-member-birth-year'].forEach(function(id){document.getElementById(id).value='';});}
-      if(btn){btn.disabled=false;btn.textContent='Kamilisha Usajili';}
+      try{
+        var birthYear=document.getElementById('tag-member-birth-year').value.trim();
+        var currentYear=new Date().getFullYear();
+        if(!/^\d{4}$/.test(birthYear) || Number(birthYear)<1900 || Number(birthYear)>currentYear){if(status)status.textContent='Weka mwaka sahihi wa kuzaliwa (1900 hadi '+currentYear+').';return;}
+        var gender=document.getElementById('tag-member-group').value;
+        var age=currentYear-Number(birthYear);
+        var category=age>=18?'adult':'child';
+        var group=category==='adult'?(gender==='Mwanaume'?'Mwanaume':'Mwanamke'):(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike');
+        var m={name:document.getElementById('tag-member-name').value.trim(),phone:document.getElementById('tag-member-phone').value.trim(),group:group,genderCode:gender==='Mwanaume'?'ME':'KE',memberType:category,birthYear:Number(birthYear),joined:document.getElementById('tag-member-date').value,createdAt:Date.now(),registrationType:'self'};
+        if(!m.name){if(status)status.textContent='Tafadhali jaza jina kamili.';return;}
+        if(!window.tagAddMemberCloud){if(status)status.textContent='Huduma ya kuhifadhi haijaanza. Refresh ukurasa kisha jaribu tena.';return;}
+        if(btn){btn.disabled=true;btn.textContent='Inahifadhi...';}
+        if(status)status.textContent='Tunatuma taarifa zako kwenye Cloud...';
+        var ok=await window.tagAddMemberCloud(m);
+        if(!ok)throw new Error('Firebase imekataa kuhifadhi taarifa. Inawezekana ni ruhusa za database au mtandao.');
+        if(status)status.textContent='Usajili umefanikiwa! Taarifa yako imehifadhiwa. Subiri dashboard ijisasishe.';
+        ['tag-member-name','tag-member-phone','tag-member-date','tag-member-birth-year'].forEach(function(id){document.getElementById(id).value='';});
+      }catch(error){
+        console.error('Usajili wa mshirika umeshindikana:',error);
+        if(status)status.textContent='Usajili haujakamilika: '+(error&&error.message?error.message:'Hitilafu isiyojulikana')+'. Taarifa zako hazijathibitishwa kuhifadhiwa.';
+      }finally{
+        if(btn){btn.disabled=false;btn.textContent='Kamilisha Usajili';}
+      }
     }
     async function tagSavePlan(type){
       if(!niKiongozi){alert('Unahitaji kuingia kama kiongozi.');return;}
