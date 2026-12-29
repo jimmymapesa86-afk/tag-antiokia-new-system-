@@ -12,6 +12,29 @@
 .wrap{max-width:1050px;margin:22px auto;padding:0 14px 36px}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}.step{min-height:92px;border:1.5px solid #d8c58a;background:linear-gradient(145deg,#fffdf7 0%,#f2eee3 100%);border-radius:16px;padding:15px 9px;text-align:center;font-weight:800;color:#263746;font-size:13px;line-height:1.35;text-transform:uppercase;letter-spacing:.35px;box-shadow:0 5px 14px #26374614;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.step b{display:block;font-size:25px;color:#a77b24;line-height:1}.step.active{background:linear-gradient(145deg,#34495e 0%,#1e2d3a 100%);color:#fff;border:2px solid #d6b65e;box-shadow:0 6px 16px #182b3d35}.step.active b{color:#f4d477}
 .panel{background:var(--paper);border:1px solid var(--gold);border-radius:18px;margin:14px 0;padding:19px 20px 20px;box-shadow:0 5px 16px #173b2910}.panel h3{margin:-3px 0 16px;color:#263746;background:linear-gradient(115deg,#f8f2df 0%,#e6eaf0 55%,#d7e0e8 100%);border:1.5px solid #c4a451;border-left:6px solid #b58a35;border-radius:12px;padding:13px 15px;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:.45px;box-shadow:0 4px 12px #26374616}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}.field label,.field legend{display:block;font-weight:700;margin:0 0 5px}.req{color:#c53b31}.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid #cbd3ce;border-radius:10px;background:#fff;padding:10px 12px;font:inherit;color:#24362f;outline:none}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#0a8054;box-shadow:0 0 0 3px #0a80541a}.hint{display:block;font-size:12px;font-weight:800;line-height:1.5;letter-spacing:.35px;text-transform:uppercase;color:#34495e;background:linear-gradient(135deg,#fffdf6 0%,#e9edf1 100%);border:1px solid #d6b65e;border-left:4px solid #b58a35;border-radius:10px;padding:11px 13px;margin-top:10px;box-shadow:0 3px 10px #26374612}.panel>p:not(.hint){font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.3px;text-transform:uppercase;color:#34495e;background:linear-gradient(135deg,#fffdf6 0%,#e9edf1 100%);border:1px solid #d6b65e;border-radius:10px;padding:11px 13px}.choices{display:flex;gap:16px;flex-wrap:wrap;padding:8px 2px}.choices label{font-weight:500;display:flex;align-items:center;gap:6px}.choices input{width:17px;min-height:17px;accent-color:var(--green)}.span2{grid-column:1/-1}.approval{background:#f1f8ef;border-color:#9bbd79}.approval h3{background:linear-gradient(90deg,#145a39,#7b9a3e)}.actions{display:flex;justify-content:center;gap:14px;margin:22px 0}.btn{border:1px solid var(--green);border-radius:12px;padding:12px 26px;font-weight:800;font-size:16px;cursor:pointer}.btn.clear{background:white;color:var(--green)}.btn.submit{background:linear-gradient(100deg,#075438,#08774c);color:white;min-width:230px}.notice{display:none;margin:12px 0;padding:13px;border-radius:10px;background:#eaf7ed;border:1px solid #9bcaa5;color:#185b34}.foot{text-align:center;color:#748078;font-size:12px;margin-top:18px}
 @media(max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.span2{grid-column:auto}.panel{padding:14px}.brand{align-items:flex-start}.logo{width:82px;height:82px;flex:0 0 82px}.actions{flex-direction:column}.btn{width:100%}}
+/* COASTAL STYLE: bahari, mchanga na upepo wa pwani */
+body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);color:#233b46}
+.hero{background:linear-gradient(112deg,#073b50 0%,#087f91 52%,#d6b875 100%);border-bottom:6px solid #d6b875}
+.hero:after{border-color:#ffffff38;box-shadow:0 0 0 22px #ffffff16,0 0 0 48px #ffffff0d}
+.hero-title h2{background:linear-gradient(100deg,#063e52,#087b8b);border-color:#e4c77e}
+.wrap{position:relative}
+.panel{background:linear-gradient(145deg,#fffefa 0%,#f5f0e4 100%);border:1.5px solid #d6bd83;box-shadow:0 8px 22px #17485a16}
+.panel h3{color:#153b4a;background:linear-gradient(105deg,#d9eef0 0%,#f8f1df 100%);border-color:#c8ad6c;border-left-color:#0a8190;box-shadow:0 4px 12px #17485a18}
+.step{background:linear-gradient(145deg,#fffefa,#e6f1f1);border-color:#c9b47e;color:#244653}
+.step b{color:#087f91}
+.step.active{background:linear-gradient(135deg,#07536b,#07899a);border-color:#e1c37a;color:#fff}
+.step.active b{color:#ffe2a0}
+.field input,.field select,.field textarea{border-color:#c7d7d7;background:#fffefa;color:#233b46}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#07899a;box-shadow:0 0 0 3px #07899a20}
+.choices input{accent-color:#07899a}
+.hint,.panel>p:not(.hint){color:#244653;background:linear-gradient(135deg,#f7f3e8,#e5f0f1);border-color:#d3bd83;border-left-color:#07899a}
+.approval{background:linear-gradient(145deg,#f8f4e8,#e6f0ef);border-color:#c9b47e}
+.approval h3{background:linear-gradient(100deg,#d9eef0,#f8f1df);color:#153b4a}
+.btn{border-color:#087f91}
+.btn.clear{color:#07536b}
+.btn.submit{background:linear-gradient(100deg,#07536b,#07899a);color:white}
+.notice{background:#e5f2ef;border-color:#9cc8c3;color:#145568}
+.foot{color:#55717a}
 </style></head>
 <body>
 <header class="hero"><div class="brand"><div class="logo" aria-label="Nembo rasmi ya TAG"><svg class="tag-inline-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Nembo ya TAG">
