@@ -6076,5 +6076,104 @@ html,body{background:#002d21!important}
 }
 </style>
 
+
+<style id="tag-reference-css-completion-v3">
+/* Missing design tokens from the supplied CSS, mapped to this app's real class names. */
+:root{
+ --gold-primary:#c9a44e;
+ --gold-bright:#f4d98a;
+ --gold-soft:#e7c66e;
+ --emerald-deep:#042416;
+ --emerald-main:#064b36;
+ --emerald-light:#0a6045;
+}
+/* Full-screen emerald patterned dashboard backdrop. */
+body:has(#app-kuu:not([style*="display: none"])){
+ background:#032d21!important;
+}
+#app-kuu{
+ color:#f7f1dc!important;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 18px,rgba(222,190,105,.055) 18px 20px,transparent 20px 38px),
+  repeating-linear-gradient(-45deg,transparent 0 18px,rgba(222,190,105,.045) 18px 20px,transparent 20px 38px),
+  radial-gradient(ellipse at 50% 30%,#0a6045 0%,#06432f 54%,#00291e 100%)!important;
+}
+/* Menu cards: reference image uses icon above text, three cards per row. */
+#app-kuu .menyu.tag-menu-cards{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:10px!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:6px!important;
+ min-width:0!important;min-height:112px!important;padding:10px 5px!important;
+ color:#fff!important;text-align:center!important;text-transform:uppercase!important;
+ font-weight:700!important;letter-spacing:.3px!important;
+ border:2px solid var(--gold-primary)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#07583e 0%,#00442f 65%,#002f23 100%)!important;
+ box-shadow:0 5px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(245,216,125,.25)!important;
+ cursor:pointer!important;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease!important;
+}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:hover,
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:active{
+ transform:translateY(-2px)!important;border-color:var(--gold-bright)!important;
+ box-shadow:0 6px 16px rgba(212,175,55,.35)!important;
+}
+#app-kuu .menyu.tag-menu-cards .tag-menu-icon{
+ display:block!important;width:auto!important;height:auto!important;min-width:0!important;
+ min-height:0!important;flex:0 0 auto!important;margin:0 auto 2px!important;padding:0!important;
+ color:var(--gold-bright)!important;font-size:1.8rem!important;line-height:1.1!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:none!important;
+}
+#app-kuu .menyu.tag-menu-cards .tag-menu-copy{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;width:100%!important;min-width:0!important;flex:0 0 auto!important;
+}
+#app-kuu .menyu.tag-menu-cards .tag-menu-copy strong{
+ color:#fff!important;font-size:clamp(9px,2.7vw,13px)!important;
+ font-weight:800!important;line-height:1.18!important;text-align:center!important;
+ text-transform:uppercase!important;letter-spacing:.2px!important;overflow-wrap:anywhere!important;
+}
+#app-kuu .menyu.tag-menu-cards .tag-menu-copy small,
+#app-kuu .menyu.tag-menu-cards .tag-menu-arrow{display:none!important}
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:before,
+#app-kuu .menyu.tag-menu-cards .kitufe-menyu:after{
+ color:var(--gold-soft)!important;text-shadow:0 1px 4px #0008!important;
+}
+/* Five fixed bottom tabs, matching the supplied reference. */
+#app-kuu .tag-bottom-nav{
+ position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ z-index:10000!important;display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ align-items:center!important;justify-content:space-around!important;
+ padding:8px 4px max(9px,env(safe-area-inset-bottom))!important;
+ background:#042416!important;border-top:2px solid var(--gold-primary)!important;
+ box-shadow:0 -4px 15px rgba(0,0,0,.5)!important;
+}
+#app-kuu .tag-bottom-nav button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;min-width:0!important;
+ padding:2px 1px!important;background:transparent!important;border:0!important;
+ color:#a8c7b8!important;font-size:clamp(9px,2.5vw,11px)!important;
+ font-weight:600!important;white-space:nowrap!important;
+}
+#app-kuu .tag-bottom-nav button span{
+ color:var(--gold-bright)!important;font-size:25px!important;line-height:1.1!important;
+}
+#app-kuu .tag-bottom-nav button.active,
+#app-kuu .tag-bottom-nav button.active span{color:var(--gold-bright)!important}
+@media(max-width:600px){
+ #app-kuu .menyu.tag-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:96px!important;padding:8px 3px!important}
+ #app-kuu .menyu.tag-menu-cards .tag-menu-icon{font-size:1.55rem!important}
+}
+@media(max-width:380px){
+ #app-kuu .menyu.tag-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app-kuu .menyu.tag-menu-cards .kitufe-menyu{min-height:88px!important}
+ #app-kuu .menyu.tag-menu-cards .tag-menu-copy strong{font-size:9px!important}
+}
+</style>
+
 </body>
 </html>
