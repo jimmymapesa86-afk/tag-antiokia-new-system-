@@ -711,3 +711,12 @@ body{
  }
  #app-kuu>header .tag-dashboard-total span{display:none!important}
 }
+
+
+/* REJESHA SCROLL YA DASHBOARD - ruhusu kufikia mafaili yote */
+@media(max-width:700px){
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ #app-kuu{display:block!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;padding:3px 7px 18px!important}
+ #app-kuu nav.menyu.tag-menu-cards{flex:none!important;min-height:0!important;grid-template-rows:none!important;grid-auto-rows:minmax(92px,auto)!important;margin-bottom:18px!important}
+ #app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu{height:auto!important;min-height:92px!important}
+}
