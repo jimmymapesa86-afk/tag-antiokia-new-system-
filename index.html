@@ -6356,17 +6356,14 @@ html,body{
 }
 
 
-/* COAST BACKGROUND: verified Pexels photo from the tropical beach listing */
-html,body{
-  min-height:100%;
-  background-color:#0b6173!important;
-  background-image:url("https://images.pexels.com/photos/5785069/pexels-photo-5785069.jpeg?auto=compress&cs=tinysrgb&w=1800")!important;
-  background-size:cover!important;
-  background-position:center center!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
+/* COAST BACKGROUND: override the more-specific emerald body:has rule */
+body:has(#app-kuu:not([style*="display: none"])){
+ background-color:#0b6173!important;
+ background-image:linear-gradient(rgba(3,25,22,.18),rgba(3,25,22,.18)),url("https://images.pexels.com/photos/33791769/pexels-photo-33791769/free-photo-of-tropical-beach-with-clear-blue-waters-and-palm-trees.jpeg?auto=compress&dpr=1&w=1600")!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;
 }
-#app-kuu{background:transparent!important;}
+html,body{min-height:100%;background-color:#0b6173!important}
+#app-kuu{background:transparent!important}
 </style>
 
 </body>
