@@ -3847,15 +3847,22 @@
     function tagRenderPastorRegistry(){
       if(!tagCanViewChurchMemberRoster())return;
       var search=(document.getElementById('tag-pastor-registry-search')?.value||'').trim().toLowerCase();
-      var searchDigits=search.replace(/\\D/g,'');
+      var searchDigits=search.replace(/[^0-9]/g,'');
       var selfBox=document.getElementById('tag-pastor-self-list');
       var appsBox=document.getElementById('tag-member-applications-list');
       function tagMatchesMember(name,phone){
         var nameText=String(name||'').toLowerCase();
         var phoneText=String(phone||'').toLowerCase();
-        var phoneDigits=phoneText.replace(/\\D/g,'');
+        var phoneDigits=phoneText.replace(/[^0-9]/g,'');
         if(!search)return true;
-        return nameText.includes(search)||phoneText.includes(search)||(searchDigits.length>0&&phoneDigits.includes(searchDigits));
+        if(nameText.includes(search)||phoneText.includes(search))return true;
+        if(searchDigits.length>=7&&phoneDigits.length>=7){
+          // Linganisha namba za Tanzania hata kama moja imeandikwa 07... na nyingine +255...
+          var queryTail=searchDigits.slice(-9);
+          var phoneTail=phoneDigits.slice(-9);
+          return phoneTail===queryTail || phoneDigits.includes(searchDigits) || searchDigits.includes(phoneDigits);
+        }
+        return false;
       }
       var members=(tagMembers||[]).filter(function(m){return tagMatchesMember(m.name,m.phone);});
       if(selfBox)selfBox.innerHTML=members.length?members.map(function(m){
