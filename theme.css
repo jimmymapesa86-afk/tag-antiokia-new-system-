@@ -632,3 +632,12 @@ body{
  #app-kuu .tag-dashboard-total span{display:none!important}
  #app-kuu .tag-dashboard-total{justify-content:center!important;padding:4px!important}
 }
+
+
+/* Ficha kabisa navigation ya chini kwenye Dashboard Kuu */
+#app-kuu .tag-bottom-nav,
+#app-kuu nav.tag-bottom-nav,
+#app-kuu .bottom-nav,
+#app-kuu #tag-bottom-nav{
+  display:none!important;
+}
