@@ -1434,6 +1434,12 @@
 
   <!-- Dashboard restored to its built-in reference styling -->
   <link rel="stylesheet" href="theme.css?v=12">
+
+<style id="tag-report-click-fix">
+/* Hakikisha vitufe vya ripoti vinapokea mguso kwenye simu */
+#tag-report-dashboard-button,.tag-bottom-nav button[onclick*="tagOpenMemberReport"]{position:relative!important;z-index:30!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;}
+#tag-report-dashboard-button *,.tag-bottom-nav button[onclick*="tagOpenMemberReport"] *{pointer-events:none!important;}
+</style>
 </head>
 <body>
 
@@ -3839,16 +3845,19 @@
     window.tagRemoveMemberApplication=tagRemoveMemberApplication;
 
     function tagOpenMemberReport(button){
+      var report = document.getElementById('tag-member-roster-access');
+      if (!report) { alert('Sehemu ya Ripoti ya Washirika haijapatikana kwenye ukurasa huu. Refresh ukurasa.'); return; }
       if (!tagCanViewChurchMemberRoster()){
         alert('Ripoti hii inaruhusiwa kwa Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee.');
         return;
       }
       funguaSehemu('washirika', button);
-      var report = document.getElementById('tag-member-roster-access');
-      if (report){ report.style.display='block'; report.scrollIntoView({behavior:'smooth', block:'start'}); }
+      report.style.display='block';
+      report.scrollIntoView({behavior:'smooth', block:'start'});
       try { tagRenderMembers(); } catch(error) { console.error('Member report render:',error); }
       tagLoadPastorRegistry();
     }
+    window.tagOpenMemberReport = tagOpenMemberReport;
     function tagAgeFromBirthYear(year){
       var y=Number(year); var current=new Date().getFullYear();
       return Number.isInteger(y) && y>=1900 && y<=current ? current-y : '—';
