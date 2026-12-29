@@ -3141,6 +3141,11 @@
       var view = document.getElementById('idara-ndani-view');
       var target = document.getElementById(targetId);
       if (!view || !target) return;
+      var leaderMode = !!(idaraIliyofunguliwa && anaRuhusaYaIdara(idaraIliyofunguliwa));
+      // Fomu za kuandaa taarifa zionekane ndani ya Jiko la Kiongozi pekee.
+      var formIds = ['fomu-usajili-mwanachama','fomu-mahudhurio-idara','fomu-malengo-idara','fomu-matukio-idara','fomu-vikao-idara','fomu-fedha-idara','fomu-miradi-idara','fomu-viongozi-idara'];
+      formIds.forEach(function(id){ var form=document.getElementById(id); if(form) form.style.display=leaderMode?'block':'none'; });
+      view.querySelectorAll('.tag-hint').forEach(function(hint){ hint.style.display=leaderMode?'':'none'; });
       var hero = view.querySelector('.sehemu-ndogo[style*="linear-gradient"]');
       var menu = view.querySelector('.tag-idara-menu-wrap');
       if (hero) hero.style.display = 'none';
@@ -3153,6 +3158,13 @@
       if (targetId === 'sehemu-picha-idara') {
         target = document.getElementById('sehemu-matukio-idara');
         if (target) { target.style.display = 'block'; var photoArea=document.getElementById('sehemu-picha-idara'); if(photoArea) photoArea.style.display='block'; var h = target.querySelector('h3'); if (h) h.textContent = '📸 Kumbukumbu za Picha'; }
+      }
+      // Kwa washirika, onyesha taarifa zilizochapishwa tu; kama hakuna, onyesha ujumbe mfupi wa hali.
+      if (!leaderMode) {
+        if (targetId === 'sehemu-matukio-idara' || targetId === 'sehemu-picha-idara') {
+          var eventsList=document.getElementById('orodha-matukio-idara');
+          if(eventsList && !eventsList.querySelector('.tukio-kadi')) eventsList.innerHTML='<p style="color:#64748b;text-align:center;padding:22px 12px;">Kwa sasa hakuna picha au tukio lililochapishwa.</p>';
+        }
       }
       var old = document.getElementById('tag-idara-subpage-back');
       if (old) old.remove();
