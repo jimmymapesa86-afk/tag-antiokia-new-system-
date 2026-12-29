@@ -625,3 +625,10 @@ body{
  #app-kuu .tag-dashboard-total strong{font-size:20px!important;line-height:1!important}
  #app-kuu .tag-dashboard-total span{font-size:7px!important;line-height:1.05!important}
 }
+
+
+/* Ondoa maandishi ya ziada chini ya jumla ya washirika; acha namba ionekane */
+@media(max-width:700px){
+ #app-kuu .tag-dashboard-total span{display:none!important}
+ #app-kuu .tag-dashboard-total{justify-content:center!important;padding:4px!important}
+}
