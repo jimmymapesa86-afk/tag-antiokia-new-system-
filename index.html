@@ -1837,16 +1837,17 @@
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-ripoti-idara')"><span>▤</span><strong>Ripoti</strong><small>Takwimu za Idara</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-matukio-idara')"><span>▦</span><strong>Matukio</strong><small>Ratiba na shughuli</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-picha-idara')"><span>▧</span><strong>Picha</strong><small>Kumbukumbu za picha</small></button>
-            <button type="button" class="tag-idara-menu-card" onclick="funguaMatangazoIdara()"><span>⚑</span><strong>Matangazo</strong><small>Taarifa za kanisa</small></button>
+            <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-matukio-idara')"><span>📸</span><strong>Picha na Matukio</strong><small>Kumbukumbu zilizochapishwa</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-vikao-idara')"><span>🗒</span><strong>Vikao</strong><small>Ajenda na maazimio</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-fedha-idara')"><span>💰</span><strong>Fedha</strong><small>Mapato na matumizi</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-miradi-idara')"><span>🎯</span><strong>Miradi</strong><small>Bajeti na utekelezaji</small></button>
           </div>
+          <button type="button" id="tag-fungua-dashboard-kiongozi" onclick="funguaDashboardKiongozi()" style="display:none;width:100%;margin-top:14px;padding:15px;border:1px solid #c7a54b;border-radius:13px;background:linear-gradient(135deg,#0b4b3a,#14735a);color:#fff;font-weight:900;font-size:16px;">🍳 JIKO LA KIONGOZI — Ingia kusimamia idara</button>
         </div>
 
         <div id="tag-dashboard-kiongozi" class="sehemu-ndogo" style="display:none;margin:16px 0;padding:18px;border:1px solid #c9dfd3;border-radius:18px;background:linear-gradient(145deg,#f3faf6,#fff);">
           <h3 style="margin:0 0 6px;color:#124b3b;">🧭 Dashboard ya Kiongozi</h3>
-          <p style="margin:0 0 14px;color:#52675d;font-size:14px;">Karibu kwenye kituo cha kusimamia idara. Chagua eneo unalotaka kusimamia; taarifa utakazohifadhi zitaonekana pia kwenye sehemu husika ya idara.</p>
+          <p style="margin:0 0 14px;color:#52675d;font-size:14px;">Hapa ndipo Mwenyekiti na Katibu wanaandaa na kusimamia taarifa za idara. Taarifa zitaonekana kwa washirika baada ya kuhifadhi na kuchapisha.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-usajili-wanachama')">👥<strong>Wanachama</strong><small>Ona, sajili na simamia wanachama</small></button>
             <button type="button" class="tag-idara-menu-card" onclick="funguaSehemuIdara('sehemu-uongozi-idara')">👤<strong>Viongozi</strong><small>Simamia majina na nyadhifa</small></button>
@@ -1859,7 +1860,7 @@
           </div>
           <p style="font-size:12px;color:#64756d;margin:14px 0 0;">Taarifa zinazoingizwa kwenye fomu za kila eneo ndizo zinazoonyeshwa kwenye sehemu husika. Ruhusa za kubadilisha taarifa zinaendelea kufuata nafasi ya kiongozi.</p>
           <button type="button" onclick="rudishaDashboardIdara()" style="margin-top:14px;padding:12px 16px;border:0;border-radius:10px;background:#124b3b;color:white;font-weight:800;">← Rudi Dashboard ya Idara</button>
-          <button type="button" class="tag-idara-menu-card" id="tag-fungua-dashboard-kiongozi" onclick="funguaDashboardKiongozi()" style="grid-column:1/-1;background:linear-gradient(135deg,#0b4b3a,#14735a);color:#fff;border-color:#c7a54b;"><span>🧭</span><strong style="color:#fff;">Dashboard ya Kiongozi</strong><small style="color:#e5f4ec;">Ingia kusimamia taarifa zote za idara</small></button>
+
         </div>
 
         <!-- 1. Viongozi -->
@@ -3107,7 +3108,7 @@
 
     function funguaDashboardKiongozi() {
       if (!idaraIliyofunguliwa || !anaRuhusaYaIdara(idaraIliyofunguliwa)) {
-        alert('Dashboard hii inapatikana kwa viongozi wenye ruhusa ya idara husika.');
+        alert('Jiko hili linapatikana kwa Mwenyekiti na Katibu wa idara husika pekee.');
         return;
       }
       var view=document.getElementById('idara-ndani-view');
@@ -3195,6 +3196,8 @@
       rudishaDashboardIdara();
 
       var ruhusa = anaRuhusaYaIdara(idaraId);
+      var jikoButton = document.getElementById('tag-fungua-dashboard-kiongozi');
+      if (jikoButton) jikoButton.style.display = ruhusa ? 'block' : 'none';
       if (window.somaIdaraWanachamaCountCloud) window.somaIdaraWanachamaCountCloud(idaraId);
       if (window.somaWanachamaIdaraCloud) window.somaWanachamaIdaraCloud(idaraId);
       document.getElementById('box-pakia-logo').style.display = ruhusa ? 'block' : 'none';
@@ -3474,10 +3477,17 @@
       var roleSelect = document.getElementById('mwanachama-cheo');
       if (roleSelect) { Array.from(roleSelect.options).forEach(function(opt){ opt.disabled = !canEdit && opt.value !== 'Mwanachama'; }); if (!canEdit) roleSelect.value = 'Mwanachama'; }
       var heading = document.getElementById('kichwa-orodha-wanachama');
+      var form = document.getElementById('fomu-usajili-mwanachama');
+      if (form) form.style.display = canEdit ? 'block' : 'none';
       if (!list) return;
-      if (!canEdit) { list.style.display = 'none'; if (heading) heading.style.display = 'none'; return; }
-      list.style.display = 'block'; if (heading) heading.style.display = 'block';
+      list.style.display = 'block';
+      if (heading) { heading.style.display = 'block'; heading.innerHTML = '👥 Wanachama wote wa idara — <span id="idadi-orodha-wanachama">'+totalMembersCount+'</span>'; }
       if (!members.length) { list.innerHTML = "<p style='color:#777;text-align:center;padding:12px;'>Bado hakuna mwanachama aliyesajiliwa katika idara hii.</p>"; return; }
+      if (!canEdit) {
+        var publicNames = members.slice().sort(function(a,b){return String(a.jina||'').localeCompare(String(b.jina||''),'sw',{sensitivity:'base'});});
+        list.innerHTML = '<ol style="margin:0;padding:0 0 0 24px;line-height:1.9;">'+publicNames.map(function(m){return '<li style="padding:5px 0;border-bottom:1px solid #e5eee9;">'+escapeMaandishiIdara(m.jina||'Mwanachama')+'</li>';}).join('')+'</ol>';
+        return;
+      }
       var table = document.createElement('table');
       table.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;background:#fff;';
       table.innerHTML = '<thead><tr style="background:#eaf3ef"><th style="border:1px solid #cbd5d1;padding:7px;width:34px">Na.</th><th style="border:1px solid #cbd5d1;padding:7px">Jina kamili</th><th style="border:1px solid #cbd5d1;padding:7px">Cheo</th><th style="border:1px solid #cbd5d1;padding:7px">Simu</th><th style="border:1px solid #cbd5d1;padding:7px;width:54px">Futa</th></tr></thead>';
@@ -3520,6 +3530,7 @@
 
     async function sajiliMwanachamaIdara() {
       if (!idaraIliyofunguliwa) { alert('Tafadhali fungua idara husika kwanza.'); return; }
+      if (!anaRuhusaYaIdara(idaraIliyofunguliwa)) { alert('Usajili wa wanachama unafanywa na Mwenyekiti au Katibu wa idara kupitia Jiko la Kiongozi.'); return; }
       var jina = document.getElementById('mwanachama-jina').value.trim();
       var simu = document.getElementById('mwanachama-simu').value.trim();
       var canEdit = anaRuhusaYaIdara(idaraIliyofunguliwa);
