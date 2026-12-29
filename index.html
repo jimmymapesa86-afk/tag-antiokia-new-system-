@@ -3837,12 +3837,34 @@
     var tagMemberApplications=[];
     async function tagLoadPastorRegistry(){
       if(!tagCanViewChurchMemberRoster()){alert('Huna ruhusa ya kuona taarifa hizi.');return;}
-      var box=document.getElementById('tag-member-applications-list');
-      if(box)box.innerHTML='<p class="tag-hint">Inapakia maombi...</p>';
-      var items=window.tagLoadApplicationsCloud?await window.tagLoadApplicationsCloud():null;
-      if(!Array.isArray(items)){if(box)box.innerHTML='<p class="tag-hint">Imeshindikana kupakia maombi. Kagua mtandao na ruhusa za Firebase.</p>';return;}
-      tagMemberApplications=items;
-      tagRenderPastorRegistry();
+      var selfBox=document.getElementById('tag-pastor-self-list');
+      var appsBox=document.getElementById('tag-member-applications-list');
+      if(selfBox)selfBox.innerHTML='<p class="tag-hint">Inapakia usajili wa washirika...</p>';
+      if(appsBox)appsBox.innerHTML='<p class="tag-hint">Inapakia maombi...</p>';
+      try{
+        // Pakia upya makusanyo yote mawili moja kwa moja; usitegemee listener pekee.
+        var results=await Promise.all([
+          window.tagLoadMembersCloud?window.tagLoadMembersCloud():Promise.resolve(null),
+          window.tagLoadApplicationsCloud?window.tagLoadApplicationsCloud():Promise.resolve(null)
+        ]);
+        if(!Array.isArray(results[0])){
+          if(selfBox)selfBox.innerHTML='<p class="tag-hint">Imeshindikana kusoma washirika kutoka Cloud. Angalia ruhusa za Firestore na mtandao.</p>';
+        }else{
+          tagMembers=results[0];
+        }
+        if(!Array.isArray(results[1])){
+          if(appsBox)appsBox.innerHTML='<p class="tag-hint">Imeshindikana kusoma maombi kutoka Cloud. Angalia ruhusa za Firestore na mtandao.</p>';
+        }else{
+          tagMemberApplications=results[1];
+        }
+        tagRenderMembers();
+        tagRenderPastorRegistry();
+      }catch(error){
+        console.error('Kupakia rejista ya washirika:',error);
+        var message=error&&error.message?error.message:'Hitilafu isiyojulikana';
+        if(selfBox)selfBox.innerHTML='<p class="tag-hint">Hitilafu ya kupakia washirika: '+tagEsc(message)+'</p>';
+        if(appsBox)appsBox.innerHTML='<p class="tag-hint">Hitilafu ya kupakia maombi: '+tagEsc(message)+'</p>';
+      }
     }
     function tagRenderPastorRegistry(){
       if(!tagCanViewChurchMemberRoster())return;
@@ -4853,6 +4875,8 @@
     onSnapshot(collection(db, "washirika"), (snap) => {
       const list=[]; snap.forEach(d=>{const x=d.data();x.id=d.id;list.push(x);});
       if(window.tagReceiveMembers) window.tagReceiveMembers(list);
+      // Sasisha pia eneo la utafutaji wa mshirika kama limefunguliwa.
+      if(typeof window.tagRenderPastorRegistry==='function') window.tagRenderPastorRegistry();
       var status=document.getElementById('tag-member-status');
       if(status && status.textContent.indexOf('Dashboard inasasisha')!==-1){
         status.textContent='Usajili umefanikiwa. Dashboard sasa inaonyesha washirika '+list.length+'.';
@@ -4876,6 +4900,13 @@
       }
     };
 
+    // Soma usajili wa kawaida moja kwa moja wakati wa kufungua/kusasisha rejista.
+    window.tagLoadMembersCloud = async function(){
+      try{
+        const snap=await getDocs(collection(db,"washirika"));
+        return snap.docs.map(d=>({...d.data(),id:d.id}));
+      }catch(e){console.error('Load church members:',e);return null;}
+    };
     window.tagLoadApplicationsCloud = async function(){
       try{
         const snap=await getDocs(collection(db,"maombi_ushirika"));
