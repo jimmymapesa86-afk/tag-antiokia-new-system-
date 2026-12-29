@@ -35,6 +35,25 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
 .btn.submit{background:linear-gradient(100deg,#07536b,#07899a);color:white}
 .notice{background:#e5f2ef;border-color:#9cc8c3;color:#145568}
 .foot{color:#55717a}
+
+/* MWONEKANO WA KUJAZA: alama, hali ya kujaza na mapambo ya pwani */
+.field:not(:has(.choices)){position:relative}
+.field .control-wrap{position:relative;display:flex;align-items:center}
+.field .control-wrap .field-icon{width:28px;min-width:28px;margin-right:7px;text-align:center;color:#087f9b;font-size:19px;line-height:1}
+.field .control-wrap input,.field .control-wrap select,.field .control-wrap textarea{flex:1;min-width:0;padding-right:42px;transition:border-color .18s,box-shadow .18s,background .18s}
+.field .control-wrap .field-state{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:900;color:#15945b;pointer-events:none;display:none}
+.field .control-wrap.is-valid .field-state{display:block}
+.field .control-wrap.is-valid input,.field .control-wrap.is-valid select,.field .control-wrap.is-valid textarea{border:1.6px solid #35a66c;background:#f0fff6}
+.field .control-wrap.is-focused input,.field .control-wrap.is-focused select,.field .control-wrap.is-focused textarea{border:2px solid #078bc4;background:#f2fbff;box-shadow:0 0 0 4px #078bc420}
+.field .control-wrap input::placeholder,.field .control-wrap textarea::placeholder{color:#87949a}
+.field .control-wrap select{appearance:auto}
+.form-coastline{height:30px;position:relative;overflow:hidden;margin:18px -20px -20px;border-radius:0 0 17px 17px;background:linear-gradient(180deg,#fff8e8,#f1dfb8)}
+.form-coastline:before,.form-coastline:after{content:"";position:absolute;left:-5%;width:110%;height:38px;border-radius:50% 50% 0 0}
+.form-coastline:before{top:4px;background:#0b91b2;transform:rotate(-1.5deg)}
+.form-coastline:after{top:13px;background:#d9f2f2;transform:rotate(1deg);opacity:.9}
+.panel{overflow:hidden}
+@media(max-width:700px){.field .control-wrap .field-icon{width:24px;min-width:24px;margin-right:5px;font-size:17px}.form-coastline{margin-left:-14px;margin-right:-14px;margin-bottom:-14px}}
+
 </style></head>
 <body>
 <header class="hero"><div class="brand"><div class="logo" aria-label="Nembo rasmi ya TAG"><svg class="tag-inline-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Nembo ya TAG">
@@ -107,4 +126,28 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
 <div class="actions"><button class="btn clear" type="reset">✕ Futa Fomu</button><button class="btn submit" type="submit">➤ Tuma Maombi (Jaribio)</button></div>
 </form><p class="foot">TAG Antiokia Christian Centre • Fomu ya majaribio ya mwonekano. Haijaunganishwa na hifadhidata.</p>
 </main><script>document.getElementById('memberForm').addEventListener('submit',function(e){e.preventDefault();if(this.reportValidity()){document.getElementById('notice').style.display='block';document.getElementById('notice').scrollIntoView({behavior:'smooth',block:'center'});}});</script>
+
+<script>
+(function(){
+ const icons=[['jina','👤'],['jinsia','⚥'],['tarehe','▦'],['simu','☎'],['mkoa','📍'],['wilaya','⌖'],['eneo','⌖'],['hali ya ndoa','♡'],['kazi','▣'],['kanisa','▤'],['ubatizo','♧'],['ibada','⌂'],['mwenzi','♡'],['watoto','♧'],['mtu wa karibu','☏'],['namba ya simu','☎'],['idara','✧'],['vipawa','✦'],['huduma','✧'],['mchungaji','♙'],['maoni','✎'],['hali ya maombi','✓'],['saini','✍']];
+ function iconFor(label){const t=(label||'').toLowerCase();for(const pair of icons){if(t.includes(pair[0]))return pair[1]}return '•'}
+ document.querySelectorAll('.field').forEach(function(field){
+   const label=field.querySelector('label');const control=field.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');
+   if(!label||!control)return;
+   const wrap=document.createElement('div');wrap.className='control-wrap';
+   control.parentNode.insertBefore(wrap,control);wrap.appendChild(control);
+   const ico=document.createElement('span');ico.className='field-icon';ico.setAttribute('aria-hidden','true');ico.textContent=iconFor(label.textContent);wrap.insertBefore(ico,control);
+   const state=document.createElement('span');state.className='field-state';state.textContent='✓';wrap.appendChild(state);
+   function refresh(){
+     const value=control.value.trim();
+     wrap.classList.toggle('is-valid',value!==''&&control.checkValidity());
+   }
+   control.addEventListener('input',refresh);control.addEventListener('change',refresh);
+   control.addEventListener('focus',()=>wrap.classList.add('is-focused'));
+   control.addEventListener('blur',()=>wrap.classList.remove('is-focused'));
+   refresh();
+ });
+ document.querySelectorAll('.panel').forEach(function(panel){const wave=document.createElement('div');wave.className='form-coastline';wave.setAttribute('aria-hidden','true');panel.appendChild(wave)});
+})();
+</script>
 </body></html>
