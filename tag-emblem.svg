@@ -17,6 +17,8 @@
 <text x="300" y="292" font-size="25">ASSEMBLIES OF GOD</text>
 <text x="300" y="420" font-family="Georgia,serif" font-size="126" letter-spacing="-7">TAG</text>
 </g>
+<!-- Visible lower arm of the cross, extending below the shield -->
+<path d="M282 518 L348 518 L348 596 L282 596 Z" fill="#ed171f" stroke="#050505" stroke-width="11" stroke-linejoin="round"/>
 <!-- Flame -->
 <path d="M300 430 C278 461 267 481 279 501 C289 519 316 518 328 499 C342 478 322 455 300 430Z" fill="#ed1c24" stroke="#fff" stroke-width="7"/>
 <path d="M300 465 C288 481 289 494 300 499 C313 491 311 480 300 465Z" fill="#fff"/>
