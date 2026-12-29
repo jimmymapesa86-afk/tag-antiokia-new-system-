@@ -3886,12 +3886,12 @@
         }
         return false;
       }
-      var members=(tagMembers||[]).filter(function(m){return tagMatchesMember(m.name,m.phone);});
+      var members=(tagMembers||[]).filter(function(m){return tagMatchesMember(m.name,m.phone);}).sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),'sw',{sensitivity:'base'});});
       if(selfBox)selfBox.innerHTML=members.length?members.map(function(m){
         var fields=[['Jina kamili',m.name],['Namba ya simu',m.phone],['Jinsia',m.genderCode||m.group],['Mwaka wa kuzaliwa',m.birthYear],['Kundi',m.memberType==='child'?'Mtoto':'Mtu mzima'],['Tarehe ya usajili',m.joined],['Aina ya usajili',m.registrationType||'Usajili wa kawaida']];
         return '<details class="tag-application-card"><summary><strong>'+tagEsc(m.name||'Mshirika')+'</strong> — '+tagEsc(m.phone||'Hakuna simu')+'</summary><div class="tag-application-full-form-content">'+fields.map(function(f){return '<div class="tag-application-detail-row"><strong>'+tagEsc(f[0])+'</strong><span>'+tagEsc(f[1]===undefined||f[1]===null||f[1]===''?'—':f[1])+'</span></div>';}).join('')+'</div></details>';
       }).join(''):'<p class="tag-hint">Hakuna waliosajiliwa wanaolingana na utafutaji.</p>';
-      var apps=(tagMemberApplications||[]).filter(function(app){var p=app.taarifa&&app.taarifa['1. Taarifa Binafsi']||{};return tagMatchesMember(app.jina||p['Jina kamili'],app.simu||p['Namba ya simu']);});
+      var apps=(tagMemberApplications||[]).filter(function(app){var p=app.taarifa&&app.taarifa['1. Taarifa Binafsi']||{};return tagMatchesMember(app.jina||p['Jina kamili'],app.simu||p['Namba ya simu']);}).sort(function(a,b){var ap=a.taarifa&&a.taarifa['1. Taarifa Binafsi']||{};var bp=b.taarifa&&b.taarifa['1. Taarifa Binafsi']||{};return String(a.jina||ap['Jina kamili']||'').localeCompare(String(b.jina||bp['Jina kamili']||''),'sw',{sensitivity:'base'});});
       if(appsBox)appsBox.innerHTML=apps.length?apps.map(function(app){
         var personal=app.taarifa&&app.taarifa['1. Taarifa Binafsi']||{};
         var fullForm=Object.keys(app.taarifa||{}).map(function(sectionName){
