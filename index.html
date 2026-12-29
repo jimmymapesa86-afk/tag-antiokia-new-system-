@@ -4069,6 +4069,21 @@
       if(!tagPlans.length){box.innerHTML='<p class="tag-hint">Bado hakuna mipango iliyohifadhiwa.</p>';return;}
       box.innerHTML=tagPlans.slice().sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);}).map(function(p){var n=Math.max(0,Math.min(100,Number(p.progress)||0));return '<div class="tag-plan-item"><strong>'+tagEsc(p.title)+'</strong><div class="tag-hint">'+tagEsc(p.department)+' • '+tagEsc(p.period||'Muda haujawekwa')+'</div><div class="tag-progress"><span style="width:'+n+'%"></span></div><strong>'+n+'% imetekelezwa</strong><p class="tag-hint">'+tagEsc(p.notes||'')+'</p></div>';}).join('');
     }
+    // Hakikisha utafutaji unapatikana kwa HTML inline handlers na unasasisha matokeo kila herufi.
+    window.tagRenderPastorRegistry=tagRenderPastorRegistry;
+    window.tagLoadPastorRegistry=tagLoadPastorRegistry;
+    (function(){
+      function bindMemberSearch(){
+        var input=document.getElementById('tag-pastor-registry-search');
+        if(!input || input.dataset.tagSearchBound==='yes')return;
+        input.dataset.tagSearchBound='yes';
+        input.addEventListener('input',function(){window.tagRenderPastorRegistry();});
+        input.addEventListener('search',function(){window.tagRenderPastorRegistry();});
+        window.tagRenderPastorRegistry();
+      }
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindMemberSearch,{once:true});
+      else bindMemberSearch();
+    })();
     window.tagReceiveMembers=function(list){tagMembers=list||[];tagRenderMembers();if(typeof onyeshaWashirikaZone==='function' && shemasiIliyofunguliwa) onyeshaWashirikaZone();};
     window.tagReceivePlans=function(list){tagPlans=list||[];tagRenderPlans();};
   </script>
