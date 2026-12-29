@@ -3750,10 +3750,9 @@
     var tagMembers = [], tagPlans = [];
     function tagCanViewChurchMemberRoster(){
       if (niMtaalamuWaMfumo()) return true;
-      if (!niKiongozi) return false;
       var role = tagNormalizeRole(window.mtumiajiCheoSasa);
       var dept = tagNormalizeRole(jukumuMtumiaji);
-      var allowed = ['mchungaji kiongozi', 'katibu wa kanisa', 'katibu msaidizi wa kanisa', 'katibu msaidizi'];
+      var allowed = ['mchungaji kiongozi', 'katibu wa kanisa', 'katibu msaidizi wa kanisa', 'katibu msaidizi', 'mtaalamu wa mfumo', 'mtaalamu'];
       return allowed.indexOf(role) !== -1 || allowed.indexOf(dept) !== -1;
     }
 
@@ -3840,7 +3839,7 @@
       funguaSehemu('washirika', button);
       var report = document.getElementById('tag-member-roster-access');
       if (report){ report.style.display='block'; report.scrollIntoView({behavior:'smooth', block:'start'}); }
-      tagRenderMembers();
+      try { tagRenderMembers(); } catch(error) { console.error('Member report render:',error); }
       tagLoadPastorRegistry();
     }
     function tagAgeFromBirthYear(year){
