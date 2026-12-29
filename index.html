@@ -4138,7 +4138,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, getDocFromServer, setDoc, onSnapshot, collection, addDoc, deleteDoc, runTransaction, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocFromServer, setDoc, onSnapshot, collection, addDoc, deleteDoc, runTransaction, query, where, getDocs, getDocsFromServer } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // Firebase project rasmi ya TAG ANTIOKIA BOMBA 2 (iliyotolewa na mmiliki).
     const firebaseConfig = {
@@ -4872,8 +4872,13 @@
     };
 
     // Washirika na mipango: live sync kwa vifaa vyote vinavyoruhusiwa
-    onSnapshot(collection(db, "washirika"), (snap) => {
+    onSnapshot(collection(db, "washirika"), { includeMetadataChanges: true }, (snap) => {
       const list=[]; snap.forEach(d=>{const x=d.data();x.id=d.id;list.push(x);});
+      // Usibadilishe hesabu kwa snapshot tupu ya cache kabla server haijathibitisha hali halisi.
+      if(snap.metadata.fromCache && list.length===0){
+        console.info('Washirika: snapshot tupu ya cache imepuuzwa; inasubiri uthibitisho wa server.');
+        return;
+      }
       if(window.tagReceiveMembers) window.tagReceiveMembers(list);
       // Sasisha pia eneo la utafutaji wa mshirika kama limefunguliwa.
       if(typeof window.tagRenderPastorRegistry==='function') window.tagRenderPastorRegistry();
@@ -4881,7 +4886,7 @@
       if(status && status.textContent.indexOf('Dashboard inasasisha')!==-1){
         status.textContent='Usajili umefanikiwa. Dashboard sasa inaonyesha washirika '+list.length+'.';
       }
-      console.info('Washirika Cloud sync: '+list.length+' records');
+      console.info('Washirika Cloud sync: '+list.length+' records; fromCache='+snap.metadata.fromCache);
     }, (err)=>{
       console.error('Washirika listener:',err);
       var msg='Imeshindikana kusoma washirika kutoka Cloud ('+(err.code||'error')+'): '+(err.message||'Kagua ruhusa za Firestore.');
@@ -4903,7 +4908,7 @@
     // Soma usajili wa kawaida moja kwa moja wakati wa kufungua/kusasisha rejista.
     window.tagLoadMembersCloud = async function(){
       try{
-        const snap=await getDocs(collection(db,"washirika"));
+        const snap=await getDocsFromServer(collection(db,"washirika"));
         return snap.docs.map(d=>({...d.data(),id:d.id}));
       }catch(e){console.error('Load church members:',e);return null;}
     };
