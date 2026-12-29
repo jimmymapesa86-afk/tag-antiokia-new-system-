@@ -4762,6 +4762,45 @@
       try { await addDoc(collection(db,"washirika"), JSON.parse(JSON.stringify(member))); return true; }
       catch(e){ console.error('Member save:',e); return false; }
     };
+
+    window.tagLoadApplicationsCloud = async function(){
+      try{
+        const snap=await getDocs(collection(db,"maombi_ushirika"));
+        return snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.createdAtClient||'').localeCompare(String(a.createdAtClient||'')));
+      }catch(e){console.error('Load membership applications:',e);return null;}
+    };
+    window.tagApproveApplicationCloud = async function(applicationId, application){
+      try{
+        const requestRef=doc(db,"maombi_ushirika",applicationId);
+        const memberRef=doc(collection(db,"washirika"));
+        const sections=application.taarifa||{};
+        const personal=sections['1. Taarifa Binafsi']||{};
+        const yearMatch=String(personal['Tarehe ya kuzaliwa']||'').match(/(19|20)\d{2}/);
+        const birthYear=yearMatch?Number(yearMatch[0]):null;
+        const gender=personal['Jinsia']==='Mwanamke'?'Mwanamke':'Mwanaume';
+        const age=birthYear?new Date().getFullYear()-birthYear:null;
+        const group=age!==null&&age<18?(gender==='Mwanaume'?'Mtoto wa kiume':'Mtoto wa kike'):gender;
+        await runTransaction(db,async tx=>{
+          const requestSnap=await tx.get(requestRef);
+          if(!requestSnap.exists())throw new Error('Ombi halipo tena.');
+          tx.set(memberRef,{
+            name:application.jina||personal['Jina kamili']||'',
+            phone:application.simu||personal['Namba ya simu']||'',
+            group:group,genderCode:gender==='Mwanaume'?'ME':'KE',
+            birthYear:birthYear,memberType:age!==null&&age<18?'child':'adult',
+            registrationType:'application',applicationId:applicationId,
+            applicationData:application.taarifa||{},joined:new Date().toISOString().slice(0,10),createdAt:Date.now()
+          });
+          tx.delete(requestRef);
+        });
+        return true;
+      }catch(e){console.error('Approve membership application:',e);return false;}
+    };
+    window.tagRemoveApplicationCloud = async function(applicationId){
+      try{await deleteDoc(doc(db,"maombi_ushirika",applicationId));return true;}
+      catch(e){console.error('Remove membership application:',e);return false;}
+    };
+
     window.tagDeleteMemberCloud = async function(memberId){
       try { await deleteDoc(doc(db,"washirika",memberId)); return true; }
       catch(e){ console.error('Member delete:',e); return false; }
