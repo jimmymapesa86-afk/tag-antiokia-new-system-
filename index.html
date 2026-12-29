@@ -6472,9 +6472,29 @@ html,body{min-height:100%;background-color:#0b6173!important}
         ev.stopImmediatePropagation();
         if(typeof window.tagOpenMemberReport==='function'){
           window.tagOpenMemberReport(btn);
-        }else{
-          alert('Kitufe kimefikiwa lakini mfumo wa ripoti haujapakia. Tafadhali funga ukurasa na uufungue upya.');
+          return;
         }
+        // Fallback ya moja kwa moja endapo script kuu ya ripoti haijatangaza function.
+        var app=document.getElementById('app-kuu');
+        var section=document.getElementById('washirika');
+        var report=document.getElementById('tag-member-roster-access');
+        var locked=document.getElementById('tag-member-roster-locked');
+        var expert=typeof window.niMtaalamuWaMfumo==='function' && window.niMtaalamuWaMfumo();
+        var role=String(window.mtumiajiCheoSasa||'').toLowerCase();
+        var dept=String(window.jukumuMtumiaji||'').toLowerCase();
+        var allowed=expert || /mchungaji kiongozi|katibu wa kanisa|katibu msaidizi|mtaalamu wa mfumo|mtaalamu/.test(role+' '+dept);
+        if(!app||!section||!report){alert('Sehemu ya Ripoti haijapatikana.');return;}
+        if(!allowed){alert('Huna ruhusa ya kufungua Ripoti ya Washirika.');return;}
+        app.classList.add('page-focus');
+        document.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
+        document.querySelectorAll('.kitufe-menyu').forEach(function(el){el.classList.remove('active');});
+        section.classList.add('active');
+        btn.classList.add('active');
+        report.style.display='block';
+        if(locked)locked.style.display='none';
+        report.scrollIntoView({behavior:'smooth',block:'start'});
+        if(typeof window.tagRenderMembers==='function')window.tagRenderMembers();
+        if(typeof window.tagLoadPastorRegistry==='function')window.tagLoadPastorRegistry();
       },true);
     });
   }
