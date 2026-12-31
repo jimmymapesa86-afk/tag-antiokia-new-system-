@@ -54,6 +54,37 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply official TAG launcher icon
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+
+          source = Image.open("android-wrapper/www/tag-emblem.webp").convert("RGBA")
+          canvas = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
+          fitted = ImageOps.contain(source, (440, 440), Image.Resampling.LANCZOS)
+          x = (512 - fitted.width) // 2
+          y = (512 - fitted.height) // 2
+          canvas.alpha_composite(fitted, (x, y))
+
+          res = Path("android-wrapper/android/app/src/main/res")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, size in sizes.items():
+              target = res / folder
+              target.mkdir(parents=True, exist_ok=True)
+              icon = canvas.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(target / "ic_launcher.png", optimize=True)
+              icon.save(target / "ic_launcher_round.png", optimize=True)
+              icon.save(target / "ic_launcher_foreground.png", optimize=True)
+          PY
+
       - name: Build Android APK
         working-directory: android-wrapper/android
         run: |
@@ -71,10 +102,10 @@ jobs:
       - name: Publish APK release for WhatsApp sharing
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: tag-antiokia-android-v1.0.0
-          name: TAG Antiokia Android App v1.0.0
+          tag_name: tag-antiokia-android-v1.0.1
+          name: TAG Antiokia Android App v1.0.1
           body: |
-            APK ya TAG Antiokia Christian Centre.
+            APK ya TAG Antiokia Christian Centre yenye nembo rasmi ya TAG.
             Pakua faili la APK na lisambaze kwa watumiaji wa Android kupitia WhatsApp.
           files: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
