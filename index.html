@@ -1969,6 +1969,65 @@
       #ukurasa-nje .tag-home-actions{padding:0 4px 8px}
     }
   </style>
+
+<style id="tag-home-clean-layout-v5">
+/* Marekebisho ya mwisho: kadi fupi, picha ya mazingira na kitufe kisicho na fremu nyingi */
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-church{
+ display:grid!important;grid-template-columns:38% 62%!important;min-height:145px!important;
+ margin:0 0 18px!important;border:1px solid rgba(244,223,160,.78)!important;
+ border-radius:18px!important;overflow:hidden!important;background:#063323!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.16)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-church-photo{
+ display:block!important;min-height:145px!important;height:100%!important;
+ background:linear-gradient(0deg,rgba(2,30,22,.12),rgba(2,30,22,.04)),url('coastal-decoration.webp') center/cover no-repeat,#0c5138!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
+ left:8px!important;bottom:8px!important;padding:5px 8px!important;font-size:8px!important;letter-spacing:.7px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-church-copy{
+ padding:15px 14px!important;gap:3px!important;justify-content:center!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-church-copy .tag-home-kicker{
+ font-size:9px!important;letter-spacing:1.1px!important;margin:0 0 4px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-church h2{
+ font-size:clamp(17px,4.2vw,22px)!important;line-height:1.13!important;margin:0 0 5px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-church p{
+ font-size:11px!important;line-height:1.45!important;margin:0!important;color:#e5eee8!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-actions{
+ display:block!important;width:100%!important;max-width:none!important;
+ margin:12px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-action,
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-action-login{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-action-login .kitufe-mfumo{
+ display:flex!important;width:100%!important;min-height:58px!important;margin:0!important;
+ padding:14px 18px!important;border:1px solid #f4dfa0!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8e7b0,#d7b85f 55%,#f8e7b0)!important;
+ color:#103f30!important;font-size:clamp(15px,3.8vw,18px)!important;
+ box-shadow:0 7px 18px rgba(0,0,0,.18)!important;
+}
+@media(max-width:600px){
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-church{
+  grid-template-columns:1fr!important;min-height:0!important;margin-bottom:17px!important;
+ }
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-church-photo{
+  min-height:118px!important;height:118px!important;background-position:center 55%!important;
+ }
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-church-copy{padding:13px 15px 15px!important}
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-church h2{font-size:20px!important}
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-church p{font-size:12px!important}
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-actions{margin-top:10px!important}
+}
+</style>
 </head>
 <body>
 
@@ -1992,7 +2051,7 @@
         </div>
       </div>
       <section class="tag-home-church" aria-label="Karibu katika familia ya TAG Antiokia">
-        <div class="tag-home-church-photo" role="img" aria-label="Mandhari ya kanisa"><span class="tag-home-photo-label">MAHALI PA IBADA</span></div>
+        <div class="tag-home-church-photo" role="img" aria-label="Mandhari ya kanisa"><span class="tag-home-photo-label">MANDHARI YA ASILI</span></div>
         <div class="tag-home-church-copy"><span class="tag-home-kicker">FAMILIA YA IMANI</span><h2>Karibu katika Familia ya TAG Antiokia</h2><p>Tunamwabudu Mungu pamoja, tunajengana katika upendo na kutumikia jamii yetu.</p></div>
       </section>
       <div class="tag-home-actions" aria-label="Chagua huduma unayotaka">
