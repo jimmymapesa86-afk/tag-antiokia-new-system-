@@ -61,7 +61,7 @@ jobs:
           node --input-type=module <<'EOF'
           import sharp from 'sharp';
           import fs from 'node:fs/promises';
-          const source = '../app-icon.svg';
+          const source = '../tag-emblem.svg';
           const root = 'android/app/src/main/res';
           const sizes = { mdpi:48, hdpi:72, xhdpi:96, xxhdpi:144, xxxhdpi:192 };
           for (const [density, size] of Object.entries(sizes)) {
@@ -101,8 +101,8 @@ jobs:
       - name: Publish APK release for WhatsApp sharing
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: tag-antiokia-android-v1.0.2
-          name: TAG Antiokia Android App v1.0.2
+          tag_name: tag-antiokia-android-v1.0.3
+          name: TAG Antiokia Android App v1.0.3
           body: |
             APK ya TAG Antiokia Christian Centre yenye nembo rasmi ya TAG iliyowekwa katikati na nafasi salama ya launcher.
             Pakua faili la APK na lisambaze kwa watumiaji wa Android kupitia WhatsApp.
