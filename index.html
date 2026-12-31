@@ -2131,6 +2131,22 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-verse .tag-home-verse-text{
  body:not(.tag-authenticated) #ukurasa-nje .tag-home-verse .tag-home-verse-text{font-size:16px!important;line-height:1.55!important}
 }
 </style>
+
+<style id="tag-home-verse-lines-v8">
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-verse .tag-home-verse-text{
+ display:flex!important;flex-direction:column!important;gap:5px!important;
+ margin:0!important;text-align:left!important;
+ font-size:clamp(16px,4vw,20px)!important;line-height:1.45!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-verse .tag-home-verse-text span{
+ display:block!important;margin:0!important;
+}
+@media(max-width:600px){
+ body:not(.tag-authenticated) #ukurasa-nje .tag-home-verse .tag-home-verse-text{
+  gap:4px!important;font-size:16px!important;line-height:1.5!important;
+ }
+}
+</style>
 </head>
 <body>
 
@@ -2148,7 +2164,7 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-verse .tag-home-verse-text{
           <span class="tag-home-kicker">KAULI YA FAMILIA YA ANTIOKIA</span>
           <h2>Sisi wana Antiokia tunasema</h2>
           <div class="tag-home-verse-ref">Zaburi 89:13</div>
-          <p class="tag-home-verse-text">“Mkono wako una nguvu; mkono wako una uwezo; mkono wako wa kuume umetukuka.”</p>
+          <p class="tag-home-verse-text"><span>Mkono wako una nguvu;</span><span>Mkono wako una uwezo;</span><span>Mkono wako wa kuume umetukuka.</span></p>
         </div>
       </section>
       <div class="fremu-picha">
