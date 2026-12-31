@@ -7779,5 +7779,83 @@ body:has(#app-kuu:not([style*="display: none"])){background:radial-gradient(elli
 #app-kuu .tag-bottom-nav button.active,#app-kuu .tag-bottom-nav button.active span{color:#fff!important}
 @media(max-width:600px){#app-kuu{padding:10px 12px 100px!important}#app-kuu .juu-bar.tag-admin-top{padding:10px!important;border-radius:15px!important}#app-kuu .vitufe-juu{width:100%!important;justify-content:flex-end!important}#app-kuu .vitufe-juu button{font-size:11px!important;padding:7px 9px!important}#app-kuu>header{padding:22px 12px 15px!important;border-radius:22px!important}#app-kuu>header .nembo-header{width:70px!important;height:70px!important}#app-kuu>header .tag-dashboard-members{margin-top:14px!important;padding:9px!important}#app-kuu>header .tag-dashboard-breakdown{gap:6px!important}#app-kuu>header .tag-dashboard-breakdown-item{height:74px!important;min-height:74px!important;padding:7px 3px!important}#app-kuu nav.menyu.tag-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}#app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu{min-height:116px!important;height:116px!important;padding:9px 4px!important;border-radius:17px!important;gap:9px!important}#app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu .tag-menu-icon{width:44px!important;height:44px!important;min-width:44px!important;flex-basis:44px!important;border-radius:14px!important;font-size:22px!important}#app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu .tag-menu-copy strong{font-size:clamp(9px,2.35vw,12px)!important}}
 @media(min-width:900px){#app-kuu nav.menyu.tag-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-</style>\n</body>
+</style>\n
+<style id="tag-welcome-reference-layout-v5">
+/* Welcome page: composition based on the supplied TAG reference */
+body:not(.tag-authenticated) #ukurasa-nje{
+  min-height:100svh!important;box-sizing:border-box!important;
+  padding:14px 16px 24px!important;
+  background:radial-gradient(ellipse at 50% 4%,rgba(224,195,116,.12),transparent 35%),linear-gradient(155deg,#062e24 0%,#064632 58%,#03291f 100%)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .nje-kontena{
+  width:100%!important;max-width:520px!important;margin:0 auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:12px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .juu-nembo{
+  width:100%!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;text-align:center!important;
+  gap:8px!important;margin:0!important;padding:4px 0 12px!important;
+  border-bottom:1px solid rgba(222,194,133,.45)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .nembo-duara{
+  width:112px!important;height:112px!important;flex:0 0 112px!important;
+  object-fit:contain!important;border:3px solid #e2c77f!important;
+  border-radius:50%!important;background:#fff!important;padding:4px!important;
+  box-shadow:0 0 22px rgba(225,196,117,.25)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .juu-nembo span{
+  color:#fff!important;font-size:clamp(13px,3.6vw,17px)!important;
+  font-weight:800!important;letter-spacing:.02em!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .karibu-lebo{display:none!important}
+body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
+  width:100%!important;margin:3px 0 0!important;padding:0!important;
+  color:#fffdf4!important;text-align:center!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(25px,6.5vw,37px)!important;line-height:1.12!important;
+  letter-spacing:.015em!important;text-shadow:0 3px 12px rgba(0,0,0,.2)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-picha{
+  width:100%!important;max-width:100%!important;margin:2px 0 0!important;
+  aspect-ratio:4/5!important;max-height:520px!important;overflow:hidden!important;
+  position:relative!important;border:2px solid #e0c47c!important;
+  border-radius:24px!important;background:#092f25!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.25)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-picha img{
+  width:100%!important;height:100%!important;display:block!important;
+  object-fit:cover!important;object-position:center 35%!important;filter:none!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-maelezo{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  padding:46px 14px 14px!important;
+  background:linear-gradient(to top,rgba(2,30,23,.97),rgba(2,30,23,.55) 65%,transparent)!important;
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-maelezo strong{
+  color:#f4dfa5!important;font-size:clamp(12px,3.3vw,16px)!important;line-height:1.3!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-maelezo span{
+  color:#fff!important;font-size:clamp(11px,3vw,14px)!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-actions{
+  display:block!important;width:100%!important;margin:2px 0 0!important;
+  padding:0!important;border:0!important;background:transparent!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-action{
+  display:block!important;width:100%!important;margin:0!important;padding:0!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-action .kitufe-mfumo{
+  width:100%!important;min-height:58px!important;padding:13px 18px!important;
+  border:2px solid #f2dc9b!important;border-radius:999px!important;
+  background:linear-gradient(110deg,#f9e9b7,#d8b95e)!important;
+  color:#103d2e!important;font-size:clamp(14px,3.8vw,18px)!important;
+  font-weight:900!important;box-shadow:0 6px 18px rgba(0,0,0,.2)!important;
+}
+@media(min-width:700px){
+ body:not(.tag-authenticated) #ukurasa-nje .fremu-picha{max-width:440px!important}
+}
+</style>
+</body>
 </html>
