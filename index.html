@@ -3206,28 +3206,22 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       target.insertBefore(back,target.firstChild);
       if(sehemuId==='idara')fungaIdaraMoja();
       if(sehemuId==='shemasi')fungaShemasiMoja();
-      // Hakikisha ukurasa mpya unaanzia juu mara tu baada ya kubadilisha dashboard.
-      window.scrollTo(0,0);
-      document.documentElement.scrollTop=0;
-      document.body.scrollTop=0;
-      requestAnimationFrame(function(){
-        window.scrollTo({top:0,left:0,behavior:'auto'});
-        document.documentElement.scrollTop=0;
-        document.body.scrollTop=0;
-      });
-      setTimeout(function(){window.scrollTo(0,0);},120);
-      if(sehemuId==='fomu-ushirika'){
-        var bringFormToTop=function(){
-          target.scrollIntoView({block:'start',behavior:'auto'});
-          var formFrame=document.getElementById('tag-member-form-frame');
-          if(formFrame&&formFrame.contentWindow){
-            try{formFrame.contentWindow.scrollTo(0,0);}catch(e){}
-          }
-        };
-        requestAnimationFrame(bringFormToTop);
-        setTimeout(bringFormToTop,180);
-        setTimeout(bringFormToTop,650);
+      // Fungua kila sehemu kama ukurasa mpya: panga juu ya viewport bila kuacha nafasi ya dashboard.
+      function alignOpenedSection(){
+        appKuu.style.setProperty('margin-top','0','important');
+        appKuu.style.setProperty('padding-top','0','important');
+        target.style.setProperty('scroll-margin-top','0','important');
+        var top=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0);
+        window.scrollTo({top:Math.max(0,top),left:0,behavior:'auto'});
+        document.documentElement.scrollTop=Math.max(0,top);
+        document.body.scrollTop=Math.max(0,top);
+        if(appKuu.scrollTop)appKuu.scrollTop=0;
       }
+      alignOpenedSection();
+      requestAnimationFrame(alignOpenedSection);
+      setTimeout(alignOpenedSection,100);
+      setTimeout(alignOpenedSection,350);
+      setTimeout(alignOpenedSection,700);
     }
 
     function tangazoKawaida(t) {
