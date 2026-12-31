@@ -93,6 +93,26 @@ jobs:
           python /tmp/make_tag_icon.py
           find android-wrapper/android/app/src/main/res -maxdepth 2 -name 'ic_launcher*.png' -print
 
+      - name: Apply official TAG launcher icon
+        run: |
+          cd android-wrapper
+          npm install --save-dev sharp
+          node --input-type=module <<'EOF'
+          import sharp from 'sharp';
+          import fs from 'node:fs/promises';
+          const source = '../tag-emblem.webp';
+          const root = 'android/app/src/main/res';
+          const sizes = { mdpi:48, hdpi:72, xhdpi:96, xxhdpi:144, xxxhdpi:192 };
+          for (const [density, size] of Object.entries(sizes)) {
+            const dir = `${root}/mipmap-${density}`;
+            await fs.mkdir(dir, {recursive:true});
+            const png = await sharp(source).resize(size, size, {fit:'contain', background:'#ffffff'}).png().toBuffer();
+            await fs.writeFile(`${dir}/ic_launcher.png`, png);
+            await fs.writeFile(`${dir}/ic_launcher_round.png`, png);
+            await fs.writeFile(`${dir}/ic_launcher_foreground.png`, png);
+          }
+          EOF
+
       - name: Build Android APK
         working-directory: android-wrapper/android
         run: |
