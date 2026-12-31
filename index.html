@@ -7857,5 +7857,48 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-action .kitufe-mfumo{
  body:not(.tag-authenticated) #ukurasa-nje .fremu-picha{max-width:440px!important}
 }
 </style>
+
+<style id="tag-welcome-reference-layout-v6">
+/* Compact first screen: bring the photo, login button and footer into view */
+body:not(.tag-authenticated) #ukurasa-nje{
+ min-height:100svh!important;padding:10px 14px 18px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .nje-kontena{gap:8px!important;max-width:470px!important}
+body:not(.tag-authenticated) #ukurasa-nje .juu-nembo{
+ flex-direction:row!important;justify-content:center!important;gap:12px!important;
+ padding:0 0 9px!important;margin:0!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .nembo-duara{
+ width:76px!important;height:76px!important;flex:0 0 76px!important;
+ padding:3px!important;border-width:2px!important;border-radius:50%!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .juu-nembo span{
+ font-size:clamp(14px,3.6vw,18px)!important;text-align:left!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
+ font-size:clamp(25px,6vw,34px)!important;line-height:1.06!important;
+ margin:2px 0 4px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-picha{
+ width:100%!important;aspect-ratio:1.12/1!important;
+ height:auto!important;max-height:360px!important;min-height:0!important;
+ margin:0!important;border-radius:20px!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-picha img{
+ object-fit:cover!important;object-position:center 32%!important;
+}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-maelezo{padding:38px 12px 11px!important}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-maelezo strong{font-size:clamp(11px,3vw,14px)!important}
+body:not(.tag-authenticated) #ukurasa-nje .fremu-maelezo span{font-size:clamp(10px,2.7vw,12px)!important}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-actions{margin:2px 0 0!important}
+body:not(.tag-authenticated) #ukurasa-nje .tag-home-action .kitufe-mfumo{
+ min-height:54px!important;font-size:clamp(13px,3.5vw,16px)!important;
+ padding:11px 14px!important;
+}
+@media(max-height:760px){
+ body:not(.tag-authenticated) #ukurasa-nje .fremu-picha{max-height:290px!important}
+ body:not(.tag-authenticated) #ukurasa-nje .nembo-duara{width:64px!important;height:64px!important;flex-basis:64px!important}
+}
+</style>
 </body>
 </html>
