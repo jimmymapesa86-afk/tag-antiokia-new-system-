@@ -47,6 +47,8 @@ jobs:
             "appName": "TAG Antiokia",
             "webDir": "www",
             "server": {
+              "url": "https://jimmymapesa86-afk.github.io/tag-antiokia-new-system-/",
+              "cleartext": false,
               "androidScheme": "https"
             }
           }
@@ -101,10 +103,10 @@ jobs:
       - name: Publish APK release for WhatsApp sharing
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: tag-antiokia-android-v1.0.6
-          name: TAG Antiokia Android App v1.0.6
+          tag_name: tag-antiokia-android-v1.0.7
+          name: TAG Antiokia Android App v1.0.7
           body: |
-            APK ya TAG Antiokia Christian Centre yenye nembo rasmi ya TAG iliyowekwa katikati na nafasi salama ya launcher.
+            APK ya TAG Antiokia inayopakia tovuti rasmi moja kwa moja. Maboresho ya tovuti yataonekana ndani ya App bila kusakinisha APK mpya.
             Pakua faili la APK na lisambaze kwa watumiaji wa Android kupitia WhatsApp.
           files: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
