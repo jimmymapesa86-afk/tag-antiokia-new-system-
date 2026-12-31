@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#ffffff"/>
+<g transform="translate(96 96) scale(0.68)">
+<!-- Red cross rising clearly above the book -->
+<path d="M282 22 L348 22 L348 135 L465 135 L465 202 L348 202 L348 300 L282 300 L282 202 L165 202 L165 135 L282 135 Z" fill="#ed171f" stroke="#050505" stroke-width="12" stroke-linejoin="round" transform="rotate(17 315 160)"/>
+<!-- Open Bible behind the shield -->
+<path d="M55 355 L145 205 Q218 178 300 238 Q382 178 455 205 L545 355 Q430 322 300 392 Q170 322 55 355Z" fill="#fff" stroke="#050505" stroke-width="12" stroke-linejoin="round"/>
+<path d="M65 345 L151 218 Q216 200 290 250 L290 365 Q178 310 65 345Z" fill="#fff" stroke="#ed171f" stroke-width="10" stroke-linejoin="round"/>
+<path d="M535 345 L449 218 Q384 200 310 250 L310 365 Q422 310 535 345Z" fill="#fff" stroke="#ed171f" stroke-width="10" stroke-linejoin="round"/>
+<path d="M80 330 Q190 292 290 365 M520 330 Q410 292 310 365" fill="none" stroke="#111" stroke-width="5"/>
+<!-- Yellow TAG shield -->
+<path d="M155 205 L445 205 L438 390 Q425 505 300 575 Q175 505 162 390Z" fill="#ffe000" stroke="#050505" stroke-width="15" stroke-linejoin="round"/>
+<!-- Name plate -->
+<rect x="164" y="215" width="272" height="100" fill="#ffe000" stroke="#050505" stroke-width="10"/>
+<path d="M164 315 H436" stroke="#050505" stroke-width="9"/>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" font-weight="900" fill="#050505">
+<text x="300" y="255" font-size="27">TANZANIA</text>
+<text x="300" y="292" font-size="25">ASSEMBLIES OF GOD</text>
+<text x="300" y="420" font-family="Georgia,serif" font-size="126" letter-spacing="-7">TAG</text>
+</g>
+<!-- Flame -->
+<path d="M300 430 C278 461 267 481 279 501 C289 519 316 518 328 499 C342 478 322 455 300 430Z" fill="#ed1c24" stroke="#fff" stroke-width="7"/>
+<path d="M300 465 C288 481 289 494 300 499 C313 491 311 480 300 465Z" fill="#fff"/>
+<!-- Small open Bible at shield base -->
+<path d="M242 526 Q270 509 300 528 Q330 509 358 526 L369 548 Q333 535 300 554 Q267 535 231 548Z" fill="#fff" stroke="#050505" stroke-width="7" stroke-linejoin="round"/>
+<path d="M300 528 V554" stroke="#050505" stroke-width="5"/>
+</g>
+</svg>
