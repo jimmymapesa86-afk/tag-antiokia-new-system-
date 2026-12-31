@@ -61,7 +61,7 @@ jobs:
           node --input-type=module <<'EOF'
           import sharp from 'sharp';
           import fs from 'node:fs/promises';
-          const source = '../tag-emblem.svg';
+          const source = '../app-icon.svg';
           const root = 'android/app/src/main/res';
           const sizes = { mdpi:48, hdpi:72, xhdpi:96, xxhdpi:144, xxxhdpi:192 };
           for (const [density, size] of Object.entries(sizes)) {
