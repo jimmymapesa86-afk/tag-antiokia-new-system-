@@ -822,9 +822,13 @@
   transition:transform .22s ease, box-shadow .22s ease, filter .22s ease;
 }
 #tag-reg-menu .tag-reg-card:nth-child(1){animation-delay:.05s;background:linear-gradient(145deg,#123f35,#1b6b55)!important}
-#tag-reg-menu .tag-reg-card:nth-child(2){animation-delay:.13s;background:linear-gradient(145deg,#183d55,#286d83)!important}
+#tag-reg-menu .tag-reg-card:nth-child(2){animation-delay:.13s;background:linear-gradient(145deg,#123c50,#24677c)!important}
 #tag-reg-menu .tag-reg-card:nth-child(3){animation-delay:.21s;background:linear-gradient(145deg,#59431d,#a17a32)!important}
-#tag-reg-menu .tag-reg-card:nth-child(4){animation-delay:.29s;background:linear-gradient(145deg,#493052,#79517d)!important}
+#tag-reg-menu .tag-reg-card:nth-child(4){animation-delay:.29s;background:linear-gradient(145deg,#fff8e6,#f0dfb4)!important;color:#123f35!important;border-color:#d8bd79!important}
+#tag-reg-menu .tag-reg-card:nth-child(4) .tag-reg-icon{background:linear-gradient(145deg,#0d493b,#17634d)!important;color:#f7df9a!important;border-color:#d8bd79!important}
+#tag-reg-menu .tag-reg-card:nth-child(4) strong{color:#123f35!important}
+#tag-reg-menu .tag-reg-card:nth-child(4) small{color:#53645d!important}
+#tag-reg-menu .tag-reg-card:nth-child(4) .tag-reg-arrow{color:#174b3d!important}
 #tag-reg-menu .tag-reg-card:before{
   content:"";position:absolute;z-index:-1;width:130px;height:130px;border-radius:50%;
   right:-48px;top:-58px;background:rgba(255,255,255,.10);
@@ -2235,6 +2239,9 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
           <button type="button" class="kitufe-ingia tag-reg-card tag-reg-card-2" onclick="tagShowReg('shemasi')">
             <span class="tag-reg-icon" aria-hidden="true">✦</span><strong>2. Shemasi</strong><small>Uongozi wa mashemasi na zoni</small><span class="tag-reg-arrow" aria-hidden="true">↗</span>
           </button>
+          <button type="button" class="kitufe-ingia tag-reg-card tag-reg-card-3" onclick="tagShowReg('idara')">
+            <span class="tag-reg-icon" aria-hidden="true">♟</span><strong>3. Kiongozi wa Idara</strong><small>Uongozi wa idara na huduma</small><span class="tag-reg-arrow" aria-hidden="true">↗</span>
+          </button>
           <button type="button" class="kitufe-ingia tag-reg-card tag-reg-card-4" onclick="tagShowReg('mshirika')">
             <span class="tag-reg-icon" aria-hidden="true">♡</span><strong>4. Mshirika</strong><small>Usajili wa mshirika</small><span class="tag-reg-arrow" aria-hidden="true">↗</span>
           </button>
@@ -3283,7 +3290,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     function tagOptions(el, values, first) { el.innerHTML=''; if(first){var o=document.createElement('option');o.value='';o.textContent=first;el.appendChild(o);} values.forEach(function(v){var o=document.createElement('option');o.value=v.value||v.id||v;o.textContent=v.label||v.name||v;el.appendChild(o);}); }
     function tagShowReg(type) {
       tagRegType=type; document.getElementById('tag-reg-menu').style.display='none'; var detailPanel=document.getElementById('tag-reg-detail'); detailPanel.classList.add('tag-reg-open'); detailPanel.style.display='block';
-      var title={kanisa:'Jisajili kama Kiongozi Mkuu wa Kanisa',shemasi:'Jisajili kama Shemasi',mshirika:'Jisajili kama Mshirika'}[type];
+      var title={kanisa:'Jisajili kama Kiongozi Mkuu wa Kanisa',shemasi:'Jisajili kama Shemasi',idara:'Jisajili kama Kiongozi wa Idara',mshirika:'Jisajili kama Mshirika'}[type];
       document.getElementById('tag-reg-title').textContent=title;
       var rw=document.getElementById('tag-reg-role-wrap'), sw=document.getElementById('tag-reg-scope-wrap'), mf=document.getElementById('tag-reg-member-fields'), note=document.getElementById('tag-reg-note');
       rw.style.display=type==='mshirika'?'none':'block'; sw.style.display=type==='shemasi'?'block':'none'; mf.style.display=type==='mshirika'?'block':'none'; document.getElementById('tag-reg-leader-phone-wrap').style.display=type==='mshirika'?'none':'block';
