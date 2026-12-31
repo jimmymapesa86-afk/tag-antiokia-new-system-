@@ -1670,7 +1670,7 @@
         <div class="tag-home-action">
           <span class="tag-home-action-kicker">WEWE NI MPYA KANISANI?</span>
           <p>Kwa mtu anayetaka kujiunga na TAG Antiokia Christian Centre.</p>
-          <a id="tag-public-member-form" class="kitufe-mfumo tag-public-member-form" href="./fomu-mshirika.html">📝 Jaza Fomu ya Kujiunga &rarr;</a>
+          <span class="kitufe-mfumo" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:14px;background:#fff;color:#07536b;font-weight:800;text-align:center;">📝 Fomu ya ushirika inapatikana ndani ya mfumo baada ya kuingia.</span>
         </div>
         <div class="tag-home-action tag-home-action-login">
           <span class="tag-home-action-kicker">TAYARI UNA AKAUNTI?</span>
@@ -1886,6 +1886,7 @@
       <button class="kitufe-menyu" onclick="funguaSehemu('washirika', this)"><span class="tag-menu-icon" aria-hidden="true">♟</span><span class="tag-menu-copy"><strong>WASHIRIKA</strong></span></button>
       <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)"><span class="tag-menu-icon" aria-hidden="true">✧</span><span class="tag-menu-copy"><strong>MIPANGO YA MWAKA</strong></span></button>
       <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)"><span class="tag-menu-icon" aria-hidden="true">▤</span><span class="tag-menu-copy"><strong>RIPOTI YA WASHIRIKA</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('fomu-ushirika', this)"><span class="tag-menu-icon" aria-hidden="true">📝</span><span class="tag-menu-copy"><strong>FOMU YA USHIRIKA</strong></span></button>
       <button class="kitufe-menyu" onclick="funguaSehemu('ripoti-ujenzi', this); tagLoadConstructionReport();"><span class="tag-menu-icon" aria-hidden="true">🏗️</span><span class="tag-menu-copy"><strong>RIPOTI YA UJENZI</strong></span></button>
     </nav>
     <nav class="tag-bottom-nav" aria-label="Menyu ya chini">
@@ -2301,6 +2302,15 @@
         </section>
       </div>
       <div id="tag-member-roster-locked" class="tag-hint" style="margin-top:12px;">Huna ruhusa ya kufungua taarifa hizi. Ni Mchungaji Kiongozi, Katibu wa Kanisa, Katibu Msaidizi na Mtaalamu wa Mfumo pekee wanaoruhusiwa.</div></div>
+    </section>
+
+    <!-- FOMU YA USHIRIKA: inapatikana ndani ya dashboard baada ya kuingia -->
+    <section id="fomu-ushirika" class="kadi sehemu">
+      <h2>📝 Fomu ya Kujiunga kuwa Mshirika</h2>
+      <p class="tag-hint">Jaza taarifa zako kwa usahihi. Ombi litatumwa kwa uongozi wa kanisa kwa ajili ya mapitio.</p>
+      <div style="width:100%;overflow:hidden;border:1px solid #d6bd83;border-radius:16px;background:#fff;">
+        <iframe src="./fomu-mshirika.html" title="Fomu ya Kujiunga kuwa Mshirika - TAG Antiokia" loading="lazy" style="display:block;width:100%;height:1900px;min-height:1200px;border:0;background:#fff;" allow="clipboard-write"></iframe>
+      </div>
     </section>
 
     <!-- MIPANGO YA MWAKA KANISA NA IDARA -->
