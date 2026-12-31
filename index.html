@@ -1763,7 +1763,6 @@
   <!-- 3. APP KUU -->
   <div id="app-kuu" hidden>
     <section id="ripoti-ujenzi" class="kadi sehemu tag-ujenzi-home">
-      <button type="button" class="tag-main-page-back" onclick="rudiDashboardKuu()">← Rudi Dashboard</button>
       <div class="tag-ann-header"><div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>🏗️ Ripoti ya Ujenzi</h2></div><span class="tag-ann-count">Uwazi wa ahadi na michango</span></div>
       <p class="tag-hint">Chagua faili unalotaka kufungua.</p>
       <div id="ujenzi-file-menu" class="menyu tag-menu-cards tag-ujenzi-files">
@@ -5481,6 +5480,8 @@
       document.getElementById('ujenzi-file-menu').style.display='grid';
       window.scrollTo({top:0,left:0,behavior:'auto'});
     }
+    window.ujenziOpenTab=ujenziOpenTab;
+    window.ujenziBackToFiles=ujenziBackToFiles;
     function ujenziRoleAllowed(){
       if(niMtaalamuWaMfumo())return true;
       const allowed=['mwenyekiti','katibu','mweka hazina','mweka-hazina','treasurer'];
