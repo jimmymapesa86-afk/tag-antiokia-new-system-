@@ -4262,10 +4262,8 @@
       document.body.removeChild(sanduku);
     }
 
-    window.addEventListener('load', function() {
-      // Rejesha akaunti baada ya refresh; mtumiaji atatoka tu akibonyeza Toka.
-      tagRejeshaKikao();
-    });
+    // Kila ukurasa unapofunguliwa huanza kwenye Login.
+    // Hakuna kurejesha session ya zamani moja kwa moja; mtumiaji athibitishe akaunti yake tena.
   </script>
 
   <script>
@@ -7211,6 +7209,11 @@ html,body{min-height:100%;background-color:#0b6173!important}
 .tag-application-detail-row:last-child{border-bottom:0}
 .tag-application-detail-row strong{color:#34483d}
 .tag-application-detail-row span{color:#202820}
+/* LOGIN FIRST: ukurasa wa kuingia ndio mwanzo wa mfumo.
+   Dashboard hufunguliwa tu baada ya uthibitisho wa username na password. */
+body:not(.tag-authenticated) #ukurasa-nje{display:none!important;}
+body:not(.tag-authenticated) #ukurasa-login{display:block!important;min-height:100vh!important;}
+body:not(.tag-authenticated) #app-kuu{display:none!important;}
 </style>
 
 
