@@ -3101,8 +3101,8 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       // Ondoa hali ya Idara pekee na funga sehemu zote za ndani ili ukurasa mkuu uonekane.
       var appKuu = document.getElementById('app-kuu');
       if (appKuu) {
-        appKuu.classList.remove('idara-focus');
-        appKuu.classList.remove('shemasi-focus');
+        // Muhimu: page-focus ikibaki, CSS huficha Dashboard nzima baada ya kurudi.
+        appKuu.classList.remove('page-focus','idara-focus','shemasi-focus');
         appKuu.style.display = 'block';
       }
       fungaIdaraMoja();
@@ -3169,12 +3169,27 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     function rudiDashboardKuu() {
       var appKuu=document.getElementById('app-kuu');
       if(!appKuu)return;
+      // Ondoa kila hali ya ukurasa wa ndani kabla ya kurudisha Dashboard.
       appKuu.classList.remove('page-focus','idara-focus','shemasi-focus');
       var back=document.getElementById('tag-main-page-back');
       if(back)back.remove();
       document.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
       document.querySelectorAll('.kitufe-menyu').forEach(function(el){el.classList.remove('active');});
-      window.scrollTo({top:0,behavior:'smooth'});
+      // Funga pia mwonekano wa ndani wa Idara/Zone; usibadilishe wala kufuta data.
+      var idaraList=document.getElementById('idara-orodha-view');
+      var idaraDetail=document.getElementById('idara-ndani-view');
+      if(idaraList)idaraList.style.display='block';
+      if(idaraDetail)idaraDetail.style.display='none';
+      var zoneList=document.getElementById('shemasi-orodha-view');
+      var zoneDetail=document.getElementById('shemasi-ndani-view');
+      if(zoneList)zoneList.style.display='block';
+      if(zoneDetail)zoneDetail.style.display='none';
+      if(typeof idaraIliyofunguliwa!=='undefined')idaraIliyofunguliwa=null;
+      if(typeof shemasiIliyofunguliwa!=='undefined')shemasiIliyofunguliwa=null;
+      if(typeof idaraJikoMode!=='undefined')idaraJikoMode=false;
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
     }
 
     function funguaSehemu(sehemuId, kitufeKilichobofywa) {
