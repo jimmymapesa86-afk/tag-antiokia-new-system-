@@ -1796,16 +1796,31 @@
       <div id="ujenzi-jiko" class="tag-panel tag-ujenzi-subpage" style="display:none">
         <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
         <div id="ujenzi-leader-panel" style="display:none">
-          <h3>🔐 Jiko la Ujenzi — viongozi</h3><p class="tag-hint">Mwenyekiti, Katibu na Mweka Hazina wenye ruhusa wanaweza kuweka ahadi na kuthibitisha malipo.</p>
-          <div class="tag-form-grid">
-            <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
-            <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
-            <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
-            <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
-            <label class="tag-full-label">Maelezo<textarea id="ujenzi-maelezo" rows="3"></textarea></label>
+          <h3>🔐 Jiko la Ujenzi — mafaili ya kuandaa taarifa</h3>
+          <p class="tag-hint">Chagua faili, weka taarifa zako na uzihifadhi. Taarifa zilizohifadhiwa zitaonekana moja kwa moja kwenye mafaili ya nje yanayohusika.</p>
+          <div id="ujenzi-kitchen-menu" class="menyu tag-menu-cards tag-ujenzi-files">
+            <button type="button" class="kitufe-menyu" onclick="ujenziKitchenOpen('ujenzi-kitchen-pledge')"><span class="tag-menu-icon">✍️</span><span class="tag-menu-copy"><strong>WEKA AHADI ZA WACHANGIAJI</strong><small>Jina, kiasi na tarehe ya ahadi</small></span><span class="tag-menu-arrow">›</span></button>
+            <button type="button" class="kitufe-menyu" onclick="ujenziKitchenOpen('ujenzi-kitchen-payments');tagLoadConstructionReport()"><span class="tag-menu-icon">💰</span><span class="tag-menu-copy"><strong>THIBITISHA MALIPO</strong><small>Rekodi malipo yaliyopokelewa</small></span><span class="tag-menu-arrow">›</span></button>
           </div>
-          <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi ahadi</button>
-          <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p><div id="ujenzi-payment-panel"></div>
+          <div id="ujenzi-kitchen-pledge" class="tag-ujenzi-kitchen-page" style="display:none">
+            <button type="button" class="kitufe-rudi" onclick="ujenziKitchenBack()">← Rudi mafaili ya Jiko</button>
+            <h3>✍️ Weka ahadi ya mchangiaji</h3>
+            <div class="tag-form-grid">
+              <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
+              <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
+              <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
+              <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
+              <label class="tag-full-label">Maelezo<textarea id="ujenzi-maelezo" rows="3"></textarea></label>
+            </div>
+            <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi na chapisha</button>
+            <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p>
+          </div>
+          <div id="ujenzi-kitchen-payments" class="tag-ujenzi-kitchen-page" style="display:none">
+            <button type="button" class="kitufe-rudi" onclick="ujenziKitchenBack()">← Rudi mafaili ya Jiko</button>
+            <h3>💰 Thibitisha malipo ya ahadi</h3>
+            <p class="tag-hint">Chagua mchangiaji na weka kiasi kilichopokelewa. Malipo yaliyothibitishwa yataonekana kwenye Orodha ya Wachangiaji na Dashboard ya Ujenzi.</p>
+            <div id="ujenzi-payment-panel"></div>
+          </div>
         </div>
         <div id="ujenzi-no-access" class="tag-hint" style="display:none">Sehemu hii inapatikana kwa Mwenyekiti, Katibu na Mweka Hazina wenye ruhusa tu.</div>
       </div>
@@ -5482,6 +5497,19 @@
     }
     window.ujenziOpenTab=ujenziOpenTab;
     window.ujenziBackToFiles=ujenziBackToFiles;
+    function ujenziKitchenOpen(id){
+      document.getElementById('ujenzi-kitchen-menu').style.display='none';
+      document.querySelectorAll('#ujenzi-jiko .tag-ujenzi-kitchen-page').forEach(function(el){el.style.display='none';});
+      var page=document.getElementById(id);if(page)page.style.display='block';
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+    }
+    function ujenziKitchenBack(){
+      document.querySelectorAll('#ujenzi-jiko .tag-ujenzi-kitchen-page').forEach(function(el){el.style.display='none';});
+      document.getElementById('ujenzi-kitchen-menu').style.display='grid';
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+    }
+    window.ujenziKitchenOpen=ujenziKitchenOpen;
+    window.ujenziKitchenBack=ujenziKitchenBack;
     function ujenziRoleAllowed(){
       if(niMtaalamuWaMfumo())return true;
       const allowed=['mwenyekiti','katibu','mweka hazina','mweka-hazina','treasurer'];
