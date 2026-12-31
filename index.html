@@ -1769,6 +1769,7 @@
         <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-viongozi')"><span class="tag-menu-icon">👥</span><span class="tag-menu-copy"><strong>VIONGOZI NA WAJUMBE</strong><small>Orodha ya viongozi wa ujenzi</small></span><span class="tag-menu-arrow">›</span></button>
         <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-wachangiaji')"><span class="tag-menu-icon">🤝</span><span class="tag-menu-copy"><strong>ORODHA YA WACHANGIAJI</strong><small>Ahadi na michango iliyochapishwa</small></span><span class="tag-menu-arrow">›</span></button>
         <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-dashboard')"><span class="tag-menu-icon">📊</span><span class="tag-menu-copy"><strong>DASHBOARD YA UJENZI</strong><small>Takwimu na maendeleo ya ujenzi</small></span><span class="tag-menu-arrow">›</span></button>
+        <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-namba-za-kuchangia')"><span class="tag-menu-icon">🏦</span><span class="tag-menu-copy"><strong>NAMBA ZA KUCHANGIA UJENZI</strong><small>NMB, CRDB na malipo kwa simu</small></span><span class="tag-menu-arrow">›</span></button>
         <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-jiko');tagLoadConstructionReport()"><span class="tag-menu-icon">🔐</span><span class="tag-menu-copy"><strong>JIKO LA UONGOZI</strong><small>Ingiza na thibitisha taarifa</small></span><span class="tag-menu-arrow">›</span></button>
       </div>
       <div id="ujenzi-viongozi" class="tag-panel tag-ujenzi-subpage" style="display:none">
@@ -1782,6 +1783,18 @@
         <h3>🤝 Orodha ya Wachangiaji</h3>
         <p class="tag-hint">Washirika wote wanaweza kuona ahadi na malipo yaliyothibitishwa.</p>
         <div id="ujenzi-public-list"><p class="tag-hint">Inapakia...</p></div>
+      </div>
+      <div id="ujenzi-namba-za-kuchangia" class="tag-panel tag-ujenzi-subpage" style="display:none">
+        <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
+        <h3 style="color:var(--tag-green)">🏦 Namba za Kuchangia Ujenzi</h3>
+        <p class="tag-hint">Tumia njia rasmi zilizoainishwa hapa kuchangia ujenzi wa TAG Antiokia Christian Centre. Namba zitaongezwa baada ya uongozi kuzithibitisha.</p>
+        <div class="tag-stat-grid">
+          <div class="tag-stat"><span>Benki ya NMB</span><strong style="font-size:1.05rem">Namba ya akaunti</strong><small>Haijawekwa bado</small></div>
+          <div class="tag-stat"><span>Benki ya CRDB</span><strong style="font-size:1.05rem">Namba ya akaunti</strong><small>Haijawekwa bado</small></div>
+          <div class="tag-stat"><span>Malipo kwa simu</span><strong style="font-size:1.05rem">Namba ya simu</strong><small>Haijawekwa bado</small></div>
+          <div class="tag-stat"><span>Lipa Namba</span><strong style="font-size:1.05rem">Lipa Namba</strong><small>Haijawekwa bado</small></div>
+        </div>
+        <p class="tag-hint">Tafadhali subiri namba rasmi zitangazwe na uongozi kabla ya kutuma mchango.</p>
       </div>
       <div id="ujenzi-dashboard" class="tag-ujenzi-subpage" style="display:none">
         <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
