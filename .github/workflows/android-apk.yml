@@ -1,0 +1,80 @@
+name: Build TAG Antiokia Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "fomu-mshirika.html"
+      - "theme.css"
+      - "tag-emblem.svg"
+      - "tag-emblem.webp"
+      - "coastal-decoration.webp"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Prepare Capacitor project
+        run: |
+          mkdir -p android-wrapper/www
+          cp index.html fomu-mshirika.html theme.css tag-emblem.svg tag-emblem.webp coastal-decoration.webp android-wrapper/www/
+          cd android-wrapper
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "tz.org.tagantiokia.church",
+            "appName": "TAG Antiokia",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Android APK
+        working-directory: android-wrapper/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publish APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TAG-Antiokia-Android-APK
+          path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish APK release for WhatsApp sharing
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tag-antiokia-android-v1.0.0
+          name: TAG Antiokia Android App v1.0.0
+          body: |
+            APK ya TAG Antiokia Christian Centre.
+            Pakua faili la APK na lisambaze kwa watumiaji wa Android kupitia WhatsApp.
+          files: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
