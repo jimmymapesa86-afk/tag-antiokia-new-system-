@@ -1762,26 +1762,54 @@
 
   <!-- 3. APP KUU -->
   <div id="app-kuu" hidden>
-    <section id="ripoti-ujenzi" class="kadi sehemu">
+    <section id="ripoti-ujenzi" class="kadi sehemu tag-ujenzi-home">
+      <button type="button" class="tag-main-page-back" onclick="rudiDashboardKuu()">← Rudi Dashboard</button>
       <div class="tag-ann-header"><div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>🏗️ Ripoti ya Ujenzi</h2></div><span class="tag-ann-count">Uwazi wa ahadi na michango</span></div>
-      <div class="tag-stat-grid">
-        <div class="tag-stat tag-total"><span>Jumla ya ahadi</span><strong id="ujenzi-jumla-ahadi">TSh 0</strong></div>
-        <div class="tag-stat"><span>Malipo yaliyothibitishwa</span><strong id="ujenzi-jumla-malipo">TSh 0</strong></div>
-        <div class="tag-stat"><span>Salio la ahadi</span><strong id="ujenzi-jumla-salio">TSh 0</strong></div>
+      <p class="tag-hint">Chagua faili unalotaka kufungua.</p>
+      <div id="ujenzi-file-menu" class="menyu tag-menu-cards tag-ujenzi-files">
+        <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-viongozi')"><span class="tag-menu-icon">👥</span><span class="tag-menu-copy"><strong>VIONGOZI NA WAJUMBE</strong><small>Orodha ya viongozi wa ujenzi</small></span><span class="tag-menu-arrow">›</span></button>
+        <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-wachangiaji')"><span class="tag-menu-icon">🤝</span><span class="tag-menu-copy"><strong>ORODHA YA WACHANGIAJI</strong><small>Ahadi na michango iliyochapishwa</small></span><span class="tag-menu-arrow">›</span></button>
+        <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-dashboard')"><span class="tag-menu-icon">📊</span><span class="tag-menu-copy"><strong>DASHBOARD YA UJENZI</strong><small>Takwimu na maendeleo ya ujenzi</small></span><span class="tag-menu-arrow">›</span></button>
+        <button type="button" class="kitufe-menyu" onclick="ujenziOpenTab('ujenzi-jiko');tagLoadConstructionReport()"><span class="tag-menu-icon">🔐</span><span class="tag-menu-copy"><strong>JIKO LA UONGOZI</strong><small>Ingiza na thibitisha taarifa</small></span><span class="tag-menu-arrow">›</span></button>
       </div>
-      <div id="ujenzi-leader-panel" class="tag-panel" style="display:none">
-        <h3>🔐 Jiko la Ujenzi — viongozi</h3><p class="tag-hint">Mwenyekiti, Katibu na Mweka Hazina wanaweza kuweka ahadi na kuthibitisha malipo.</p>
-        <div class="tag-form-grid">
-          <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
-          <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
-          <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
-          <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
-          <label>Maelezo<textarea id="ujenzi-maelezo" rows="2"></textarea></label>
+      <div id="ujenzi-viongozi" class="tag-panel tag-ujenzi-subpage" style="display:none">
+        <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
+        <h3>👥 Viongozi na Wajumbe</h3>
+        <p class="tag-hint">Orodha ya viongozi na wajumbe wa kamati ya ujenzi itaonekana hapa baada ya kuwekwa na kuchapishwa na uongozi kupitia Jiko la Uongozi.</p>
+        <div id="ujenzi-viongozi-list"><p class="tag-hint">Kwa sasa hakuna taarifa za viongozi zilizochapishwa.</p></div>
+      </div>
+      <div id="ujenzi-wachangiaji" class="tag-panel tag-ujenzi-subpage" style="display:none">
+        <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
+        <h3>🤝 Orodha ya Wachangiaji</h3>
+        <p class="tag-hint">Washirika wote wanaweza kuona ahadi na malipo yaliyothibitishwa.</p>
+        <div id="ujenzi-public-list"><p class="tag-hint">Inapakia...</p></div>
+      </div>
+      <div id="ujenzi-dashboard" class="tag-ujenzi-subpage" style="display:none">
+        <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
+        <h3 style="color:var(--tag-green)">📊 Dashboard ya Ujenzi</h3>
+        <div class="tag-stat-grid">
+          <div class="tag-stat tag-total"><span>Jumla ya ahadi</span><strong id="ujenzi-jumla-ahadi">TSh 0</strong></div>
+          <div class="tag-stat"><span>Malipo yaliyothibitishwa</span><strong id="ujenzi-jumla-malipo">TSh 0</strong></div>
+          <div class="tag-stat"><span>Salio la ahadi</span><strong id="ujenzi-jumla-salio">TSh 0</strong></div>
         </div>
-        <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi ahadi</button>
-        <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p><div id="ujenzi-payment-panel"></div>
+        <p class="tag-hint">Takwimu hizi husasishwa kutokana na ahadi na malipo yaliyohifadhiwa.</p>
       </div>
-      <div class="tag-panel"><h3>📋 Orodha ya ahadi za ujenzi</h3><p class="tag-hint">Washirika wote wanaweza kuona ahadi na malipo yaliyothibitishwa.</p><div id="ujenzi-public-list"><p class="tag-hint">Inapakia...</p></div></div>
+      <div id="ujenzi-jiko" class="tag-panel tag-ujenzi-subpage" style="display:none">
+        <button type="button" class="kitufe-rudi" onclick="ujenziBackToFiles()">← Rudi mafaili ya Ujenzi</button>
+        <div id="ujenzi-leader-panel" style="display:none">
+          <h3>🔐 Jiko la Ujenzi — viongozi</h3><p class="tag-hint">Mwenyekiti, Katibu na Mweka Hazina wenye ruhusa wanaweza kuweka ahadi na kuthibitisha malipo.</p>
+          <div class="tag-form-grid">
+            <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
+            <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
+            <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
+            <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
+            <label class="tag-full-label">Maelezo<textarea id="ujenzi-maelezo" rows="3"></textarea></label>
+          </div>
+          <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi ahadi</button>
+          <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p><div id="ujenzi-payment-panel"></div>
+        </div>
+        <div id="ujenzi-no-access" class="tag-hint" style="display:none">Sehemu hii inapatikana kwa Mwenyekiti, Katibu na Mweka Hazina wenye ruhusa tu.</div>
+      </div>
     </section>
 
     <div class="juu-bar tag-admin-top">
@@ -5440,6 +5468,19 @@
 
 
       const ujenziCollection=collection(db,'ujenzi_ahadi');
+    function ujenziOpenTab(id){
+      document.getElementById('ujenzi-file-menu').style.display='none';
+      document.querySelectorAll('#ripoti-ujenzi .tag-ujenzi-subpage').forEach(function(el){el.style.display='none';});
+      var page=document.getElementById(id);if(page)page.style.display='block';
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+      if(id==='ujenzi-wachangiaji'||id==='ujenzi-dashboard')tagLoadConstructionReport();
+      if(id==='ujenzi-jiko')tagLoadConstructionReport();
+    }
+    function ujenziBackToFiles(){
+      document.querySelectorAll('#ripoti-ujenzi .tag-ujenzi-subpage').forEach(function(el){el.style.display='none';});
+      document.getElementById('ujenzi-file-menu').style.display='grid';
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+    }
     function ujenziRoleAllowed(){
       if(niMtaalamuWaMfumo())return true;
       const allowed=['mwenyekiti','katibu','mweka hazina','mweka-hazina','treasurer'];
@@ -5453,6 +5494,7 @@
     async function tagLoadConstructionReport(){
       const panel=document.getElementById('ujenzi-leader-panel'),list=document.getElementById('ujenzi-public-list');
       if(panel)panel.style.display=ujenziRoleAllowed()?'block':'none';
+      const noAccess=document.getElementById('ujenzi-no-access');if(noAccess)noAccess.style.display=ujenziRoleAllowed()?'none':'block';
       if(list)list.textContent='Inapakia taarifa za ujenzi...';
       try{
         const snap=await getDocs(ujenziCollection);
