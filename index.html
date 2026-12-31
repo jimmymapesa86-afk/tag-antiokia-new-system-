@@ -2308,9 +2308,38 @@
     <section id="fomu-ushirika" class="kadi sehemu">
       <h2>📝 Fomu ya Kujiunga kuwa Mshirika</h2>
       <p class="tag-hint">Jaza taarifa zako kwa usahihi. Ombi litatumwa kwa uongozi wa kanisa kwa ajili ya mapitio.</p>
-      <div style="width:100%;overflow:hidden;border:1px solid #d6bd83;border-radius:16px;background:#fff;">
-        <iframe src="./fomu-mshirika.html" title="Fomu ya Kujiunga kuwa Mshirika - TAG Antiokia" loading="lazy" style="display:block;width:100%;height:1900px;min-height:1200px;border:0;background:#fff;" allow="clipboard-write"></iframe>
+      <div id="tag-member-form-frame-wrap" style="width:100%;border:1px solid #d6bd83;border-radius:16px;background:#fff;overflow:visible;">
+        <iframe id="tag-member-form-frame" src="./fomu-mshirika.html" title="Fomu ya Kujiunga kuwa Mshirika - TAG Antiokia" loading="eager" scrolling="no" style="display:block;width:100%;height:2600px;min-height:100vh;border:0;border-radius:16px;background:#fff;" allow="clipboard-write"></iframe>
       </div>
+      <script>
+      (function(){
+        var frame=document.getElementById('tag-member-form-frame');
+        if(!frame||frame.dataset.autoHeightBound)return;
+        frame.dataset.autoHeightBound='1';
+        function fit(){
+          try{
+            var doc=frame.contentDocument;
+            if(!doc)return;
+            var h=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);
+            if(h>0)frame.style.height=(h+24)+'px';
+          }catch(e){frame.style.height='2800px';}
+        }
+        frame.addEventListener('load',function(){
+          fit();
+          try{
+            var win=frame.contentWindow;
+            if(win&&win.ResizeObserver){
+              var ro=new win.ResizeObserver(fit);
+              ro.observe(frame.contentDocument.documentElement);
+              if(frame.contentDocument.body)ro.observe(frame.contentDocument.body);
+            }
+            win.addEventListener('resize',fit);
+          }catch(e){}
+          setTimeout(fit,300);
+          setTimeout(fit,1000);
+        });
+      })();
+      </script>
     </section>
 
     <!-- MIPANGO YA MWAKA KANISA NA IDARA -->
