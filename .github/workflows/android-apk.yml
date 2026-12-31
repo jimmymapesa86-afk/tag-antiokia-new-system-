@@ -67,7 +67,16 @@ jobs:
           for (const [density, size] of Object.entries(sizes)) {
             const dir = `${root}/mipmap-${density}`;
             await fs.mkdir(dir, {recursive:true});
-            const png = await sharp(source).resize(size, size, {fit:'contain', background:'#ffffff'}).png().toBuffer();
+            const logo = await sharp(source)
+              .resize(Math.round(size * 0.66), Math.round(size * 0.66), {fit:'contain', background:'#ffffff'})
+              .png().toBuffer();
+            const png = await sharp({
+              create: {width:size, height:size, channels:4, background:'#ffffff'}
+            }).composite([{
+              input: logo,
+              left: Math.round((size - size * 0.66) / 2),
+              top: Math.round((size - size * 0.66) / 2)
+            }]).png().toBuffer();
             await fs.writeFile(`${dir}/ic_launcher.png`, png);
             await fs.writeFile(`${dir}/ic_launcher_round.png`, png);
             await fs.writeFile(`${dir}/ic_launcher_foreground.png`, png);
@@ -92,10 +101,10 @@ jobs:
       - name: Publish APK release for WhatsApp sharing
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: tag-antiokia-android-v1.0.1
-          name: TAG Antiokia Android App v1.0.1
+          tag_name: tag-antiokia-android-v1.0.2
+          name: TAG Antiokia Android App v1.0.2
           body: |
-            APK ya TAG Antiokia Christian Centre yenye nembo rasmi ya TAG.
+            APK ya TAG Antiokia Christian Centre yenye nembo rasmi ya TAG iliyowekwa katikati na nafasi salama ya launcher.
             Pakua faili la APK na lisambaze kwa watumiaji wa Android kupitia WhatsApp.
           files: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
