@@ -2261,6 +2261,12 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
             <label for="tag-reg-scope" id="tag-reg-scope-label">Chagua idara / zoni</label>
             <select id="tag-reg-scope" style="width:100%;padding:12px;border:1px solid #cbd5cf;border-radius:9px;margin:6px 0;"></select>
           </div>
+          <div id="tag-reg-dept-assignments-wrap" style="display:none;margin:10px 0 14px;">
+            <label>Chagua idara na cheo chake</label>
+            <p style="font-size:12px;color:#64736b;margin:4px 0 8px;">Unaweza kuongeza idara zaidi ya moja. Chagua cheo tofauti kwa kila idara unayoiongoza.</p>
+            <div id="tag-reg-dept-assignments"></div>
+            <button type="button" onclick="tagAddDeptAssignment()" style="width:100%;margin:8px 0;padding:11px;border:1px dashed #b99a50;border-radius:10px;background:#fff9e9;color:#174b3d;font-weight:800;">＋ Ongeza idara nyingine</button>
+          </div>
           <label for="reg-jina">Jina kamili</label><input id="reg-jina" type="text" autocomplete="name" placeholder="Jina kamili">
           <label for="reg-username">Username (bila nafasi)</label><input id="reg-username" type="text" autocomplete="username" placeholder="Mfano: neema_john">
           <label for="reg-password" id="tag-reg-password-label">Password (angalau herufi/namba 4 kwa viongozi; tumia ileile kama una akaunti)</label><input id="reg-password" type="password" autocomplete="new-password" placeholder="Weka password" inputmode="text">
@@ -3293,7 +3299,10 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       var title={kanisa:'Jisajili kama Kiongozi Mkuu wa Kanisa',shemasi:'Jisajili kama Shemasi',idara:'Jisajili kama Kiongozi wa Idara',mshirika:'Jisajili kama Mshirika'}[type];
       document.getElementById('tag-reg-title').textContent=title;
       var rw=document.getElementById('tag-reg-role-wrap'), sw=document.getElementById('tag-reg-scope-wrap'), mf=document.getElementById('tag-reg-member-fields'), note=document.getElementById('tag-reg-note');
-      rw.style.display=type==='mshirika'?'none':'block'; sw.style.display=type==='shemasi'?'block':'none'; mf.style.display=type==='mshirika'?'block':'none'; document.getElementById('tag-reg-leader-phone-wrap').style.display=type==='mshirika'?'none':'block';
+      rw.style.display=(type==='mshirika'||type==='idara')?'none':'block'; sw.style.display=type==='shemasi'?'block':'none'; mf.style.display=type==='mshirika'?'block':'none'; document.getElementById('tag-reg-leader-phone-wrap').style.display=type==='mshirika'?'none':'block';
+      var deptAssignmentsWrap=document.getElementById('tag-reg-dept-assignments-wrap');
+      if(deptAssignmentsWrap) deptAssignmentsWrap.style.display=type==='idara'?'block':'none';
+      if(type==='idara'){tagDeptAssignments=[];tagAddDeptAssignment();}
       var role=document.getElementById('tag-reg-role'), scope=document.getElementById('tag-reg-scope');
       if(type==='kanisa') { document.getElementById('tag-reg-role-label').textContent='Chagua nafasi / cheo'; tagOptions(role,['Mchungaji Kiongozi','Mzee Kiongozi','Mchungaji wa Idara','Katibu wa Kanisa','Katibu Msaidizi wa Kanisa'],'Chagua nafasi'); scope.innerHTML=''; }
       if(type==='shemasi') { document.getElementById('tag-reg-role-label').textContent='Chagua kundi la usajili'; tagOptions(role,['Uongozi Mkuu wa Mashemasi','Mashemasi wa Zoni'],'Chagua kundi la usajili'); tagOptions(document.getElementById('tag-reg-shemasi-role'),[],'Chagua cheo'); tagOptions(scope,TAG_ZONES,'Chagua zoni'); document.getElementById('tag-reg-scope-label').textContent='Chagua zoni'; }
@@ -3301,10 +3310,40 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       var pw=document.getElementById('reg-password'), pw2=document.getElementById('tag-reg-password2'), pwLabel=document.getElementById('tag-reg-password-label');
       if(type==='mshirika'){pwLabel.textContent='Password (angalau herufi/namba 6)';pw.placeholder='Weka password yenye angalau herufi 6';pw.removeAttribute('maxlength');pw.removeAttribute('inputmode');pw2.placeholder='Rudia password yako';pw2.removeAttribute('maxlength');}
       else {pwLabel.textContent='Password (tarakimu 4)';pw.placeholder='Weka tarakimu nne';pw.setAttribute('inputmode','numeric');pw.setAttribute('maxlength','4');pw2.placeholder='Rudia tarakimu nne';pw2.setAttribute('inputmode','numeric');pw2.setAttribute('maxlength','4');}
-      note.textContent=type==='mshirika'?'Jaza taarifa zako za mshirika.': 'Usajili wa viongozi wa idara unafanyika ndani ya idara husika. Fungua idara, kisha tumia sehemu ya Viongozi.';
+      note.textContent=type==='mshirika'?'Jaza taarifa zako za mshirika.':(type==='idara'?'Akaunti moja inaweza kuwa na nafasi tofauti katika idara nyingi. Tumia username na password moja.':'Jaza taarifa zako za uongozi.');
       tagRoleChanged();
     }
     function tagBackReg(){var detailPanel=document.getElementById('tag-reg-detail');detailPanel.classList.remove('tag-reg-open');detailPanel.style.display='none';document.getElementById('tag-reg-menu').style.display='grid';tagRegType='';}
+    var tagDeptAssignments=[];
+    var tagDeptAssignmentNextId=0;
+    function tagAddDeptAssignment(){
+      var host=document.getElementById('tag-reg-dept-assignments');
+      if(!host)return;
+      var item={id:++tagDeptAssignmentNextId,dept:'',role:''};
+      tagDeptAssignments.push(item);
+      var row=document.createElement('div');
+      row.className='tag-reg-dept-assignment';
+      row.setAttribute('data-assignment-id',String(item.id));
+      row.style.cssText='display:grid;grid-template-columns:1fr 1fr auto;gap:7px;align-items:end;padding:10px;margin:8px 0;border:1px solid #d8e2db;border-radius:12px;background:#f8fbf8;';
+      var deptWrap=document.createElement('div');
+      var deptLabel=document.createElement('label');deptLabel.textContent='Idara';deptLabel.style.cssText='display:block;font-size:12px;font-weight:800;margin-bottom:4px;';
+      var deptSelect=document.createElement('select');deptSelect.className='tag-reg-dept-select';deptSelect.style.cssText='width:100%;min-width:0;padding:10px 6px;border:1px solid #cbd5cf;border-radius:8px;background:#fff;';
+      tagOptions(deptSelect,IDARA_LIST.map(function(d){return {id:d.id,name:d.jina};}),'Chagua idara');
+      deptSelect.value=item.dept;
+      deptSelect.addEventListener('change',function(){item.dept=deptSelect.value;});
+      deptWrap.appendChild(deptLabel);deptWrap.appendChild(deptSelect);
+      var roleWrap=document.createElement('div');
+      var roleLabel=document.createElement('label');roleLabel.textContent='Cheo';roleLabel.style.cssText='display:block;font-size:12px;font-weight:800;margin-bottom:4px;';
+      var roleSelect=document.createElement('select');roleSelect.className='tag-reg-dept-role-select';roleSelect.style.cssText='width:100%;min-width:0;padding:10px 6px;border:1px solid #cbd5cf;border-radius:8px;background:#fff;';
+      tagOptions(roleSelect,TAG_DEPT_ROLES,'Chagua cheo');
+      roleSelect.value=item.role;
+      roleSelect.addEventListener('change',function(){item.role=roleSelect.value;});
+      roleWrap.appendChild(roleLabel);roleWrap.appendChild(roleSelect);
+      var remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Ondoa idara hii';remove.setAttribute('aria-label','Ondoa idara hii');
+      remove.style.cssText='height:39px;width:34px;border:1px solid #e3c5c5;border-radius:8px;background:#fff1f1;color:#a33;font-size:22px;';
+      remove.addEventListener('click',function(){tagDeptAssignments=tagDeptAssignments.filter(function(x){return x.id!==item.id;});row.remove();});
+      row.appendChild(deptWrap);row.appendChild(roleWrap);row.appendChild(remove);host.appendChild(row);
+    }
     function tagRoleChanged(){
       var r=document.getElementById('tag-reg-role'),s=document.getElementById('tag-reg-scope'),sw=document.getElementById('tag-reg-scope-wrap');
       var srw=document.getElementById('tag-reg-shemasi-role-wrap'),sr=document.getElementById('tag-reg-shemasi-role');
@@ -3345,32 +3384,59 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
           if(!window.tagRegisterMember){onyeshaUjumbeLogin('Huduma ya Firebase haijaanza. Hakikisha ukurasa umefunguliwa kupitia HTTPS na mtandao upo.',true);return;}
           var mr=await window.tagRegisterMember(data); if(!mr||!mr.ok){onyeshaUjumbeLogin((mr&&mr.message)||'Usajili umeshindikana.',true);return;}
         } else {
-          var role=document.getElementById('tag-reg-role').value, scope=document.getElementById('tag-reg-scope').value;
-          if(!role){onyeshaUjumbeLogin('Chagua nafasi yako au kundi la usajili.',true);return;}
-          if(tagRegType==='shemasi'){var kundiShemasi=role;role=document.getElementById('tag-reg-shemasi-role').value;if(!role){onyeshaUjumbeLogin('Chagua cheo cha shemasi.',true);return;}if(kundiShemasi==='Mashemasi wa Zoni'&&!scope){onyeshaUjumbeLogin('Chagua zoni yako.',true);return;}if(kundiShemasi==='Uongozi Mkuu wa Mashemasi')scope='';}
-          if(tagRegType==='idara'){onyeshaUjumbeLogin('Usajili wa kiongozi wa idara unafanyika ndani ya idara husika. Fungua idara unayotaka kisha chagua sehemu ya Viongozi.',true);return;}
-          if((tagRegType==='kanisa'&&role==='Mchungaji wa Idara')&&!scope){onyeshaUjumbeLogin('Chagua idara.',true);return;}
-          var scopeName='Kanisa'; if(tagRegType==='kanisa'&&role==='Mchungaji wa Idara'){var deptFound=IDARA_LIST.find(function(d){return d.id===scope;}); if(!deptFound){onyeshaUjumbeLogin('Idara uliyochagua haijatambulika. Chagua idara tena.',true);return;} scopeName=deptFound.jina;} if(tagRegType==='shemasi'&&scope){var zoneFound=TAG_ZONES.find(function(z){return z.id===scope;}); if(!zoneFound){onyeshaUjumbeLogin('Zoni uliyochagua haijatambulika. Chagua zoni tena.',true);return;} scopeName=zoneFound.name;}
-          var cheo=role, idara=scopeName;
-          if(tagRegType==='shemasi'){idara=(role==='Shemasi Mkuu'||role==='Shemasi Mkuu Msaidizi')?'Uongozi Mkuu wa Mashemasi':scopeName;}
-          if(tagRegType==='idara') idara=scopeName;
-          if(tagRegType==='kanisa'&&role!=='Mchungaji wa Idara') idara='Uongozi Mkuu';
-          var obj={jina:jina,simu:document.getElementById('tag-reg-leader-simu').value.trim(),idara:idara,cheo:cheo,username:username,password:pass,scopeType:tagRegType,scopeId:scope||'kanisa'};
-          if(!window.sajiliKiongoziCloud){onyeshaUjumbeLogin('Huduma ya Firebase haijaanza. Fungua mfumo kupitia HTTPS.',true);return;}
-          // Kama username ipo, thibitisha password kwa hash ileile inayotumiwa na login,
-          // kisha tumia hash iliyohifadhiwa badala ya kuunda hash mpya.
-          if(window.pataKiongoziCloud){
-            var akauntiIliyopo=await window.pataKiongoziCloud(username);
-            if(akauntiIliyopo){
-              var hashIliyoingizwa=await badiliPasswordKuwaHash(pass);
-              if(!akauntiIliyopo.passHash || akauntiIliyopo.passHash!==hashIliyoingizwa){
-                onyeshaUjumbeLogin('Password haijathibitishwa kwa akaunti hii. Ingia kwanza uhakikishe unatumia password sahihi.',true);return;
-              }
-              obj.passHash=akauntiIliyopo.passHash;
-              delete obj.password;
+          if(tagRegType==='idara'){
+            var assignments=tagDeptAssignments.slice();
+            if(!assignments.length){onyeshaUjumbeLogin('Ongeza angalau idara moja.',true);return;}
+            var seenAssignments={};
+            for(var ai=0;ai<assignments.length;ai++){
+              var a=assignments[ai];
+              if(!a.dept||!a.role){onyeshaUjumbeLogin('Chagua idara na cheo kwenye kila mstari.',true);return;}
+              var pair=a.dept+'__'+a.role.toLowerCase();
+              if(seenAssignments[pair]){onyeshaUjumbeLogin('Umeweka idara na cheo kilekile zaidi ya mara moja.',true);return;}
+              seenAssignments[pair]=true;
+              if(!IDARA_LIST.some(function(d){return d.id===a.dept;})){onyeshaUjumbeLogin('Idara uliyochagua haijatambulika.',true);return;}
             }
+            if(!window.sajiliKiongoziCloud){onyeshaUjumbeLogin('Huduma ya Firebase haijaanza. Fungua mfumo kupitia HTTPS.',true);return;}
+            var existingLeader=window.pataKiongoziCloud?await window.pataKiongoziCloud(username):null;
+            var sharedPassHash=await badiliPasswordKuwaHash(pass);
+            if(existingLeader&&(!existingLeader.passHash||existingLeader.passHash!==sharedPassHash)){
+              onyeshaUjumbeLogin('Username hii tayari ina akaunti. Tumia password ileile ya akaunti hiyo ili kuongeza idara nyingine.',true);return;
+            }
+            var savedCount=0,alreadyCount=0;
+            for(var aj=0;aj<assignments.length;aj++){
+              var assignment=assignments[aj];
+              var deptInfo=IDARA_LIST.find(function(d){return d.id===assignment.dept;});
+              var leaderObj={jina:jina,simu:document.getElementById('tag-reg-leader-simu').value.trim(),idara:deptInfo.jina,cheo:assignment.role,username:username,passHash:sharedPassHash,scopeType:'idara',scopeId:assignment.dept};
+              var saveResult=await window.sajiliKiongoziCloud(leaderObj);
+              if(saveResult==='ok')savedCount++;
+              else if(saveResult==='already_registered')alreadyCount++;
+              else if(saveResult==='exists'){onyeshaUjumbeLogin('Nafasi ya '+assignment.role+' katika '+deptInfo.jina+' tayari imechukuliwa na mtu mwingine. Chagua cheo kingine au idara nyingine.',true);return;}
+              else {onyeshaUjumbeLogin('Usajili umesimama baada ya kuhifadhi '+savedCount+' nafasi. '+String(saveResult)+'. Unaweza kurudia kwa nafasi zilizobaki.',true);return;}
+            }
+            if(savedCount===0&&alreadyCount===assignments.length){onyeshaUjumbeLogin('Nafasi zote ulizochagua tayari zimesajiliwa kwenye akaunti hii. Ingia badala ya kujisajili tena.',true);return;}
+          } else {
+            var role=document.getElementById('tag-reg-role').value, scope=document.getElementById('tag-reg-scope').value;
+            if(!role){onyeshaUjumbeLogin('Chagua nafasi yako au kundi la usajili.',true);return;}
+            if(tagRegType==='shemasi'){var kundiShemasi=role;role=document.getElementById('tag-reg-shemasi-role').value;if(!role){onyeshaUjumbeLogin('Chagua cheo cha shemasi.',true);return;}if(kundiShemasi==='Mashemasi wa Zoni'&&!scope){onyeshaUjumbeLogin('Chagua zoni yako.',true);return;}if(kundiShemasi==='Uongozi Mkuu wa Mashemasi')scope='';}
+            if((tagRegType==='kanisa'&&role==='Mchungaji wa Idara')&&!scope){onyeshaUjumbeLogin('Chagua idara.',true);return;}
+            var scopeName='Kanisa'; if(tagRegType==='kanisa'&&role==='Mchungaji wa Idara'){var deptFound=IDARA_LIST.find(function(d){return d.id===scope;}); if(!deptFound){onyeshaUjumbeLogin('Idara uliyochagua haijatambulika.',true);return;} scopeName=deptFound.jina;} if(tagRegType==='shemasi'&&scope){var zoneFound=TAG_ZONES.find(function(z){return z.id===scope;}); if(!zoneFound){onyeshaUjumbeLogin('Zoni uliyochagua haijatambulika.',true);return;} scopeName=zoneFound.name;}
+            var cheo=role, idara=scopeName;
+            if(tagRegType==='shemasi'){idara=(role==='Shemasi Mkuu'||role==='Shemasi Mkuu Msaidizi')?'Uongozi Mkuu wa Mashemasi':scopeName;}
+            if(tagRegType==='kanisa'&&role!=='Mchungaji wa Idara') idara='Uongozi Mkuu';
+            var obj={jina:jina,simu:document.getElementById('tag-reg-leader-simu').value.trim(),idara:idara,cheo:cheo,username:username,password:pass,scopeType:tagRegType,scopeId:scope||'kanisa'};
+            if(!window.sajiliKiongoziCloud){onyeshaUjumbeLogin('Huduma ya Firebase haijaanza. Fungua mfumo kupitia HTTPS.',true);return;}
+            if(window.pataKiongoziCloud){
+              var akauntiIliyopo=await window.pataKiongoziCloud(username);
+              if(akauntiIliyopo){
+                var hashIliyoingizwa=await badiliPasswordKuwaHash(pass);
+                if(!akauntiIliyopo.passHash || akauntiIliyopo.passHash!==hashIliyoingizwa){
+                  onyeshaUjumbeLogin('Password haijathibitishwa kwa akaunti hii. Ingia kwanza uhakikishe unatumia password sahihi.',true);return;
+                }
+                obj.passHash=akauntiIliyopo.passHash;delete obj.password;
+              }
+            }
+            var res=await window.sajiliKiongoziCloud(obj); if(res==='exists'){onyeshaUjumbeLogin('Nafasi hii ya uongozi tayari imechukuliwa na mtu mwingine. Unaweza kuchagua cheo kingine au idara nyingine.',true);return;} if(res==='already_registered'){onyeshaUjumbeLogin('Username hii tayari imesajiliwa kwenye nafasi hii. Akaunti yako ipo; unaweza kuingia badala ya kujisajili tena.',true);return;} if(res==='username_password_mismatch'){onyeshaUjumbeLogin('Imeshindikana kuthibitisha akaunti iliyopo. Ingia kwanza kwa username na password hizi.',true);return;} if(res!=='ok'){onyeshaUjumbeLogin('Usajili wa Cloud umeshindikana ('+String(res)+'). Hakikisha Firestore Rules zinaruhusu usajili.',true);return;}
           }
-          var res=await window.sajiliKiongoziCloud(obj); if(res==='exists'){onyeshaUjumbeLogin('Nafasi hii ya uongozi tayari imechukuliwa na mtu mwingine. Unaweza kuchagua cheo kingine au idara nyingine.',true);return;} if(res==='already_registered'){onyeshaUjumbeLogin('Username hii tayari imesajiliwa kwenye nafasi hii. Akaunti yako ipo; unaweza kuingia badala ya kujisajili tena.',true);return;} if(res==='username_password_mismatch'){onyeshaUjumbeLogin('Imeshindikana kuthibitisha akaunti iliyopo. Ingia kwanza kwa username na password hizi, kisha jaribu tena kuongeza cheo.',true);return;} if(res!=='ok'){onyeshaUjumbeLogin('Usajili wa Cloud umeshindikana ('+String(res)+'). Hakikisha Firestore Rules zinaruhusu usajili.',true);return;}
         }
         document.getElementById('login-username').value=username;document.getElementById('login-password').value='';tagBackReg();onyeshaUjumbeLogin('Usajili umefanikiwa na taarifa zimehifadhiwa Cloud. Sasa ingia kwa username na password yako.',false);badiliTabLogin('ingia');
       } catch(err){console.error('Usajili umeshindikana:',err);onyeshaUjumbeLogin('Usajili umeshindikana: '+(err.code||err.message||'Kosa la mtandao/Firebase'),true);}
