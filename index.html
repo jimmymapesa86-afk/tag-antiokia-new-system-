@@ -3082,7 +3082,16 @@
       target.insertBefore(back,target.firstChild);
       if(sehemuId==='idara')fungaIdaraMoja();
       if(sehemuId==='shemasi')fungaShemasiMoja();
-      window.scrollTo({top:0,behavior:'instant'});
+      // Hakikisha ukurasa mpya unaanzia juu mara tu baada ya kubadilisha dashboard.
+      window.scrollTo(0,0);
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
+      requestAnimationFrame(function(){
+        window.scrollTo({top:0,left:0,behavior:'auto'});
+        document.documentElement.scrollTop=0;
+        document.body.scrollTop=0;
+      });
+      setTimeout(function(){window.scrollTo(0,0);},120);
     }
 
     function tangazoKawaida(t) {
