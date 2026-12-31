@@ -5586,17 +5586,19 @@
   function openTagLogin(){
     var home=document.getElementById('ukurasa-nje');
     var login=document.getElementById('ukurasa-login');
-    if(!login){console.error('Login container #ukurasa-login haipo.');return;}
-    if(home) home.style.display='none';
-    login.style.display='block';
+    if(!login){alert('Ukurasa wa kuingia haujapatikana. Tafadhali pakia upya ukurasa.');return;}
+    document.body.classList.add('tag-login-open');
+    if(home){home.hidden=true;home.setAttribute('aria-hidden','true');home.style.setProperty('display','none','important');}
     login.hidden=false;
-    window.scrollTo(0,0);
-    if(typeof window.badiliTabLogin==='function') window.badiliTabLogin('ingia');
+    login.removeAttribute('aria-hidden');
+    login.style.setProperty('display','block','important');
+    if(typeof window.badiliTabLogin==='function'){try{window.badiliTabLogin('ingia');}catch(e){console.error('Login tab:',e);}}
+    window.scrollTo({top:0,behavior:'auto'});
   }
   window.funguaLogin=openTagLogin;
   document.addEventListener('click',function(ev){
     var btn=ev.target && ev.target.closest ? ev.target.closest('#tag-open-login') : null;
-    if(btn){ev.preventDefault();openTagLogin();}
+    if(btn){ev.preventDefault();ev.stopPropagation();openTagLogin();}
   },true);
 })();
 </script>
@@ -7366,6 +7368,12 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-action-login .kitufe-mfumo{
  body:not(.tag-authenticated) #ukurasa-nje .tag-home-action p{margin-bottom:10px!important;font-size:14px!important;}
  body:not(.tag-authenticated) #ukurasa-nje .tag-home-action .kitufe-mfumo{min-height:50px!important;font-size:15px!important;}
 }
+</style>
+<style id="tag-login-open-state-fix">
+body:not(.tag-authenticated):not(.tag-login-open) #ukurasa-nje{display:flex!important;}
+body:not(.tag-authenticated):not(.tag-login-open) #ukurasa-login{display:none!important;}
+body:not(.tag-authenticated).tag-login-open #ukurasa-nje{display:none!important;}
+body:not(.tag-authenticated).tag-login-open #ukurasa-login{display:block!important;min-height:100vh!important;}
 </style>
 </body>
 </html>
