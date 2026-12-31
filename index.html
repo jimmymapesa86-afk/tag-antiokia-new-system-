@@ -1668,7 +1668,7 @@
         <div class="tag-home-action tag-home-action-login">
           <span class="tag-home-action-kicker">TAYARI UNA AKAUNTI?</span>
           <p>Kwa viongozi na washirika ambao tayari wana akaunti ya mfumo.</p>
-          <button id="tag-open-login" type="button" class="kitufe-mfumo" onclick="funguaLogin()">Ingia kwenye Akaunti Yako &rarr;</button>
+          <button id="tag-open-login" type="button" class="kitufe-mfumo" onclick="funguaLogin()">Bonyeza Kuingia kwenye Mfumo &rarr;</button>
         </div>
       </div>
       <div class="fremu-picha">
@@ -7209,10 +7209,10 @@ html,body{min-height:100%;background-color:#0b6173!important}
 .tag-application-detail-row:last-child{border-bottom:0}
 .tag-application-detail-row strong{color:#34483d}
 .tag-application-detail-row span{color:#202820}
-/* LOGIN FIRST: ukurasa wa kuingia ndio mwanzo wa mfumo.
-   Dashboard hufunguliwa tu baada ya uthibitisho wa username na password. */
-body:not(.tag-authenticated) #ukurasa-nje{display:none!important;}
-body:not(.tag-authenticated) #ukurasa-login{display:block!important;min-height:100vh!important;}
+/* PUBLIC WELCOME FIRST: picha ya mchungaji na mke wake ionekane kabla ya login.
+   Login itafunguliwa tu baada ya kubonyeza kitufe cha kuingia kwenye mfumo. */
+body:not(.tag-authenticated) #ukurasa-nje{display:block!important;min-height:100vh!important;}
+body:not(.tag-authenticated) #ukurasa-login{display:none!important;}
 body:not(.tag-authenticated) #app-kuu{display:none!important;}
 </style>
 
