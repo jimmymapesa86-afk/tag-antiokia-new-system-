@@ -1810,6 +1810,7 @@
       <button class="kitufe-menyu" onclick="funguaSehemu('washirika', this)"><span class="tag-menu-icon" aria-hidden="true">♟</span><span class="tag-menu-copy"><strong>WASHIRIKA</strong></span></button>
       <button class="kitufe-menyu" onclick="funguaSehemu('mipango', this)"><span class="tag-menu-icon" aria-hidden="true">✧</span><span class="tag-menu-copy"><strong>MIPANGO YA MWAKA</strong></span></button>
       <button id="tag-report-dashboard-button" class="kitufe-menyu" onclick="tagOpenMemberReport(this)"><span class="tag-menu-icon" aria-hidden="true">▤</span><span class="tag-menu-copy"><strong>RIPOTI YA WASHIRIKA</strong></span></button>
+      <button class="kitufe-menyu" onclick="funguaSehemu('ripoti-ujenzi', this); tagLoadConstructionReport();"><span class="tag-menu-icon" aria-hidden="true">🏗️</span><span class="tag-menu-copy"><strong>RIPOTI YA UJENZI</strong></span></button>
     </nav>
     <nav class="tag-bottom-nav" aria-label="Menyu ya chini">
       <button type="button" class="active" onclick="rudiDashboardKuu()"><span>⌂</span>Dashboard</button>
@@ -4572,6 +4573,28 @@
     },12000);
   })();
   </script>
+    <section id="ripoti-ujenzi" class="kadi sehemu">
+      <div class="tag-ann-header"><div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>🏗️ Ripoti ya Ujenzi</h2></div><span class="tag-ann-count">Uwazi wa ahadi na michango</span></div>
+      <div class="tag-stat-grid">
+        <div class="tag-stat tag-total"><span>Jumla ya ahadi</span><strong id="ujenzi-jumla-ahadi">TSh 0</strong></div>
+        <div class="tag-stat"><span>Malipo yaliyothibitishwa</span><strong id="ujenzi-jumla-malipo">TSh 0</strong></div>
+        <div class="tag-stat"><span>Salio la ahadi</span><strong id="ujenzi-jumla-salio">TSh 0</strong></div>
+      </div>
+      <div id="ujenzi-leader-panel" class="tag-panel" style="display:none">
+        <h3>🔐 Jiko la Ujenzi — viongozi</h3><p class="tag-hint">Mwenyekiti, Katibu na Mweka Hazina wanaweza kuweka ahadi na kuthibitisha malipo.</p>
+        <div class="tag-form-grid">
+          <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
+          <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
+          <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
+          <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
+          <label>Maelezo<textarea id="ujenzi-maelezo" rows="2"></textarea></label>
+        </div>
+        <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi ahadi</button>
+        <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p><div id="ujenzi-payment-panel"></div>
+      </div>
+      <div class="tag-panel"><h3>📋 Orodha ya ahadi za ujenzi</h3><p class="tag-hint">Washirika wote wanaweza kuona ahadi na malipo yaliyothibitishwa.</p><div id="ujenzi-public-list"><p class="tag-hint">Inapakia...</p></div></div>
+    </section>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -7089,6 +7112,58 @@ html,body{min-height:100%;background-color:#0b6173!important}
     document.addEventListener('DOMContentLoaded',bindReportButtons,{once:true});
   }else{bindReportButtons();}
 })();
+
+    const ujenziCollection=collection(db,'ujenzi_ahadi');
+    function ujenziRoleAllowed(){
+      if(niMtaalamuWaMfumo())return true;
+      const allowed=['mwenyekiti','katibu','mweka hazina','mweka-hazina','treasurer'];
+      const roles=Array.isArray(mtumiajiRolesSasa)?mtumiajiRolesSasa:[];
+      const candidates=[window.mtumiajiCheoSasa,jukumuMtumiaji,...roles.map(r=>r&&r.cheo)];
+      return !!niKiongozi&&candidates.some(v=>allowed.includes(String(v||'').toLowerCase().trim()));
+    }
+    function ujenziFmt(n){return new Intl.NumberFormat('sw-TZ',{maximumFractionDigits:0}).format(Number(n)||0);}
+    function ujenziEsc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    let ujenziRecords=[];
+    async function tagLoadConstructionReport(){
+      const panel=document.getElementById('ujenzi-leader-panel'),list=document.getElementById('ujenzi-public-list');
+      if(panel)panel.style.display=ujenziRoleAllowed()?'block':'none';
+      if(list)list.textContent='Inapakia taarifa za ujenzi...';
+      try{
+        const snap=await getDocs(ujenziCollection);
+        ujenziRecords=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.jina||'').localeCompare(String(b.jina||''),'sw'));
+        const total=ujenziRecords.reduce((n,r)=>n+(Number(r.ahadi)||0),0),paid=ujenziRecords.reduce((n,r)=>n+(Number(r.malipo)||0),0);
+        document.getElementById('ujenzi-jumla-ahadi').textContent='TSh '+ujenziFmt(total);
+        document.getElementById('ujenzi-jumla-malipo').textContent='TSh '+ujenziFmt(paid);
+        document.getElementById('ujenzi-jumla-salio').textContent='TSh '+ujenziFmt(Math.max(0,total-paid));
+        if(!ujenziRecords.length){list.innerHTML='<p class="tag-hint">Kwa sasa hakuna ahadi ya ujenzi iliyowekwa.</p>';return;}
+        list.innerHTML=ujenziRecords.map(r=>{
+          const a=Number(r.ahadi)||0,p=Number(r.malipo)||0,bal=Math.max(0,a-p),done=a>0&&bal===0;
+          return '<article class="tag-panel" style="margin:10px 0"><strong>'+ujenziEsc(r.jina)+'</strong><p>Ahadi: <b>TSh '+ujenziFmt(a)+'</b></p><p>Amelipa: <b>TSh '+ujenziFmt(p)+'</b></p><p>Salio: <b>TSh '+ujenziFmt(bal)+'</b></p><b style="color:'+(done?'#16834b':'#9a741e')+'">'+(done?'✓ AHADI IMEKAMILIKA':'INAENDELEA')+'</b></article>';
+        }).join('');
+        const pay=document.getElementById('ujenzi-payment-panel');
+        if(pay&&ujenziRoleAllowed())pay.innerHTML='<h3>Thibitisha malipo ya ziada</h3>'+ujenziRecords.map(r=>'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><span>'+ujenziEsc(r.jina)+' — salio TSh '+ujenziFmt(Math.max(0,(Number(r.ahadi)||0)-(Number(r.malipo)||0)))+'</span><input id="ujenzi-pay-'+r.id+'" type="number" min="1" placeholder="Kiasi"><button type="button" class="tag-primary" onclick="tagConfirmConstructionPayment(\''+r.id+'\')">Thibitisha</button></div>').join('');
+      }catch(e){console.error(e);if(list)list.innerHTML='<p class="tag-hint">Imeshindikana kupakia ripoti. Hakiki ruhusa za Firestore.</p>';}
+    }
+    async function tagSaveConstructionPledge(){
+      if(!ujenziRoleAllowed()){alert('Huna ruhusa ya kuweka taarifa za ujenzi.');return;}
+      const jina=document.getElementById('ujenzi-jina').value.trim(),ahadi=Number(document.getElementById('ujenzi-ahadi').value),malipo=Number(document.getElementById('ujenzi-malipo').value||0),status=document.getElementById('ujenzi-status'),btn=document.getElementById('ujenzi-save');
+      if(!jina||!Number.isFinite(ahadi)||ahadi<=0||!Number.isFinite(malipo)||malipo<0||malipo>ahadi){status.textContent='Jaza jina na ahadi sahihi; malipo yasizidi ahadi.';return;}
+      btn.disabled=true;status.textContent='Inahifadhi kwenye Cloud...';
+      try{
+        await addDoc(ujenziCollection,{jina,ahadi,malipo,tarehe:document.getElementById('ujenzi-tarehe').value||'',maelezo:document.getElementById('ujenzi-maelezo').value.trim(),createdAt:Date.now(),createdBy:mtumiajiUsername||mtumiajiSasaLabel});
+        ['ujenzi-jina','ujenzi-ahadi','ujenzi-tarehe','ujenzi-maelezo'].forEach(id=>document.getElementById(id).value='');document.getElementById('ujenzi-malipo').value='0';
+        status.textContent='Taarifa imehifadhiwa kikamilifu.';await tagLoadConstructionReport();
+      }catch(e){console.error(e);status.textContent='Imeshindikana kuhifadhi. Hakiki ruhusa za Firestore.';}
+      finally{btn.disabled=false;}
+    }
+    async function tagConfirmConstructionPayment(id){
+      if(!ujenziRoleAllowed())return;
+      const field=document.getElementById('ujenzi-pay-'+id),amount=Number(field&&field.value),r=ujenziRecords.find(x=>x.id===id);
+      if(!r||!Number.isFinite(amount)||amount<=0||amount>Math.max(0,(Number(r.ahadi)||0)-(Number(r.malipo)||0))){alert('Weka kiasi sahihi kisichozidi salio.');return;}
+      try{await setDoc(doc(db,'ujenzi_ahadi',id),{malipo:(Number(r.malipo)||0)+amount,updatedAt:Date.now(),updatedBy:mtumiajiUsername||mtumiajiSasaLabel},{merge:true});await tagLoadConstructionReport();}
+      catch(e){console.error(e);alert('Malipo hayajahifadhiwa. Hakiki ruhusa za Firestore.');}
+    }
+    window.tagLoadConstructionReport=tagLoadConstructionReport;window.tagSaveConstructionPledge=tagSaveConstructionPledge;window.tagConfirmConstructionPayment=tagConfirmConstructionPayment;
 </script>
 
 <style id="tag-dashboard-vip-final">
