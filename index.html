@@ -1762,6 +1762,28 @@
 
   <!-- 3. APP KUU -->
   <div id="app-kuu" hidden>
+    <section id="ripoti-ujenzi" class="kadi sehemu">
+      <div class="tag-ann-header"><div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>🏗️ Ripoti ya Ujenzi</h2></div><span class="tag-ann-count">Uwazi wa ahadi na michango</span></div>
+      <div class="tag-stat-grid">
+        <div class="tag-stat tag-total"><span>Jumla ya ahadi</span><strong id="ujenzi-jumla-ahadi">TSh 0</strong></div>
+        <div class="tag-stat"><span>Malipo yaliyothibitishwa</span><strong id="ujenzi-jumla-malipo">TSh 0</strong></div>
+        <div class="tag-stat"><span>Salio la ahadi</span><strong id="ujenzi-jumla-salio">TSh 0</strong></div>
+      </div>
+      <div id="ujenzi-leader-panel" class="tag-panel" style="display:none">
+        <h3>🔐 Jiko la Ujenzi — viongozi</h3><p class="tag-hint">Mwenyekiti, Katibu na Mweka Hazina wanaweza kuweka ahadi na kuthibitisha malipo.</p>
+        <div class="tag-form-grid">
+          <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
+          <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
+          <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
+          <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
+          <label>Maelezo<textarea id="ujenzi-maelezo" rows="2"></textarea></label>
+        </div>
+        <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi ahadi</button>
+        <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p><div id="ujenzi-payment-panel"></div>
+      </div>
+      <div class="tag-panel"><h3>📋 Orodha ya ahadi za ujenzi</h3><p class="tag-hint">Washirika wote wanaweza kuona ahadi na malipo yaliyothibitishwa.</p><div id="ujenzi-public-list"><p class="tag-hint">Inapakia...</p></div></div>
+    </section>
+
     <div class="juu-bar tag-admin-top">
       <span class="tag-admin-avatar" aria-hidden="true"><span></span></span>
       <div class="tag-admin-identity">
@@ -2476,27 +2498,7 @@
         <a class="mawasiliano-link" href="tel:+255000000000">[Weka namba ya simu hapa]</a>
       </p>
     </section>
-    <section id="ripoti-ujenzi" class="kadi sehemu">
-      <div class="tag-ann-header"><div class="tag-ann-title-wrap"><span class="tag-ann-kicker">TAG ANTIOKIA CHRISTIAN CENTRE</span><h2>🏗️ Ripoti ya Ujenzi</h2></div><span class="tag-ann-count">Uwazi wa ahadi na michango</span></div>
-      <div class="tag-stat-grid">
-        <div class="tag-stat tag-total"><span>Jumla ya ahadi</span><strong id="ujenzi-jumla-ahadi">TSh 0</strong></div>
-        <div class="tag-stat"><span>Malipo yaliyothibitishwa</span><strong id="ujenzi-jumla-malipo">TSh 0</strong></div>
-        <div class="tag-stat"><span>Salio la ahadi</span><strong id="ujenzi-jumla-salio">TSh 0</strong></div>
-      </div>
-      <div id="ujenzi-leader-panel" class="tag-panel" style="display:none">
-        <h3>🔐 Jiko la Ujenzi — viongozi</h3><p class="tag-hint">Mwenyekiti, Katibu na Mweka Hazina wanaweza kuweka ahadi na kuthibitisha malipo.</p>
-        <div class="tag-form-grid">
-          <label>Jina la mchangiaji<input id="ujenzi-jina" type="text" placeholder="Jina kamili"></label>
-          <label>Kiasi cha ahadi (TSh)<input id="ujenzi-ahadi" type="number" min="1" step="1"></label>
-          <label>Kiasi kilicholipwa sasa (TSh)<input id="ujenzi-malipo" type="number" min="0" step="1" value="0"></label>
-          <label>Tarehe ya ahadi<input id="ujenzi-tarehe" type="date"></label>
-          <label>Maelezo<textarea id="ujenzi-maelezo" rows="2"></textarea></label>
-        </div>
-        <button type="button" class="tag-primary" id="ujenzi-save" onclick="tagSaveConstructionPledge()">💾 Hifadhi ahadi</button>
-        <p id="ujenzi-status" class="tag-hint" aria-live="polite"></p><div id="ujenzi-payment-panel"></div>
-      </div>
-      <div class="tag-panel"><h3>📋 Orodha ya ahadi za ujenzi</h3><p class="tag-hint">Washirika wote wanaweza kuona ahadi na malipo yaliyothibitishwa.</p><div id="ujenzi-public-list"><p class="tag-hint">Inapakia...</p></div></div>
-    </section>
+
   </div>
 
 
