@@ -3185,6 +3185,18 @@
         document.body.scrollTop=0;
       });
       setTimeout(function(){window.scrollTo(0,0);},120);
+      if(sehemuId==='fomu-ushirika'){
+        var bringFormToTop=function(){
+          target.scrollIntoView({block:'start',behavior:'auto'});
+          var formFrame=document.getElementById('tag-member-form-frame');
+          if(formFrame&&formFrame.contentWindow){
+            try{formFrame.contentWindow.scrollTo(0,0);}catch(e){}
+          }
+        };
+        requestAnimationFrame(bringFormToTop);
+        setTimeout(bringFormToTop,180);
+        setTimeout(bringFormToTop,650);
+      }
     }
 
     function tangazoKawaida(t) {
@@ -7413,6 +7425,11 @@ body:not(.tag-authenticated):not(.tag-login-open) #ukurasa-nje{display:flex!impo
 body:not(.tag-authenticated):not(.tag-login-open) #ukurasa-login{display:none!important;}
 body:not(.tag-authenticated).tag-login-open #ukurasa-nje{display:none!important;}
 body:not(.tag-authenticated).tag-login-open #ukurasa-login{display:block!important;min-height:100vh!important;}
+</style>
+<style id="tag-member-form-open-top-fix">
+#fomu-ushirika{scroll-margin-top:12px!important;}
+#fomu-ushirika.active{min-height:100vh!important;}
+#tag-member-form-frame-wrap{scroll-margin-top:12px!important;}
 </style>
 </body>
 </html>
