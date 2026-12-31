@@ -54,53 +54,14 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Set up Python for launcher icon
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Apply official TAG launcher icon
-        shell: bash
-        run: |
-          set -euxo pipefail
-          test -s android-wrapper/www/tag-emblem.webp
-          python -m pip install --quiet pillow
-          cat > /tmp/make_tag_icon.py <<'PY'
-          from PIL import Image, ImageOps
-          from pathlib import Path
-
-          source_path = Path("android-wrapper/www/tag-emblem.webp")
-          source = Image.open(source_path).convert("RGBA")
-          canvas = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
-          fitted = ImageOps.contain(source, (440, 440), method=Image.Resampling.LANCZOS)
-          canvas.alpha_composite(fitted, ((512 - fitted.width) // 2, (512 - fitted.height) // 2))
-
-          res = Path("android-wrapper/android/app/src/main/res")
-          for folder, size in {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }.items():
-              target = res / folder
-              target.mkdir(parents=True, exist_ok=True)
-              icon = canvas.resize((size, size), Image.Resampling.LANCZOS)
-              for filename in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                  icon.save(target / filename, optimize=True)
-          print("TAG launcher icons generated from", source_path)
-          PY
-          python /tmp/make_tag_icon.py
-          find android-wrapper/android/app/src/main/res -maxdepth 2 -name 'ic_launcher*.png' -print
-
-      - name: Apply official TAG launcher icon
+      - name: Generate official TAG launcher icons
         run: |
           cd android-wrapper
           npm install --save-dev sharp
           node --input-type=module <<'EOF'
           import sharp from 'sharp';
           import fs from 'node:fs/promises';
-          const source = '../tag-emblem.webp';
+          const source = '../tag-emblem.svg';
           const root = 'android/app/src/main/res';
           const sizes = { mdpi:48, hdpi:72, xhdpi:96, xxhdpi:144, xxxhdpi:192 };
           for (const [density, size] of Object.entries(sizes)) {
@@ -111,6 +72,7 @@ jobs:
             await fs.writeFile(`${dir}/ic_launcher_round.png`, png);
             await fs.writeFile(`${dir}/ic_launcher_foreground.png`, png);
           }
+          console.log('Generated Android launcher icons from the official TAG SVG.');
           EOF
 
       - name: Build Android APK
