@@ -60,35 +60,38 @@ jobs:
           python-version: "3.12"
 
       - name: Apply official TAG launcher icon
+        shell: bash
         run: |
+          set -euxo pipefail
+          test -s android-wrapper/www/tag-emblem.webp
           python -m pip install --quiet pillow
-          python - <<'PY'
+          cat > /tmp/make_tag_icon.py <<'PY'
           from PIL import Image, ImageOps
           from pathlib import Path
 
-          source = Image.open("android-wrapper/www/tag-emblem.webp").convert("RGBA")
+          source_path = Path("android-wrapper/www/tag-emblem.webp")
+          source = Image.open(source_path).convert("RGBA")
           canvas = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
-          fitted = ImageOps.contain(source, (440, 440), Image.Resampling.LANCZOS)
-          x = (512 - fitted.width) // 2
-          y = (512 - fitted.height) // 2
-          canvas.alpha_composite(fitted, (x, y))
+          fitted = ImageOps.contain(source, (440, 440), method=Image.Resampling.LANCZOS)
+          canvas.alpha_composite(fitted, ((512 - fitted.width) // 2, (512 - fitted.height) // 2))
 
           res = Path("android-wrapper/android/app/src/main/res")
-          sizes = {
+          for folder, size in {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
               "mipmap-xhdpi": 96,
               "mipmap-xxhdpi": 144,
               "mipmap-xxxhdpi": 192,
-          }
-          for folder, size in sizes.items():
+          }.items():
               target = res / folder
               target.mkdir(parents=True, exist_ok=True)
               icon = canvas.resize((size, size), Image.Resampling.LANCZOS)
-              icon.save(target / "ic_launcher.png", optimize=True)
-              icon.save(target / "ic_launcher_round.png", optimize=True)
-              icon.save(target / "ic_launcher_foreground.png", optimize=True)
+              for filename in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  icon.save(target / filename, optimize=True)
+          print("TAG launcher icons generated from", source_path)
           PY
+          python /tmp/make_tag_icon.py
+          find android-wrapper/android/app/src/main/res -maxdepth 2 -name 'ic_launcher*.png' -print
 
       - name: Build Android APK
         working-directory: android-wrapper/android
