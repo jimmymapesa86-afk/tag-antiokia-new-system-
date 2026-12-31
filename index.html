@@ -6,9 +6,6 @@
   <title>TAG ANTIOKIA</title>
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#7f1d1d">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     /* Hakikisha ukurasa wa mbele hauonekani pamoja na mfumo baada ya login. */
     body.tag-authenticated #ukurasa-nje,
@@ -5662,13 +5659,6 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     window.tagLoadConstructionReport=tagLoadConstructionReport;window.tagSaveConstructionPledge=tagSaveConstructionPledge;window.tagConfirmConstructionPayment=tagConfirmConstructionPayment;
 </script>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-  </script>
 
 <script id="tag-home-login-handler">
 (function(){
