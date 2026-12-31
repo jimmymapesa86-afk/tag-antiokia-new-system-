@@ -9,6 +9,8 @@
 <path d="M80 330 Q190 292 290 365 M520 330 Q410 292 310 365" fill="none" stroke="#111" stroke-width="5"/>
 <!-- Yellow TAG shield -->
 <path d="M155 205 L445 205 L438 390 Q425 505 300 575 Q175 505 162 390Z" fill="#ffe000" stroke="#050505" stroke-width="15" stroke-linejoin="round"/>
+<!-- Lower tail of the red cross, visible below-left of the shield -->
+<path d="M190 405 L245 430 L190 535 L135 510 Z" fill="#ed171f" stroke="#050505" stroke-width="12" stroke-linejoin="round"/>
 <!-- Name plate -->
 <rect x="164" y="215" width="272" height="100" fill="#ffe000" stroke="#050505" stroke-width="10"/>
 <path d="M164 315 H436" stroke="#050505" stroke-width="9"/>
