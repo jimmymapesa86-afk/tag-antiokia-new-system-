@@ -54,6 +54,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Set up Python for launcher icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Apply official TAG launcher icon
         run: |
           python -m pip install --quiet pillow
