@@ -2164,6 +2164,31 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
  }
 }
 </style>
+<style id="tag-profile-photo-cloud-styles">
+#app-kuu .tag-profile-photo-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:56px;padding:0;overflow:visible;border:2px solid #d9bd72;border-radius:50%;background:linear-gradient(145deg,#f8fbff,#dce8f4);cursor:pointer;box-shadow:0 4px 12px rgba(12,34,65,.18)}
+#app-kuu .tag-profile-photo-trigger>img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#app-kuu .tag-profile-photo-trigger>span:first-of-type{width:22px;height:22px;border:3px solid #6c829c;border-radius:50%;position:relative}
+#app-kuu .tag-profile-photo-trigger>span:first-of-type:after{content:"";position:absolute;left:-9px;top:20px;width:34px;height:17px;border:3px solid #6c829c;border-bottom:0;border-radius:20px 20px 0 0}
+#app-kuu .tag-profile-camera{position:absolute;right:-4px;bottom:-3px;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#1676c5;color:white;font:700 18px/18px Arial;box-shadow:0 2px 6px #0003}
+.tag-profile-photo-modal[hidden]{display:none!important}
+.tag-profile-photo-modal{position:fixed;inset:0;z-index:100100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,18,38,.68);backdrop-filter:blur(8px)}
+.tag-profile-photo-card{width:min(100%,390px);padding:25px 22px 20px;border:1px solid #d5e2f2;border-radius:25px;background:linear-gradient(155deg,#fff 0%,#f0f5fb 100%);color:#142b48;text-align:center;box-shadow:0 24px 70px #06152d66}
+.tag-profile-cloud-icon{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 10px;border-radius:21px;background:linear-gradient(145deg,#0d6fc0,#143a75);color:white;font-size:38px;box-shadow:0 8px 20px #14518b44}
+.tag-profile-photo-card h2{margin:8px 0;color:#122d50;font-size:22px}
+.tag-profile-photo-card>p{margin:0 auto 14px;max-width:300px;color:#64748b;font-size:13px;line-height:1.5}
+.tag-profile-preview-wrap{display:grid;place-items:center;width:126px;height:126px;margin:14px auto 18px;overflow:hidden;border:4px solid #fff;border-radius:50%;background:linear-gradient(145deg,#dbeafe,#e2e8f0);box-shadow:0 0 0 2px #8bb6dc,0 8px 24px #18385a22}
+.tag-profile-preview-wrap img{width:100%;height:100%;object-fit:cover}
+#tag-profile-photo-preview-placeholder{font-size:54px}
+.tag-profile-choose,.tag-profile-actions button{min-height:44px;padding:10px 15px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
+.tag-profile-choose{width:100%;background:linear-gradient(120deg,#126fc0,#17447f);color:white}
+.tag-profile-actions{display:flex;gap:10px;margin-top:12px}
+.tag-profile-actions button{flex:1}
+#tag-profile-cancel{background:#e2e8f0;color:#334155}
+#tag-profile-save{background:linear-gradient(120deg,#087a58,#07533f);color:white}
+#tag-profile-save:disabled{opacity:.45;cursor:not-allowed}
+#tag-profile-status{min-height:18px;margin:12px 0 0;color:#476078;font-size:12px}
+@media(max-width:480px){#app-kuu .tag-profile-photo-trigger{flex-basis:50px;width:50px;height:50px}}
+</style>
 </head>
 <body>
 
@@ -2379,7 +2404,29 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
     </section>
 
     <div class="juu-bar tag-admin-top">
-      <span class="tag-admin-avatar" aria-hidden="true"><span></span></span>
+      <button type="button" class="tag-admin-avatar tag-profile-photo-trigger" id="tag-profile-photo-trigger" aria-label="Badilisha picha ya profaili" title="Gusa kuchagua picha">
+  <img id="tag-profile-photo" alt="Picha ya profaili" hidden>
+  <span id="tag-profile-photo-placeholder" aria-hidden="true"></span>
+  <span class="tag-profile-camera" aria-hidden="true">＋</span>
+</button>
+<input id="tag-profile-photo-file" type="file" accept="image/*" hidden>
+<div id="tag-profile-photo-modal" class="tag-profile-photo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tag-profile-photo-title">
+  <div class="tag-profile-photo-card">
+    <div class="tag-profile-cloud-icon">☁</div>
+    <h2 id="tag-profile-photo-title">Picha ya Profaili</h2>
+    <p>Chagua picha yako kutoka kwenye simu. Picha itahifadhiwa kwenye akaunti yako ya Cloud.</p>
+    <div class="tag-profile-preview-wrap">
+      <img id="tag-profile-photo-preview" alt="Hakikisho la picha uliyochagua" hidden>
+      <span id="tag-profile-photo-preview-placeholder">👤</span>
+    </div>
+    <button type="button" id="tag-profile-choose" class="tag-profile-choose">☁ Chagua picha</button>
+    <div class="tag-profile-actions">
+      <button type="button" id="tag-profile-cancel">Ghairi</button>
+      <button type="button" id="tag-profile-save" disabled>Hifadhi picha</button>
+    </div>
+    <p id="tag-profile-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
       <div class="tag-admin-identity">
         <span id="salamu-mtumiaji"><strong>Karibu!</strong></span>
         <small>● Active</small>
