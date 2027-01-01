@@ -2446,6 +2446,27 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
       </div>
     </div>
 
+    <input id="tag-profile-photo-file" type="file" accept="image/*" hidden>
+    <div id="tag-profile-photo-modal" class="tag-profile-photo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tag-profile-photo-title">
+      <div class="tag-profile-photo-card">
+        <div class="tag-profile-cloud-icon">☁</div>
+        <h2 id="tag-profile-photo-title">Picha ya Profaili</h2>
+        <p>Chagua picha kutoka kwenye simu, panga uso vizuri kisha hifadhi kwenye akaunti yako.</p>
+        <div class="tag-profile-preview-wrap">
+          <img id="tag-profile-photo-preview" alt="Hakikisho la picha" hidden>
+          <span id="tag-profile-photo-preview-placeholder">👤</span>
+        </div>
+        <label class="tag-profile-adjust">Ukubwa wa picha <input id="tag-profile-zoom" type="range" min="100" max="220" value="120"></label>
+        <label class="tag-profile-adjust">Panga uso juu/chini <input id="tag-profile-y" type="range" min="0" max="100" value="50"></label>
+        <button type="button" id="tag-profile-choose" class="tag-profile-choose">☁ Chagua picha</button>
+        <div class="tag-profile-actions">
+          <button type="button" id="tag-profile-cancel">Ghairi</button>
+          <button type="button" id="tag-profile-save" disabled>Hifadhi picha</button>
+        </div>
+        <p id="tag-profile-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
     <div id="hali-cloud" class="hali-cloud">⏳ Inaunganisha na Cloud Database...</div>
 
     <header>
@@ -5461,9 +5482,12 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
   
     // Rejesha session na ukurasa wa ndani baada ya refresh.
     window.addEventListener('load', function(){
-      // Link mpya ianze ukurasa wa mbele; refresh kwenye tab ileile irejeshe sehemu ya mtumiaji.
-      try { if(sessionStorage.getItem('tag_antiokia_active_tab_v1')==='yes') tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
+      // Link ya kawaida ianze front page. Session irejeshwe tu kwenye kitendo cha refresh.
+      var navEntry=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;
+      var isRefresh=!!(navEntry&&navEntry.type==='reload');
+      try { if(isRefresh&&sessionStorage.getItem('tag_antiokia_active_tab_v1')==='yes') tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
       try {
+        if(!isRefresh)return;
         var saved=JSON.parse(localStorage.getItem('tag_antiokia_view_v1')||'null');
         if(saved && saved.kind==='section' && saved.id){
           var target=document.getElementById(saved.id);
