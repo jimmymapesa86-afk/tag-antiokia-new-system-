@@ -5645,7 +5645,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       // Link ya kawaida ianze front page. Session irejeshwe tu kwenye kitendo cha refresh.
       var navEntry=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;
       var isRefresh=!!(navEntry&&navEntry.type==='reload');
-      try { if(isRefresh&&sessionStorage.getItem('tag_antiokia_active_tab_v1')==='yes') tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
+      try { if(isRefresh) tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
       try {
         if(!isRefresh)return;
         var saved=JSON.parse(localStorage.getItem('tag_antiokia_view_v1')||'null');
@@ -8673,6 +8673,26 @@ body:has(#app-kuu:not([style*="display: none"])){
  #app-kuu>header .tag-dashboard-total strong{
   font-size:clamp(29px,6.2vw,39px)!important;
  }
+}
+</style><style id="tag-refresh-restore-and-dashboard-compact-v2">
+/* Restore an existing signed-in session on refresh, even if the older tab flag is absent. */
+#app-kuu>header{
+ padding-top:13px!important;
+ padding-bottom:9px!important;
+ margin-top:8px!important;
+ margin-bottom:10px!important;
+}
+#app-kuu>header .nembo-header{width:60px!important;height:60px!important;margin-bottom:5px!important}
+#app-kuu>header h1{font-size:clamp(19px,4.5vw,28px)!important;line-height:1.12!important}
+#app-kuu>header p{font-size:clamp(11px,2.7vw,15px)!important}
+#app-kuu>header .tag-dashboard-members{margin-top:8px!important;padding:6px!important}
+#app-kuu>header .tag-dashboard-breakdown-item{min-height:55px!important;padding:5px 2px!important}
+#app-kuu>header .tag-dashboard-total{min-height:62px!important;padding:4px 7px!important}
+@media(max-width:600px){
+ #app-kuu>header{padding:12px 7px 8px!important;margin:7px auto 9px!important}
+ #app-kuu>header .nembo-header{width:56px!important;height:56px!important}
+ #app-kuu>header .tag-dashboard-breakdown-item{min-height:53px!important}
+ #app-kuu>header .tag-dashboard-total{min-height:59px!important}
 }
 </style></body>
 </html>
