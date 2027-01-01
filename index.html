@@ -3833,14 +3833,16 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       save.addEventListener('click',async function(){
         if(!selectedFile||typeof window.tagUploadProfilePhoto!=='function'){status.textContent='Huduma ya Cloud haijawa tayari.';return;}
         save.disabled=true;status.textContent='Inapakia picha kwenye Cloud...';
-        var dataUrl=await new Promise(function(resolve,reject){
-          var img=new Image();var objectUrl=URL.createObjectURL(selectedFile);
-          img.onload=function(){try{var scale=Math.min(1,700/Math.max(img.naturalWidth,img.naturalHeight));var canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));var ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);var value=canvas.toDataURL('image/jpeg',0.68);URL.revokeObjectURL(objectUrl);resolve(value);}catch(e){URL.revokeObjectURL(objectUrl);reject(e);}};
-          img.onerror=function(){URL.revokeObjectURL(objectUrl);reject(new Error('Picha haikusomeka.'));};img.src=objectUrl;
-        });
-        var result=await window.tagUploadProfilePhoto(dataUrl);
-        if(result&&result.ok){showPhoto(result.url);status.textContent='Picha imehifadhiwa kwenye akaunti yako.';selectedFile=null;setTimeout(closeModal,900);}
-        else{status.textContent=(result&&result.message)||'Picha haijahifadhiwa. Jaribu tena.';save.disabled=false;}
+        try{
+          var dataUrl=await new Promise(function(resolve,reject){
+            var img=new Image();var objectUrl=URL.createObjectURL(selectedFile);
+            img.onload=function(){try{var scale=Math.min(1,520/Math.max(img.naturalWidth,img.naturalHeight));var canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));var ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);var value=canvas.toDataURL('image/jpeg',0.52);URL.revokeObjectURL(objectUrl);resolve(value);}catch(e){URL.revokeObjectURL(objectUrl);reject(e);}};
+            img.onerror=function(){URL.revokeObjectURL(objectUrl);reject(new Error('Picha haikusomeka.'));};img.src=objectUrl;
+          });
+          var result=await window.tagUploadProfilePhoto(dataUrl);
+          if(result&&result.ok){showPhoto(result.url);status.textContent='Picha imehifadhiwa kwenye akaunti yako.';selectedFile=null;setTimeout(closeModal,900);}
+          else{status.textContent=(result&&result.message)||'Picha haijahifadhiwa. Jaribu tena.';save.disabled=false;}
+        }catch(e){console.error('Profile photo processing failed:',e);status.textContent='Imeshindikana kuandaa picha. Chagua picha nyingine.';save.disabled=false;}
       });
       window.addEventListener('tag-app-opened',async function(){
         if(typeof window.tagGetProfilePhoto!=='function')return;
@@ -5496,8 +5498,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     const storage = getStorage(app);
     window.tagFirebaseReady = true;
 
-    // Hifadhi picha kwenye Firestore kwa username ili viongozi na washirika wote watumie njia moja.
-    // Hii huepuka kutegemea Firebase Storage Auth kwa akaunti za viongozi za mfumo wa zamani.
+    // Hifadhi picha ndani ya rekodi ya kiongozi iliyopo, si collection mpya yenye rules zisizojulikana.
     window.tagUploadProfilePhoto = async function(dataUrl) {
       try {
         const session=JSON.parse(localStorage.getItem('tag_antiokia_session_v1')||'null');
@@ -5505,13 +5506,18 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         if(!username)return {ok:false,message:'Akaunti haijatambulika. Toka kisha ingia tena.'};
         if(typeof dataUrl!=='string'||!dataUrl.startsWith('data:image/jpeg;base64,'))return {ok:false,message:'Picha haijaandaliwa vizuri. Chagua tena.'};
         if(dataUrl.length>850000)return {ok:false,message:'Picha bado ni kubwa. Chagua picha nyingine.'};
-        await setDoc(doc(db,'profile_picha',username),{username:username,picha:dataUrl,updatedAt:Date.now()},{merge:true});
+        const leaderRef=doc(db,'viongozi',username);
+        const leaderSnap=await getDoc(leaderRef);
+        if(!leaderSnap.exists())return {ok:false,message:'Rekodi ya akaunti haijapatikana kwenye Cloud. Hakikisha umeingia tena.'};
+        await setDoc(leaderRef,{pichaProfaili:dataUrl,pichaProfailiUpdatedAt:Date.now()},{merge:true});
         return {ok:true,url:dataUrl};
       } catch(e) {
         console.error('Profile photo save failed:',e);
         let message='Picha haijahifadhiwa. Jaribu tena.';
-        if(e&&e.code==='permission-denied')message='Firebase imezuia kuhifadhi picha. Ruhusa za Firestore zinahitaji kurekebishwa.';
-        else if(e&&e.code==='unavailable')message='Cloud haipatikani kwa sasa. Hakikisha intaneti kisha jaribu tena.';
+        if(e&&e.code==='permission-denied')message='Ruhusa za Cloud zimezuia kubadilisha rekodi ya akaunti. Msimamizi anahitaji kurekebisha Firestore Rules.';
+        else if(e&&e.code==='unavailable')message='Cloud haipatikani. Hakikisha intaneti kisha jaribu tena.';
+        else if(e&&e.code==='resource-exhausted')message='Picha ni kubwa kwa hifadhi ya Cloud. Chagua picha ndogo zaidi.';
+        else if(e&&e.code==='not-found')message='Akaunti haijapatikana kwenye Cloud. Ingia tena.';
         return {ok:false,message:message};
       }
     };
@@ -5520,10 +5526,10 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         const session=JSON.parse(localStorage.getItem('tag_antiokia_session_v1')||'null');
         const username=String((session&&session.username)||'').trim().toLowerCase();
         if(!username)return {ok:false};
-        const snap=await getDoc(doc(db,'profile_picha',username));
+        const snap=await getDoc(doc(db,'viongozi',username));
         if(!snap.exists())return {ok:false};
         const data=snap.data();
-        return data&&data.picha?{ok:true,url:data.picha}:{ok:false};
+        return data&&data.pichaProfaili?{ok:true,url:data.pichaProfaili}:{ok:false};
       } catch(e) { console.warn('Profile photo load failed:',e.code||e);return {ok:false}; }
     };
     const usernameEmail = (u) => String(u||'').toLowerCase()+'@accounts.tagantiokia.org';
