@@ -4142,9 +4142,21 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         target.style.setProperty('padding','12px 12px 28px','important');
         target.style.setProperty('background','#f4f6f2','important');
       } else {
-        window.scrollTo({top:0,left:0,behavior:'auto'});
-        document.documentElement.scrollTop=0;
-        document.body.scrollTop=0;
+        // Sehemu ifunguke kuanzia juu kabisa; baadhi ya simu hutekeleza scroll kabla
+        // ya CSS ya .active kuonekana, hivyo rudia baada ya layout kukamilika.
+        var rudishaJuu=function(){
+          try{window.scrollTo(0,0);}catch(e){}
+          document.documentElement.scrollTop=0;
+          document.body.scrollTop=0;
+          appKuu.scrollTop=0;
+          target.scrollTop=0;
+        };
+        rudishaJuu();
+        requestAnimationFrame(function(){
+          rudishaJuu();
+          requestAnimationFrame(rudishaJuu);
+        });
+        setTimeout(rudishaJuu,120);
       }
     }
 
