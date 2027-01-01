@@ -8673,22 +8673,25 @@ body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
       var view=JSON.parse(localStorage.getItem('tag_antiokia_view_v1')||'null');
       if(!view)localStorage.setItem('tag_antiokia_view_v1',JSON.stringify({kind:'home',id:'',sub:'',scrollY:window.scrollY||0}));
     } catch(e){console.warn('Imeshindikana kuhifadhi hali kabla ya refresh:',e);}
-    // Hifadhi scroll pekee; usibadilishe ukurasa uliorekodiwa na navigation.
-    // funguaSehemu/funguaIdaraMoja tayari huandika ukurasa sahihi kwenye localStorage.
+    // Tambua ukurasa unaoonekana SASA, si kumbukumbu ya ukurasa wa zamani.
     try {
-      var savedView = JSON.parse(localStorage.getItem('tag_antiokia_view_v1') || 'null');
-      if (savedView && savedView.kind) {
-        savedView.scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-        localStorage.setItem('tag_antiokia_view_v1', JSON.stringify(savedView));
-      } else {
-        var openSection = document.querySelector('#app-kuu .sehemu.active');
-        if (openSection && openSection.id) {
-          tagSaveCurrentView('section', openSection.id, '');
+      var appNow = document.getElementById('app-kuu');
+      var openSection = document.querySelector('#app-kuu .sehemu.active');
+      var openDepartment = (typeof idaraIliyofunguliwa !== 'undefined') ? idaraIliyofunguliwa : '';
+      if (appNow && appNow.classList.contains('page-focus') && openSection && openSection.id) {
+        if (openSection.id === 'idara' && openDepartment) {
+          tagSaveCurrentView('department', openDepartment, '');
         } else {
-          tagSaveCurrentView('home', '', '');
+          var currentSub = (openSection.id === 'usimamizi-matangazo' &&
+            document.getElementById('jikoni-matangazo') &&
+            document.getElementById('jikoni-matangazo').classList.contains('active')) ? 'jikoni' : '';
+          tagSaveCurrentView('section', openSection.id, currentSub);
         }
+      } else {
+        // Dashboard ndiyo inayoonekana sasa; usirudishe ukurasa wa zamani.
+        tagSaveCurrentView('home', '', '');
       }
-    } catch(e) { console.warn('Imeshindikana kuhifadhi ukurasa ulio wazi:', e); }
+    } catch(e) { console.warn('Imeshindikana kuhifadhi ukurasa unaoonekana:', e); }
     // Ongeza alama ya cache bila kubadilisha njia au query zilizopo.
     var refreshUrl = new URL(window.location.href);
     refreshUrl.searchParams.set('tag_refresh', String(Date.now()));
