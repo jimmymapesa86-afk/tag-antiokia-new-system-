@@ -3991,9 +3991,12 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       var ukurasaLogin = document.getElementById('ukurasa-login');
       var appKuu = document.getElementById('app-kuu');
       document.body.classList.add('tag-authenticated');
-      // Ondoa kabisa front page kwenye DOM wakati dashboard imefunguliwa.
-      // Itarudi baada ya logout kwa reload ya ukurasa.
-      if (ukurasaNje) ukurasaNje.remove();
+      // Ficha front page bila kuiondoa kwenye DOM ili iweze kurudishwa wakati wa logout.
+      if (ukurasaNje) {
+        ukurasaNje.hidden = true;
+        ukurasaNje.setAttribute('aria-hidden', 'true');
+        ukurasaNje.style.setProperty('display', 'none', 'important');
+      }
       if (ukurasaLogin) { ukurasaLogin.hidden = true; ukurasaLogin.style.setProperty('display','none','important'); ukurasaLogin.setAttribute('aria-hidden','true'); }
       if (appKuu) { appKuu.hidden = false; appKuu.style.setProperty('display','block','important'); }
       var jinaLaKuonyesha=(String(mtumiajiUsername||'').trim().toLowerCase()==='james_kijangwa' && mtumiajiSasaLabel) ? mtumiajiSasaLabel : jina;
@@ -4070,15 +4073,25 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       document.body.classList.remove('tag-authenticated');
       var publicPage=document.getElementById('ukurasa-nje');
       var loginPage=document.getElementById('ukurasa-login');
-      if(publicPage){publicPage.hidden=false;publicPage.style.removeProperty('display');publicPage.removeAttribute('aria-hidden');}
-      if(loginPage){loginPage.hidden=false;loginPage.style.removeProperty('display');loginPage.removeAttribute('aria-hidden');}
-      document.getElementById('app-kuu').hidden = true;
-      document.getElementById('app-kuu').style.setProperty('display','none','important');
-      document.getElementById('ukurasa-login').style.display = 'none';
-      document.getElementById('ukurasa-nje').style.display = 'block';
-      document.getElementById('login-password').value = '';
-      // Pakia upya ukurasa bila session ili kuonyesha front page pekee.
-      window.location.reload();
+      var appPage=document.getElementById('app-kuu');
+      if(appPage){
+        appPage.hidden = true;
+        appPage.setAttribute('aria-hidden','true');
+        appPage.style.setProperty('display','none','important');
+      }
+      if(loginPage){
+        loginPage.hidden = true;
+        loginPage.setAttribute('aria-hidden','true');
+        loginPage.style.setProperty('display','none','important');
+      }
+      if(publicPage){
+        publicPage.hidden = false;
+        publicPage.removeAttribute('aria-hidden');
+        publicPage.style.setProperty('display','flex','important');
+      }
+      var passwordInput=document.getElementById('login-password');
+      if(passwordInput)passwordInput.value = '';
+      window.scrollTo(0,0);
     }
 
     function rudiDashboardKuu() {
