@@ -3794,6 +3794,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       } else {
         document.getElementById('salamu-mtumiaji').innerHTML = "<strong>" + jinaLaKuonyesha + "!</strong>";
       }
+      window.dispatchEvent(new Event('tag-app-opened'));
       funguaFomuTangazo();
       onyeshaMatangazo();
       onyeshaGridIdara();
@@ -3803,6 +3804,44 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       // Firebase listener inaweza kuanza kabla ya login, hivyo lazima tukague tena hapa.
       if (typeof tagRenderMembers === 'function') tagRenderMembers();
     }
+
+    (function tagProfilePhotoUI(){
+      var trigger=document.getElementById('tag-profile-photo-trigger');
+      var fileInput=document.getElementById('tag-profile-photo-file');
+      var modal=document.getElementById('tag-profile-photo-modal');
+      var preview=document.getElementById('tag-profile-photo-preview');
+      var previewPlaceholder=document.getElementById('tag-profile-photo-preview-placeholder');
+      var currentPhoto=document.getElementById('tag-profile-photo');
+      var currentPlaceholder=document.getElementById('tag-profile-photo-placeholder');
+      var save=document.getElementById('tag-profile-save');
+      var status=document.getElementById('tag-profile-status');
+      var selectedFile=null;
+      if(!trigger||!fileInput||!modal)return;
+      function showModal(){modal.hidden=false;status.textContent='';}
+      function closeModal(){modal.hidden=true;selectedFile=null;fileInput.value='';save.disabled=true;preview.removeAttribute('src');preview.hidden=true;previewPlaceholder.hidden=false;}
+      function showPhoto(url){if(!url)return;currentPhoto.src=url;currentPhoto.hidden=false;currentPlaceholder.hidden=true;}
+      trigger.addEventListener('click',function(){showModal();});
+      document.getElementById('tag-profile-choose').addEventListener('click',function(){fileInput.click();});
+      document.getElementById('tag-profile-cancel').addEventListener('click',closeModal);
+      modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+      fileInput.addEventListener('change',function(){
+        var file=fileInput.files&&fileInput.files[0];if(!file)return;
+        if(!file.type||!file.type.startsWith('image/')){status.textContent='Tafadhali chagua picha halisi.';return;}
+        if(file.size>8*1024*1024){status.textContent='Picha isizidi 8 MB.';fileInput.value='';return;}
+        selectedFile=file;preview.src=URL.createObjectURL(file);preview.hidden=false;previewPlaceholder.hidden=true;save.disabled=false;status.textContent='Picha iko tayari. Bonyeza Hifadhi picha.';
+      });
+      save.addEventListener('click',async function(){
+        if(!selectedFile||typeof window.tagUploadProfilePhoto!=='function'){status.textContent='Huduma ya Cloud haijawa tayari.';return;}
+        save.disabled=true;status.textContent='Inapakia picha kwenye Cloud...';
+        var result=await window.tagUploadProfilePhoto(selectedFile);
+        if(result&&result.ok){showPhoto(result.url);status.textContent='Picha imehifadhiwa kwenye akaunti yako.';selectedFile=null;setTimeout(closeModal,900);}
+        else{status.textContent=(result&&result.message)||'Picha haijahifadhiwa. Jaribu tena.';save.disabled=false;}
+      });
+      window.addEventListener('tag-app-opened',async function(){
+        if(typeof window.tagGetProfilePhoto!=='function')return;
+        var result=await window.tagGetProfilePhoto();if(result&&result.ok)showPhoto(result.url);
+      });
+    })();
 
     function toka() {
       // Toka ni logout halisi: futa session ili refresh inayofuata iombe login tena.
@@ -5408,6 +5447,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, getDocFromServer, setDoc, onSnapshot, collection, addDoc, deleteDoc, runTransaction, query, where, getDocs, getDocsFromServer } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
     // Firebase project rasmi ya TAG ANTIOKIA BOMBA 2 (iliyotolewa na mmiliki).
     const firebaseConfig = {
@@ -5423,7 +5463,38 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
+    const storage = getStorage(app);
     window.tagFirebaseReady = true;
+
+    // Picha za profaili huhifadhiwa Firebase Storage kwa UID ya akaunti iliyoingia.
+    window.tagUploadProfilePhoto = async function(file) {
+      try {
+        const user = auth.currentUser;
+        if (!user) return {ok:false,message:'Tafadhali ingia kwenye akaunti yako kwanza.'};
+        if (!file || !file.type || !file.type.startsWith('image/')) return {ok:false,message:'Chagua faili la picha.'};
+        if (file.size > 8 * 1024 * 1024) return {ok:false,message:'Picha ni kubwa. Chagua picha isiyozidi 8 MB.'};
+        const path = 'profile_photos/' + user.uid + '/avatar';
+        const target = storageRef(storage, path);
+        await uploadBytes(target, file, {contentType:file.type, cacheControl:'public,max-age=3600'});
+        const url = await getDownloadURL(target);
+        return {ok:true,url:url};
+      } catch (e) {
+        console.error('Profile photo upload failed:',e);
+        let message='Picha haijahifadhiwa kwenye Cloud. Jaribu tena.';
+        if (e && (e.code==='storage/unauthorized' || e.code==='storage/unauthenticated')) message='Ruhusa za Firebase Storage haziruhusu kupakia picha. Msimamizi anahitaji kuweka Storage Rules.';
+        else if (e && e.code==='storage/quota-exceeded') message='Nafasi ya Firebase Storage imejaa.';
+        else if (e && e.code==='storage/retry-limit-exceeded') message='Mtandao umesuasua. Jaribu tena.';
+        return {ok:false,message:message};
+      }
+    };
+    window.tagGetProfilePhoto = async function() {
+      try {
+        const user=auth.currentUser;
+        if(!user)return {ok:false};
+        const url=await getDownloadURL(storageRef(storage,'profile_photos/'+user.uid+'/avatar'));
+        return {ok:true,url:url};
+      } catch(e) { if(e && e.code!=='storage/object-not-found') console.warn('Profile photo could not load:',e.code||e); return {ok:false}; }
+    };
     const usernameEmail = (u) => String(u||'').toLowerCase()+'@accounts.tagantiokia.org';
     const haliEl = document.getElementById('hali-cloud');
 
