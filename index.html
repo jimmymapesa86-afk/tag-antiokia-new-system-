@@ -5640,11 +5640,13 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
     },12000);
   })();
   
-    // Rejesha session na ukurasa wa ndani baada ya refresh.
+    // Rejesha session na ukurasa wa ndani baada ya refresh au kitufe cha Onyesha mabadiliko.
     window.addEventListener('load', function(){
-      // Link ya kawaida ianze front page. Session irejeshwe tu kwenye kitendo cha refresh.
       var navEntry=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;
-      var isRefresh=!!(navEntry&&navEntry.type==='reload');
+      var forcedRefresh=false;
+      try { forcedRefresh=sessionStorage.getItem('tag_antiokia_force_restore_v1')==='yes'; } catch(e){}
+      var isRefresh=forcedRefresh||!!(navEntry&&navEntry.type==='reload');
+      if(forcedRefresh){try{sessionStorage.removeItem('tag_antiokia_force_restore_v1');}catch(e){}}
       try { if(isRefresh) tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
       try {
         if(!isRefresh)return;
@@ -8599,6 +8601,13 @@ body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
     if(button.getAttribute('aria-busy')==='true')return;
     button.setAttribute('aria-busy','true');
     button.querySelector('span').textContent='Inasasisha...';
+    try {
+      if(typeof tagHifadhiKikao==='function')tagHifadhiKikao();
+      sessionStorage.setItem('tag_antiokia_active_tab_v1','yes');
+      sessionStorage.setItem('tag_antiokia_force_restore_v1','yes');
+      var view=JSON.parse(localStorage.getItem('tag_antiokia_view_v1')||'null');
+      if(!view)localStorage.setItem('tag_antiokia_view_v1',JSON.stringify({kind:'home',id:'',sub:'',scrollY:window.scrollY||0}));
+    } catch(e){console.warn('Imeshindikana kuhifadhi hali kabla ya refresh:',e);}
     window.location.reload();
   });
 })();
