@@ -2320,6 +2320,35 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
  #app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link{font-size:0!important}
  #app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link:after{content:"Nakili";font-size:8px!important}
 }
+</style><style id="tag-notification-top-position">
+#app-kuu .juu-bar.tag-admin-top{
+ grid-template-columns:50px minmax(0,1fr) auto!important;
+ grid-template-areas:"avatar identity notify" "actions actions actions"!important;
+ row-gap:5px!important;
+}
+#app-kuu .juu-bar.tag-admin-top>#kitufe-arifa{
+ grid-area:notify!important;
+ justify-self:end!important;
+ align-self:start!important;
+ width:34px!important;
+ min-width:34px!important;
+ height:30px!important;
+ min-height:30px!important;
+ margin:0!important;
+ position:relative!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu{
+ grid-area:actions!important;
+ justify-self:end!important;
+ align-self:center!important;
+}
+@media(min-width:560px){
+ #app-kuu .juu-bar.tag-admin-top{
+  grid-template-columns:52px minmax(0,1fr) auto auto!important;
+  grid-template-areas:"avatar identity notify actions"!important;
+  row-gap:0!important;
+ }
+}
 </style></head>
 <body>
 
@@ -2544,8 +2573,8 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
         <span id="salamu-mtumiaji"><strong>Karibu!</strong></span>
         <small>● Active</small>
       </div>
+      <button id="kitufe-arifa" class="kitufe-arifa" aria-label="Arifa" onclick="funguaArifaModal()">🔔 <span id="idadi-arifa" class="beji-nyekundu" style="display:none;">0</span></button>
       <div class="vitufe-juu">
-        <button id="kitufe-arifa" class="kitufe-arifa" aria-label="Arifa" onclick="funguaArifaModal()">🔔 <span id="idadi-arifa" class="beji-nyekundu" style="display:none;">0</span></button>
         <button id="kitufe-copy-link" class="kitufe-copy" onclick="nakiliLinki()">🔗 Nakili Linki</button>
         <button class="kitufe-toka" onclick="toka()">↪ Toka</button>
       </div>
