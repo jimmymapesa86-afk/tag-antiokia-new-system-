@@ -2262,6 +2262,64 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
 @media(min-width:560px){
  #app-kuu .juu-bar.tag-admin-top{grid-template-columns:52px minmax(0,1fr) auto!important;grid-template-areas:"avatar identity actions"!important;row-gap:0!important;padding:9px 12px!important}
 }
+</style><style id="tag-profile-header-one-line">
+#app-kuu .juu-bar.tag-admin-top{
+ display:grid!important;
+ grid-template-columns:50px minmax(0,1fr) auto!important;
+ grid-template-areas:"avatar identity actions"!important;
+ align-items:center!important;
+ justify-content:stretch!important;
+ gap:8px!important;
+ width:100%!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:9px 10px!important;
+ margin:0 0 8px!important;
+ box-sizing:border-box!important;
+ border-radius:16px!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.tag-profile-photo-trigger{
+ grid-area:avatar!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ flex:none!important;align-self:center!important;margin:0!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.tag-admin-identity{
+ grid-area:identity!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-self:center!important;
+ gap:2px!important;margin:0!important;padding:0!important;
+}
+#app-kuu .juu-bar.tag-admin-top #salamu-mtumiaji{
+ display:block!important;margin:0!important;padding:0!important;
+ font-size:clamp(11px,3.2vw,15px)!important;line-height:1.15!important;
+ white-space:normal!important;
+}
+#app-kuu .juu-bar.tag-admin-top #salamu-mtumiaji:before{display:none!important;content:none!important}
+#app-kuu .juu-bar.tag-admin-top .tag-admin-identity small{
+ display:block!important;margin:0!important;padding:0!important;
+ font-size:9px!important;line-height:1.1!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu{
+ grid-area:actions!important;display:flex!important;
+ justify-self:end!important;align-self:center!important;
+ align-items:center!important;gap:4px!important;
+ margin:0!important;padding:0!important;flex-wrap:nowrap!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu button{
+ height:30px!important;min-height:30px!important;
+ padding:4px 7px!important;font-size:9px!important;
+ border-radius:9px!important;white-space:nowrap!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-arifa{width:32px!important;min-width:32px!important;padding:3px!important}
+@media(max-width:390px){
+ #app-kuu .juu-bar.tag-admin-top{grid-template-columns:42px minmax(0,1fr) auto!important;gap:5px!important;padding:7px!important}
+ #app-kuu .juu-bar.tag-admin-top>.tag-profile-photo-trigger{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+ #app-kuu .juu-bar.tag-admin-top #salamu-mtumiaji{font-size:11px!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu{gap:3px!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu button{padding:4px 5px!important;font-size:8px!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link{font-size:0!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link:after{content:"Nakili";font-size:8px!important}
+}
 </style></head>
 <body>
 
