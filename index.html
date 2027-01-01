@@ -2430,7 +2430,7 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
     </section>
 
     <div class="juu-bar tag-admin-top">
-      <button type="button" class="tag-profile-photo-trigger" id="tag-profile-photo-trigger" aria-label="Badilisha picha ya profaili" title="Gusa picha kubadilisha">
+      <button type="button" class="tag-profile-photo-trigger" id="tag-profile-photo-trigger" onclick="document.getElementById('tag-profile-photo-modal').hidden=false" aria-label="Badilisha picha ya profaili" title="Gusa picha kubadilisha">
         <img id="tag-profile-photo" alt="Picha ya profaili" hidden>
         <span id="tag-profile-photo-placeholder" aria-hidden="true"></span>
         <span class="tag-profile-camera" aria-hidden="true">＋</span>
@@ -3578,7 +3578,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
           // Akaunti ya mtaalamu wa mfumo huonyesha jukumu la kiufundi; nyadhifa zake za kanisa hubaki salama kwa ruhusa za ndani.
           var niMtaalamuMfumo=mtumiajiUsername==='james_kijangwa';
           mtumiajiSasaLabel=niMtaalamuMfumo?(mtumiaji.jina+' (Mtaalamu wa Mfumo)'):(mtumiaji.jina+' ('+maelezoCheo+')');
-          tagHifadhiKikao();funguaApp(mtumiajiSasaLabel);return;
+          try{sessionStorage.setItem('tag_antiokia_active_tab_v1','yes');}catch(e){}tagHifadhiKikao();funguaApp(mtumiajiSasaLabel);return;
         }
         if(window.tagLoginMember){
           var member=await window.tagLoginMember(username,password);
@@ -3860,7 +3860,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
 
     function toka() {
       // Toka ni logout halisi: futa session ili refresh inayofuata iombe login tena.
-      try { localStorage.removeItem('tag_antiokia_session_v1'); localStorage.removeItem('tag_antiokia_view_v1'); } catch (e) {}
+      try { localStorage.removeItem('tag_antiokia_session_v1'); localStorage.removeItem('tag_antiokia_view_v1'); sessionStorage.removeItem('tag_antiokia_active_tab_v1'); } catch (e) {}
       niKiongozi = false;
       jukumuMtumiaji = '';
       window.mtumiajiCheoSasa = '';
@@ -5461,7 +5461,8 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
   
     // Rejesha session na ukurasa wa ndani baada ya refresh.
     window.addEventListener('load', function(){
-      try { tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
+      // Link mpya ianze ukurasa wa mbele; refresh kwenye tab ileile irejeshe sehemu ya mtumiaji.
+      try { if(sessionStorage.getItem('tag_antiokia_active_tab_v1')==='yes') tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
       try {
         var saved=JSON.parse(localStorage.getItem('tag_antiokia_view_v1')||'null');
         if(saved && saved.kind==='section' && saved.id){
