@@ -8238,15 +8238,9 @@ body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
 #ukurasa-nje .tag-home-language{display:block;margin-bottom:4px;color:#e8cf83;font-family:Arial,sans-serif;font-size:10px;font-style:normal;font-weight:900;letter-spacing:.1em}
 </style>
 
-<style id="tag-app-refresh-control">
-#tag-app-refresh-control{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99999;display:flex;align-items:center;gap:7px;border:1px solid #d9bd72;border-radius:999px;padding:11px 15px;background:#064431;color:#fff4cf;font:700 13px Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.28);cursor:pointer}
-#tag-app-refresh-control:active{transform:scale(.97)}
-#tag-app-refresh-control svg{width:17px;height:17px;flex:none}
-#tag-app-refresh-control[aria-busy="true"]{opacity:.75}
-@media print{#tag-app-refresh-control{display:none!important}}
-</style>
-<button id="tag-app-refresh-control" type="button" aria-label="Onyesha mabadiliko mapya" title="Onyesha mabadiliko mapya">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6"/><path d="M18.4 15A7 7 0 0 1 6 18l-2-6"/></svg>
+
+<button id="tag-app-refresh-control" type="button" aria-label="Onyesha mabadiliko mapya" title="Onyesha mabadiliko mapya" style="position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99999;display:flex;align-items:center;gap:7px;border:1px solid #d9bd72;border-radius:999px;padding:11px 15px;background:#064431;color:#fff4cf;font:700 13px Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.28);cursor:pointer">
+<svg style="width:17px;height:17px;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6"/><path d="M18.4 15A7 7 0 0 1 6 18l-2-6"/></svg>
 <span>Onyesha mabadiliko</span>
 </button>
 <script id="tag-app-refresh-script">
