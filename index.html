@@ -4085,6 +4085,9 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       tagSaveCurrentView('home','','');
       var appKuu=document.getElementById('app-kuu');
       if(!appKuu)return;
+      document.body.classList.remove('tag-section-open');
+      document.documentElement.style.removeProperty('overflow');
+      document.body.style.removeProperty('overflow');
       // Ondoa kila hali ya ukurasa wa ndani kabla ya kurudisha Dashboard.
       appKuu.classList.remove('page-focus','idara-focus','shemasi-focus');
       var back=document.getElementById('tag-main-page-back');
@@ -4142,8 +4145,27 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         target.style.setProperty('padding','12px 12px 28px','important');
         target.style.setProperty('background','#f4f6f2','important');
       } else {
-        // Sehemu ifunguke kuanzia juu kabisa; baadhi ya simu hutekeleza scroll kabla
-        // ya CSS ya .active kuonekana, hivyo rudia baada ya layout kukamilika.
+        // Fanya section iwe viewport yake yenyewe. Hii inazuia nafasi ya scroll
+        // ya dashboard kuhamishiwa kwenye ukurasa wa ndani, hasa kwenye Android.
+        document.body.classList.add('tag-section-open');
+        document.documentElement.style.setProperty('overflow','hidden','important');
+        document.body.style.setProperty('overflow','hidden','important');
+        appKuu.style.setProperty('overflow','visible','important');
+        target.style.setProperty('position','fixed','important');
+        target.style.setProperty('top','0px','important');
+        target.style.setProperty('right','0px','important');
+        target.style.setProperty('bottom','0px','important');
+        target.style.setProperty('left','0px','important');
+        target.style.setProperty('width','100vw','important');
+        target.style.setProperty('height','100dvh','important');
+        target.style.setProperty('min-height','100dvh','important');
+        target.style.setProperty('max-height','100dvh','important');
+        target.style.setProperty('margin','0','important');
+        target.style.setProperty('transform','none','important');
+        target.style.setProperty('overflow-y','auto','important');
+        target.style.setProperty('overflow-x','hidden','important');
+        target.style.setProperty('z-index','999990','important');
+        target.scrollTop=0;
         var rudishaJuu=function(){
           try{window.scrollTo(0,0);}catch(e){}
           document.documentElement.scrollTop=0;
@@ -4152,11 +4174,9 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
           target.scrollTop=0;
         };
         rudishaJuu();
-        requestAnimationFrame(function(){
-          rudishaJuu();
-          requestAnimationFrame(rudishaJuu);
-        });
-        setTimeout(rudishaJuu,120);
+        requestAnimationFrame(function(){rudishaJuu();requestAnimationFrame(rudishaJuu);});
+        setTimeout(rudishaJuu,80);
+        setTimeout(rudishaJuu,250);
       }
     }
 
@@ -8767,6 +8787,14 @@ body:has(#app-kuu.page-focus > .sehemu.active){
   padding-top:max(12px,env(safe-area-inset-top))!important;
   padding-bottom:max(30px,env(safe-area-inset-bottom))!important;
  }
+}
+</style><style id="tag-section-open-hard-fix">
+html.tag-section-open,body.tag-section-open{overflow:hidden!important;height:100%!important}
+body.tag-section-open #app-kuu.page-focus>.sehemu.active:not(#fomu-ushirika){
+ position:fixed!important;inset:0!important;top:0!important;left:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;transform:none!important;overflow-y:auto!important;
+ overflow-x:hidden!important;z-index:999990!important;
 }
 </style></body>
 </html>
