@@ -3802,11 +3802,31 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         mtumiajiSasaLabel = session.jina || (niKiongozi ? 'Kiongozi' : 'Muumini');
         mtumiajiUsername = session.username || '';
         window.tagMemberProfile = session.memberProfile || null;
-        funguaApp(mtumiajiSasaLabel);
+        // Onyesha app kwanza; kisha jaribu kujenga dashboard bila kufuta kikao halali.
+        var appKuu=document.getElementById('app-kuu');
+        var nje=document.getElementById('ukurasa-nje');
+        var login=document.getElementById('ukurasa-login');
+        document.body.classList.add('tag-authenticated');
+        if(nje){nje.hidden=true;nje.style.setProperty('display','none','important');}
+        if(login){login.hidden=true;login.style.setProperty('display','none','important');}
+        if(appKuu){appKuu.hidden=false;appKuu.style.setProperty('display','block','important');}
+        try {
+          funguaApp(mtumiajiSasaLabel);
+        } catch(renderError) {
+          console.error('Dashboard restore render failed:',renderError);
+          // Fallback: retain signed-in session and restore the home dashboard shell.
+          if(appKuu){appKuu.hidden=false;appKuu.style.setProperty('display','block','important');}
+          var hello=document.getElementById('salamu-mtumiaji');
+          if(hello)hello.textContent='Karibu, '+mtumiajiSasaLabel+'!';
+          var home=appKuu&&appKuu.querySelector('header');
+          if(home)home.style.display='';
+          appKuu&&appKuu.querySelectorAll('.sehemu').forEach(function(el){el.classList.remove('active');});
+          appKuu&&appKuu.classList.remove('page-focus','idara-focus','shemasi-focus');
+        }
         return true;
       } catch (e) {
         console.warn('Imeshindikana kurejesha session:', e);
-        try { localStorage.removeItem('tag_antiokia_session_v1'); } catch (_) {}
+        // Usifute session kwa hitilafu ya muda; mtumiaji anaweza kujaribu tena.
         return false;
       }
     }
