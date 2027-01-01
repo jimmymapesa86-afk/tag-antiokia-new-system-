@@ -3593,8 +3593,11 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         var rDept=tagNormalizeRole(r.idara||'');
         var rTitle=tagNormalizeRole(r.cheo||'');
         // Kila cheo kinatathminiwa kivyake kwa idara yake; cheo cha kwanza hakifuti vingine.
+        // Majina ya fomu yanaweza kuwa "Mwenyekiti wa Idara" au "Katibu wa Idara".
+        // Yachukulie kama cheo husika bila kuathiri ruhusa za idara nyingine.
+        var baseTitle = rTitle.replace(/\\s+wa\\s+idara$/, '').trim();
         return rType==='idara' && rScope===String(idaraId) &&
-          aliases.indexOf(rDept)!==-1 && ['mwenyekiti','katibu'].indexOf(rTitle)!==-1;
+          aliases.indexOf(rDept)!==-1 && ['mwenyekiti','katibu'].indexOf(baseTitle)!==-1;
       });
       if (hasDepartmentRole) return true;
       // Utangamano na akaunti za zamani zenye wadhifa mmoja tu.
@@ -5451,10 +5454,12 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         const slotKey = String(kiongoziObj.scopeType||'kanisa') + '__' + String(kiongoziObj.scopeId||'kanisa') + '__' + String(kiongoziObj.cheo||'').toLowerCase().replace(/[^a-z0-9]+/g,'_');
         const slotRef = doc(db, 'nafasi_uongozi', slotKey);
         const userRef = doc(db, 'viongozi', kiongoziObj.username);
+        const deptRef = String(kiongoziObj.scopeType||'') === 'idara' ? doc(db, 'idara_v3', String(kiongoziObj.scopeId||'')) : null;
         const roleKey = String(kiongoziObj.cheo||'').toLowerCase().replace(/[^a-z0-9]+/g,'_');
         const personScopeRef = doc(db, 'mtu_wadhifa_scope', String(kiongoziObj.username) + '__' + String(kiongoziObj.scopeType||'kanisa') + '__' + String(kiongoziObj.scopeId||'kanisa') + '__' + roleKey);
         return await runTransaction(db, async (tx) => {
           const slotSnap = await tx.get(slotRef); const userSnap = await tx.get(userRef);
+          const deptSnap = deptRef ? await tx.get(deptRef) : null;
           const passHash = kiongoziObj.passHash || await (async (pw) => { const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); })(kiongoziObj.password||'');
           // Nafasi moja ya cheo kwa idara/zoni inaweza kuchukuliwa na mtu mmoja tu.
           if (slotSnap.exists()) {
@@ -5478,6 +5483,22 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
           } else { safe.roles=[roleRecord]; tx.set(userRef,safe); }
           tx.set(slotRef,{username:kiongoziObj.username,jina:kiongoziObj.jina,cheo:kiongoziObj.cheo,idara:kiongoziObj.idara,scopeType:kiongoziObj.scopeType,scopeId:kiongoziObj.scopeId,createdAt:Date.now()});
           tx.set(personScopeRef,{username:kiongoziObj.username,scopeType:kiongoziObj.scopeType,scopeId:kiongoziObj.scopeId,cheo:kiongoziObj.cheo,createdAt:Date.now()});
+          // Usajili wa kiongozi wa idara uingizwe pia kwenye orodha ya viongozi ya idara,
+          // ndani ya transaction hii hii ili akaunti na dashboard visitenganishwe.
+          if (deptRef) {
+            const deptData = deptSnap && deptSnap.exists() ? deptSnap.data() : {};
+            const deptLeaders = Array.isArray(deptData.viongozi) ? deptData.viongozi.slice() : [];
+            const alreadyInDepartment = deptLeaders.some(function(v) {
+              return String(v.username||'').toLowerCase() === String(kiongoziObj.username||'').toLowerCase() &&
+                String(v.cheo||'').toLowerCase() === String(kiongoziObj.cheo||'').toLowerCase();
+            });
+            if (!alreadyInDepartment) {
+              deptLeaders.push({jina:kiongoziObj.jina,cheo:kiongoziObj.cheo,username:kiongoziObj.username,
+                memberId:'account:'+kiongoziObj.username,simu:kiongoziObj.simu||'',
+                tareheKuteuliwa:new Date().toISOString(),source:'leader-self-registration'});
+              tx.set(deptRef,{viongozi:deptLeaders},{merge:true});
+            }
+          }
           return 'ok';
         });
       } catch (e) { console.error('Usajili wa kiongozi:',e); return 'error:' + String(e && (e.code || e.message) || 'unknown'); }
