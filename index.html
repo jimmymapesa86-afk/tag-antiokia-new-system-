@@ -2599,8 +2599,8 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
         <span id="salamu-mtumiaji"><strong>Karibu!</strong></span>
         <small>● Active</small>
       </div>
-      <button id="kitufe-arifa" class="kitufe-arifa" aria-label="Arifa" onclick="funguaArifaModal()">🔔 <span id="idadi-arifa" class="beji-nyekundu" style="display:none;">0</span></button>
       <div class="vitufe-juu">
+        <button id="kitufe-arifa" class="kitufe-arifa" aria-label="Arifa" onclick="funguaArifaModal()">🔔 <span id="idadi-arifa" class="beji-nyekundu" style="display:none;">0</span></button>
         <button id="kitufe-copy-link" class="kitufe-copy" onclick="nakiliLinki()">🔗 Nakili Linki</button>
         <button class="kitufe-toka" onclick="toka()">↪ Toka</button>
       </div>
@@ -8603,5 +8603,38 @@ body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
   });
 })();
 </script>
-</body>
+<style id="tag-header-controls-final-inline">
+#app-kuu .juu-bar.tag-admin-top{
+ display:grid!important;
+ grid-template-columns:44px minmax(0,1fr) auto!important;
+ grid-template-areas:"avatar identity actions"!important;
+ align-items:center!important;
+ justify-content:stretch!important;
+ gap:7px!important;
+ height:auto!important;min-height:0!important;
+ padding:7px 9px!important;margin:0 0 7px!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.tag-profile-photo-trigger{grid-area:avatar!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+#app-kuu .juu-bar.tag-admin-top>.tag-admin-identity{grid-area:identity!important;min-width:0!important;gap:1px!important}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu{
+ grid-area:actions!important;display:flex!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;width:auto!important;justify-content:flex-end!important;
+ align-items:center!important;gap:4px!important;margin:0!important;padding:0!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu button{
+ width:auto!important;min-width:0!important;height:29px!important;min-height:29px!important;
+ padding:4px 6px!important;font-size:8px!important;white-space:nowrap!important;
+ border-radius:8px!important;margin:0!important;
+}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-arifa{width:30px!important;min-width:30px!important;padding:2px!important}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link{font-size:0!important}
+#app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link:after{content:"Nakili";font-size:8px!important}
+@media(max-width:390px){
+ #app-kuu .juu-bar.tag-admin-top{grid-template-columns:38px minmax(0,1fr) auto!important;gap:4px!important;padding:6px!important}
+ #app-kuu .juu-bar.tag-admin-top>.tag-profile-photo-trigger{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu{gap:3px!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu button{padding:3px 4px!important;font-size:7px!important}
+ #app-kuu .juu-bar.tag-admin-top>.vitufe-juu #kitufe-copy-link:after{font-size:7px!important}
+}
+</style></body>
 </html>
