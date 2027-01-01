@@ -5710,7 +5710,11 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       var navEntry=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;
       var forcedRefresh=false;
       try { forcedRefresh=sessionStorage.getItem('tag_antiokia_force_restore_v1')==='yes'; } catch(e){}
-      var isRefresh=forcedRefresh||!!(navEntry&&navEntry.type==='reload');
+      // Alama ya URL pia hutumika: baadhi ya simu huripoti location.replace kama navigate,
+      // hivyo navigation.type pekee inaweza kukosa kurejesha kikao.
+      var refreshRequested=false;
+      try { refreshRequested=new URLSearchParams(window.location.search).has('tag_refresh'); } catch(e){}
+      var isRefresh=forcedRefresh||refreshRequested||!!(navEntry&&navEntry.type==='reload');
       if(forcedRefresh){try{sessionStorage.removeItem('tag_antiokia_force_restore_v1');}catch(e){}}
       try { if(isRefresh) tagRejeshaKikao(); } catch(e) { console.warn('Session restore failed:',e); }
       try {
