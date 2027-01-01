@@ -3595,7 +3595,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
         // Kila cheo kinatathminiwa kivyake kwa idara yake; cheo cha kwanza hakifuti vingine.
         // Majina ya fomu yanaweza kuwa "Mwenyekiti wa Idara" au "Katibu wa Idara".
         // Yachukulie kama cheo husika bila kuathiri ruhusa za idara nyingine.
-        var baseTitle = rTitle.replace(/\\s+wa\\s+idara$/, '').trim();
+        var baseTitle = rTitle.replace(/\s+wa\s+idara$/, '').trim();
         return rType==='idara' && rScope===String(idaraId) &&
           aliases.indexOf(rDept)!==-1 && ['mwenyekiti','katibu'].indexOf(baseTitle)!==-1;
       });
