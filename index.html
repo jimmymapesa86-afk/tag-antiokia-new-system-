@@ -8796,5 +8796,30 @@ body.tag-section-open #app-kuu.page-focus>.sehemu.active:not(#fomu-ushirika){
  margin:0!important;transform:none!important;overflow-y:auto!important;
  overflow-x:hidden!important;z-index:999990!important;
 }
+</style><style id="tag-menu-icons-circular-no-square-boxes">
+/* Keep the white dashboard cards; replace only the square icon holders with clean circles. */
+#app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu .tag-menu-icon{
+ width:54px!important;
+ height:54px!important;
+ min-width:54px!important;
+ flex:0 0 54px!important;
+ border-radius:50%!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:0!important;
+ background:linear-gradient(145deg,#07563e,#063b2d)!important;
+ border:1.5px solid #d9bd72!important;
+ box-shadow:0 4px 10px rgba(0,0,0,.12)!important;
+}
+#app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu .tag-menu-icon::before,
+#app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu .tag-menu-icon::after{
+ border-radius:50%!important;
+}
+@media(max-width:600px){
+ #app-kuu nav.menyu.tag-menu-cards>button.kitufe-menyu .tag-menu-icon{
+  width:48px!important;height:48px!important;min-width:48px!important;flex-basis:48px!important;
+ }
+}
 </style></body>
 </html>
