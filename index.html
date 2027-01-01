@@ -2213,7 +2213,29 @@ body:not(.tag-authenticated) #ukurasa-nje .tag-home-photo-label{
 .tag-profile-adjust input{display:block;width:100%;accent-color:#1676c5;margin-top:5px}
 @media(max-width:430px){#app-kuu .juu-bar.tag-admin-top{gap:7px!important;padding:8px!important}#app-kuu .tag-profile-photo-trigger{flex-basis:46px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}#app-kuu .vitufe-juu{gap:3px!important}#app-kuu .vitufe-juu button{padding:5px 6px!important;font-size:9px!important}#app-kuu #kitufe-copy-link{font-size:0!important}#app-kuu #kitufe-copy-link:after{content:"Nakili";font-size:9px!important}}
 </style>
-</head>
+<style id="tag-profile-header-final-tune">
+#app-kuu .juu-bar.tag-admin-top{margin-top:0!important;margin-bottom:7px!important;padding:7px 10px!important;min-height:0!important;gap:8px!important;border-radius:15px!important}
+#app-kuu .tag-profile-photo-trigger{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex-basis:48px!important;border-width:2px!important}
+#app-kuu .tag-profile-camera{display:grid;place-items:center;width:19px;height:19px;font-size:0!important;line-height:1!important}
+#app-kuu .tag-profile-camera:after{content:"+";font-size:16px;line-height:16px}
+#app-kuu .tag-profile-photo-trigger.has-profile-photo .tag-profile-camera{display:none!important}
+#app-kuu .tag-profile-photo-trigger.has-profile-photo #tag-profile-photo{object-position:center 35%!important}
+#app-kuu .tag-admin-identity{gap:1px!important}
+#app-kuu #salamu-mtumiaji{font-size:14px!important;line-height:1.12!important}
+#app-kuu .tag-admin-identity small{font-size:9px!important;line-height:1.1!important}
+#app-kuu .vitufe-juu{gap:4px!important}
+#app-kuu .vitufe-juu button{height:29px!important;min-height:29px!important;padding:4px 7px!important;border-radius:9px!important;font-size:9px!important}
+#app-kuu .kitufe-arifa{width:31px!important;min-width:31px!important}
+#app-kuu .beji-nyekundu{min-width:14px!important;height:14px!important;line-height:14px!important;font-size:9px!important}
+@media(max-width:430px){
+ #app-kuu .juu-bar.tag-admin-top{padding:6px 8px!important;gap:6px!important}
+ #app-kuu .tag-profile-photo-trigger{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;flex-basis:43px!important}
+ #app-kuu #salamu-mtumiaji{font-size:12px!important}
+ #app-kuu .vitufe-juu button{padding:4px 5px!important;font-size:8px!important}
+ #app-kuu #kitufe-copy-link{font-size:0!important}
+ #app-kuu #kitufe-copy-link:after{content:"Nakili";font-size:8px!important}
+}
+</style></head>
 <body>
 
   <!-- 1. UKURASA WA NJE -->
@@ -3846,7 +3868,7 @@ body{background:linear-gradient(180deg,#e8f3f4 0%,#f6f1e5 48%,#e4eff0 100%);colo
       if(!trigger||!fileInput||!modal)return;
       function showModal(){modal.hidden=false;status.textContent='';}
       function closeModal(){modal.hidden=true;selectedFile=null;fileInput.value='';save.disabled=true;preview.removeAttribute('src');preview.hidden=true;previewPlaceholder.hidden=false;}
-      function showPhoto(url){if(!url)return;currentPhoto.src=url;currentPhoto.hidden=false;currentPlaceholder.hidden=true;}
+      function showPhoto(url){if(!url)return;currentPhoto.src=url;currentPhoto.hidden=false;currentPlaceholder.hidden=true;trigger.classList.add('has-profile-photo');}
       trigger.addEventListener('click',function(){showModal();});
       document.getElementById('tag-profile-choose').addEventListener('click',function(){fileInput.click();});
       document.getElementById('tag-profile-cancel').addEventListener('click',closeModal);
