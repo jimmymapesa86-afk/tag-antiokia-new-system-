@@ -8673,7 +8673,9 @@ body:not(.tag-authenticated) #ukurasa-nje .kichwa-kikuu{
       var view=JSON.parse(localStorage.getItem('tag_antiokia_view_v1')||'null');
       if(!view)localStorage.setItem('tag_antiokia_view_v1',JSON.stringify({kind:'home',id:'',sub:'',scrollY:window.scrollY||0}));
     } catch(e){console.warn('Imeshindikana kuhifadhi hali kabla ya refresh:',e);}
-    window.location.reload();
+    // Tumia URL mpya ili kivinjari kisirudie HTML ya zamani kutoka cache.
+    var freshUrl=window.location.pathname+'?tag_refresh='+Date.now()+window.location.hash;
+    window.location.replace(freshUrl);
   });
 })();
 </script>
